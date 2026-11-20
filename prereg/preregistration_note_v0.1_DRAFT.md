@@ -34,7 +34,7 @@ Limitation to state: both external sets are from China and the training set is G
 
 ## 5. Labels
 
-A shared label set is used for external evaluation, written down and reviewed against each dataset's documentation before any training. [TO WRITE from the local files: shared label table PTB-XL to CPSC2018 (precedent: nine classes NSR, AF, I-AVB, LBBB, RBBB, PAC, VEB, STD, STE in prior published work), and PTB-XL to Chapman (rhythm labels only, via scp_statements.csv and the SNOMED-CT file).] NSR definition differs across sources (PTB-XL merges NORM and SR) and the chosen handling is fixed here and reported with a sensitivity analysis. [Unit of abstention: whole record vs per label, and the matching definition of selective risk: TO DECIDE.]
+A shared label set is used for external evaluation, written down and reviewed against each dataset's documentation before any training. Draft shared label table: docs/label_mapping_draft_v0.1.md. Proposed PTB-XL to Chapman rhythm set (five classes: SR, SB, ST, SA, AFIB), built from the local files. A PTB-XL to CPSC2018 table (precedent: nine classes NSR, AF, I-AVB, LBBB, RBBB, PAC, VEB, STD, STE in prior published work) CANNOT be built yet: CPSC2018 is not among the local files and its source, licence and labels are unverified. [Label table to be reviewed by the author and frozen with this note.] NSR definition differs across sources (PTB-XL merges NORM and SR) and the chosen handling is fixed here and reported with a sensitivity analysis. [Unit of abstention: whole record vs per label, and the matching definition of selective risk: TO DECIDE.]
 
 ## 6. Splits and preprocessing
 
