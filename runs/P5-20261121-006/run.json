@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/src/p5/hr_check.py",
+    "--chapman-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d//ecg-arrhythmia-1.0.0.zip",
+    "--ptbxl-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d//ptb-xl-1.0.3.zip",
+    "--n",
+    "400",
+    "--seed",
+    "0"
+  ],
+  "end_time_utc": "2026-11-21T10:02:18+00:00",
+  "git_commit": null,
+  "git_dirty": null,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ecg-arrhythmia-1.0.0.zip": "2e4c5f2e89153c1acd2e418d4dec9a6b59881167ac07156061ccafadf5fce1d3",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812"
+  },
+  "outputs_sha256": {
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/manifests/hr_check_records.csv": "acd3c16360cd74fa6dbf3700ae1bc18764f1cedf1f93486d76b4f0334231defa",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/manifests/hr_check_summary.json": "c1f3438503171cc079cbd88d68a032a87a2663a767a75a89c5e67669f80b1ae5"
+  },
+  "run_id": "P5-20261121-006",
+  "script": "p5.hr_check",
+  "seed": 0,
+  "start_time_utc": "2026-11-21T10:01:40+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "python": "3.10.12"
+  }
+}
