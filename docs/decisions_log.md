@@ -10,10 +10,19 @@ Decisions by the author. Dated entries; later entries do not rewrite earlier one
 4. **External sets (awaiting author confirmation).** Earlier recommendation: CPSC2018 primary, Chapman secondary. REVISED the same day after the local files were counted: Chapman is already local, large and has age and sex, so it is now proposed as primary for a five-class rhythm task (see `docs/label_mapping_draft_v0.1.md`); CPSC2018, not yet downloaded or verified, becomes an optional secondary set for morphology classes.
 5. **Repo created** (private, separate from Papers 1 to 4).
 
+## 21 Nov 2026 (author accepted the recommendations)
+
+6. **Chapman-Shaoxing/Ningbo is the primary external set** for a five-class rhythm task (SR, SB, ST, SA, AFIB; see `docs/label_mapping_draft_v0.1.md`). Pre-register a sensitivity analysis that resamples Chapman to PTB-XL's class prevalence, to bound (not remove) the label-prevalence confound.
+7. **CPSC2018 is conditional.** Verify its source, version, licence and labels by about 4 Dec 2026. If verified, include it as a pre-registered secondary replication on the classes that overlap with PTB-XL. If not, state the single external set as a limitation. It must not delay the pre-registration freeze.
+8. **Task formulation (subject to a co-occurrence check):** one rhythm label per record, abstention on the whole record, risk defined as misclassification, so AUGRC is well defined. If many Chapman records carry more than one rhythm label, restrict to single-label records and report how many were dropped.
+
+Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw archives (co-occurrence counts, duplicate check, removal of both copies of the 87 identical-ECG pairs); freeze the label table and the formulation; freeze the pre-registration; then experiments.
+
 ## Open decisions before the pre-registration is frozen
 
-- Primary external set (CPSC2018 vs Chapman) and the shared label table (needs the local files).
-- Unit of abstention: whole record vs per label, and the matching definition of risk.
+- Shared label table: five-class set drafted; freeze after the single-label co-occurrence check on Chapman and PTB-XL.
+- Unit of abstention: decided in principle (record level, one rhythm label per record); final after the co-occurrence check.
+- CPSC2018: verification outcome by about 4 Dec 2026.
 - Numeric success thresholds (to be set before any experiment).
 - Licence for this repo.
 - Two target venues, after checking scope, indexing, fees, review times and preprint policy on each venue's own pages.

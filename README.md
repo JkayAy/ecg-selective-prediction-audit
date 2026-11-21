@@ -30,7 +30,7 @@ Prior ECG work already reports that a rejection threshold fixed on training data
 
 ## Datasets (see `registers/dataset_register.csv`)
 
-PTB-XL v1.0.3 (training), CPSC2018 (proposed primary external), Chapman-Shaoxing/Ningbo v1.0.0 (proposed secondary external). Licence and access for CPSC2018 are not yet verified.
+PTB-XL v1.0.3 (training), Chapman-Shaoxing/Ningbo v1.0.0 (primary external, five-class rhythm task), CPSC2018 (conditional secondary replication; verify by about 4 Dec 2026). Licence and access for CPSC2018 are not yet verified.
 
 ## Licence
 

@@ -47,4 +47,4 @@ Earlier published work (not re-checked here) relabelled complete RBBB to RBBB wh
 
 ## 5. Decision needed
 
-Use the five-class rhythm set above for the Chapman external evaluation? If yes, freeze it with the pre-registration. Whether to add CPSC2018 as a second external set (morphology classes) depends on downloading and verifying it.
+DECIDED 21 Nov 2026 (author): use the five-class rhythm set for the Chapman external evaluation, subject to a single-label co-occurrence check; freeze it with the pre-registration. CPSC2018 is a conditional secondary replication, to be verified by about 4 Dec 2026 (see `docs/decisions_log.md`, items 6 to 8).

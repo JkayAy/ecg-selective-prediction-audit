@@ -27,14 +27,14 @@ An oracle rule (threshold tuned on external labels) is reported only as a non-de
 | Role | Dataset | Status |
 | --- | --- | --- |
 | Training, validation, internal test | PTB-XL v1.0.3 | Open access, CC BY 4.0 per PhysioNet page |
-| Primary external (proposed) | CPSC2018 | UNVERIFIED: source, version, licence, patient IDs |
-| Secondary external, rhythm labels only (proposed) | Chapman-Shaoxing/Ningbo v1.0.0 | Open access, CC BY 4.0 per PhysioNet page; multi-site; no patient IDs |
+| Primary external (author decision 21 Nov 2026), five-class rhythm task | Chapman-Shaoxing/Ningbo v1.0.0 | Open access, CC BY 4.0 per PhysioNet page and archive LICENSE.txt; multi-site; no patient IDs |
+| Secondary external, conditional replication on overlapping classes | CPSC2018 | UNVERIFIED: source, version, licence, patient IDs. Verify by about 4 Dec 2026; if it fails, drop it and state the single external set as a limitation |
 
-Limitation to state: both external sets are from China and the training set is German; shifts in acquisition, population and label practice are confounded and cannot be separated.
+Limitation to state: the external set (and CPSC2018 if included) is from China and the training set is German; shifts in acquisition, population and label practice are confounded and cannot be separated.
 
 ## 5. Labels
 
-A shared label set is used for external evaluation, written down and reviewed against each dataset's documentation before any training. Draft shared label table: docs/label_mapping_draft_v0.1.md. Proposed PTB-XL to Chapman rhythm set (five classes: SR, SB, ST, SA, AFIB), built from the local files. A PTB-XL to CPSC2018 table (precedent: nine classes NSR, AF, I-AVB, LBBB, RBBB, PAC, VEB, STD, STE in prior published work) CANNOT be built yet: CPSC2018 is not among the local files and its source, licence and labels are unverified. [Label table to be reviewed by the author and frozen with this note.] NSR definition differs across sources (PTB-XL merges NORM and SR) and the chosen handling is fixed here and reported with a sensitivity analysis. [Unit of abstention: whole record vs per label, and the matching definition of selective risk: TO DECIDE.]
+A shared label set is used for external evaluation, written down and reviewed against each dataset's documentation before any training. Draft shared label table: docs/label_mapping_draft_v0.1.md. Proposed PTB-XL to Chapman rhythm set (five classes: SR, SB, ST, SA, AFIB), built from the local files. A PTB-XL to CPSC2018 table (precedent: nine classes NSR, AF, I-AVB, LBBB, RBBB, PAC, VEB, STD, STE in prior published work) CANNOT be built yet: CPSC2018 is not among the local files and its source, licence and labels are unverified. [Label table to be reviewed by the author and frozen with this note.] NSR definition differs across sources (PTB-XL merges NORM and SR) and the chosen handling is fixed here and reported with a sensitivity analysis. Task formulation (author decision 21 Nov 2026, subject to a co-occurrence check): one rhythm label per record, abstention on the whole record, selective risk defined as misclassification of that label. If many records carry more than one of the five rhythm labels, restrict to single-label records and report how many were dropped and their characteristics. The five classes are expected to be close to mutually exclusive; this is unchecked until Paper 5's own manifest code has run on the raw archives.
 
 ## 6. Splits and preprocessing
 
@@ -71,7 +71,7 @@ If neither is met, the paper reports the result as such; the framing changes, th
 
 ## 10. Planned analyses and what would change the plan
 
-- Sensitivity: NSR handling; with and without temperature scaling; with and without the Chapman duplicate removal; per-label vs record-level abstention if both are feasible.
+- Sensitivity: SR handling (PTB-XL SR vs NORM definitions differ); with and without temperature scaling; with and without the Chapman duplicate removal; Chapman resampled to PTB-XL's class prevalence (bounds, but does not remove, the label-prevalence confound); single-label-only vs all records if the restriction drops many.
 - If the shared label set has too few positives externally, the affected labels are dropped and reported.
 - Any change after freezing goes in prereg/deviations_log.md with the date and reason, before the affected results are used.
 
@@ -85,4 +85,4 @@ TRIPOD+AI checklist (check the current version before citing). Model card (inten
 
 ## 13. Timeline (author's deadline: submit by 31 Mar 2027, quality gate permitting)
 
-Label table and note frozen by about 4 Dec 2026 (estimate); experiments Dec 2026 to Jan 2027; draft Feb 2027; hostile review early Mar 2027; submit by 31 Mar only if no unresolved major objection.
+CPSC2018 verification decided by about 4 Dec 2026 (it must not delay the freeze); label table and note frozen by about 4 Dec 2026 (estimate); experiments Dec 2026 to Jan 2027; draft Feb 2027; hostile review early Mar 2027; submit by 31 Mar only if no unresolved major objection.
