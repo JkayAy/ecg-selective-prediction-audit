@@ -1,4 +1,4 @@
-# Paper 5 data audit findings v0.1 (21 Nov 2026)
+# Paper 5 data audit findings v0.2 (21 Nov 2026, corrected after review)
 
 All numbers come from Paper 5's own code (src/p5, label map v0.1) run on the raw PhysioNet archives. No Paper 1 manifest was used. Runs: P5-20261121-001 (PTB-XL), -004 (Chapman headers), -005 (Chapman duplicates). Runs -002 and -003 failed on a bug (ambiguous RECORDS file name in the Chapman zip) and produced no outputs; the fix is in the deviations log.
 
@@ -11,12 +11,12 @@ All numbers come from Paper 5's own code (src/p5, label map v0.1) run on the raw
 ## Chapman-Shaoxing/Ningbo 1.0.0 (runs -004, -005)
 - 45,152 records; 94 distinct SNOMED codes (matches the register); no patient IDs; age missing 55; sex Unknown 22.
 - Exact duplicate signals (SHA-256 of the 12 x 5000 int16 array): 87 pairs, 174 records, 43 pairs with conflicting Dx code sets, 12 pairs with conflicting five-class label. This reproduces the earlier count from another code base.
-- Five-class counts after dropping both copies of every duplicate pair (44,978 records remain): SB 15,823; SR 7,880; ST 7,233; AFIB 1,764; SA 1,626 = 34,326 single-class records. 927 records (2.1%) carry more than one of the five classes (SB+SA 709, SR+SA 208, ST+SA 10, SR+SB 6). 9,725 (21.6%) carry none.
+- Five-class counts after dropping both copies of every duplicate pair (44,978 records remain; derived by src/p5/derive_counts.py from the logged manifests, manifests/closed_set_counts.json): SB 15,823; SR 7,880; ST 7,233; AFIB 1,764; SA 1,626 = 34,326 single-class records. 927 records (2.1%) carry more than one of the five classes (pair counts SB+SA 709, SR+SA 208, ST+SA 10, SR+SB 6 sum to 933, more than 927 because a few records carry three classes). 9,725 (21.6%) carry none.
 - Atrial flutter code 164890007 appears in 8,060 records (17.9%). Only 32 of them also carry one of the five classes. This count is high and is UNVERIFIED against the dataset paper and the header acronyms; treat as a possible labelling issue until checked.
 
 ## Consequences for the design
-1. Prevalence shift is extreme: SR is 76.8% of PTB-XL labelled records but about 23% of Chapman's single-class records; SB is 3% vs 46%. The registered prevalence-resampling sensitivity analysis is essential, and per-class results must be shown.
-2. Closed-set scope removes 31.6% of Chapman records (multi plus none, before dedup the same order). The excluded records are mostly other rhythms (flutter etc.), which is exactly what a deployed model would meet. Add a pre-registered secondary analysis: do the rules abstain more on excluded other-rhythm records (flutter, others) than on in-scope records? Keep it secondary and state that it is not a validated out-of-distribution detector.
+1. Prevalence shift is extreme among single-class records: SR is 81.7% in PTB-XL vs 23.0% in Chapman; SB is 3.1% vs 46.1%. This may be label-construct shift (rate-threshold categories), not only prevalence; see the heart-rate check. The registered prevalence-resampling sensitivity analysis is essential, and per-class results must be shown.
+2. Closed-set scope leaves 23.7% of Chapman records unscored (927 multi plus 9,725 none of 44,978 after dedup; 8,012 of the none are flutter-coded). An earlier version of this note said 31.6%; that was an arithmetic error. The excluded records are mostly other rhythms (flutter etc.), which is exactly what a deployed model would meet. Add a pre-registered secondary analysis: do the rules abstain more on excluded other-rhythm records (flutter, others) than on in-scope records? Keep it secondary and state that it is not a validated out-of-distribution detector.
 3. PTB-XL test fold has only 64 SB and 76 SA; subgroup analyses by age and sex will have fewer than 50 positives for several class-by-subgroup cells and must be flagged unreliable per the protocol. External (Chapman) subgroups are well powered.
 4. PTB-XL ages above 89 are top-coded; define the age bands before freeze (propose <40, 40-64, 65-89, 90+ merged/flagged) and do not use age as a continuous covariate without handling this.
-5. Duplicate removal changes the Chapman SR/SB/ST/AFIB counts by under 0.3%; run it as the primary and report the no-dedup sensitivity analysis.
+5. Duplicate removal changes Chapman SR by 0.4% and AFIB by 0.9% (SB, ST by under 0.2%); run it as the primary and report the no-dedup sensitivity analysis.
