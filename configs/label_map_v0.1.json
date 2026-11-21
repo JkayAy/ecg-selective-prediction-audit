@@ -1,0 +1,40 @@
+{
+  "version": "0.1",
+  "status": "DRAFT, not frozen. Freeze with the pre-registration after the single-label co-occurrence check (decisions log, item 8).",
+  "classes": ["SR", "SB", "ST", "SA", "AFIB"],
+  "ptbxl": {
+    "source": "PTB-XL 1.0.3, scp_codes keys restricted to statements flagged rhythm == 1.0 in scp_statements.csv",
+    "statement_to_class": {
+      "SR": "SR",
+      "SBRAD": "SB",
+      "STACH": "ST",
+      "SARRH": "SA",
+      "AFIB": "AFIB"
+    },
+    "excluded_other": {
+      "AFLT": "atrial flutter: deliberately not mapped to any class"
+    }
+  },
+  "chapman": {
+    "source": "Chapman-Shaoxing/Ningbo (PhysioNet ecg-arrhythmia 1.0.0), '#Dx:' header line, SNOMED-CT codes",
+    "snomed_to_class": {
+      "426783006": "SR",
+      "426177001": "SB",
+      "427084000": "ST",
+      "427393009": "SA",
+      "164889003": "AFIB"
+    },
+    "excluded_other": {
+      "164890007": "atrial flutter: deliberately not mapped to any class"
+    },
+    "acronyms_in_condition_names_file": {
+      "426783006": "SR",
+      "426177001": "SB",
+      "427084000": "ST",
+      "427393009": "SA",
+      "164889003": "AFIB",
+      "164890007": "AF"
+    },
+    "_notes": "ACRONYM TRAP: in the Chapman condition-names file 'AF' is atrial FLUTTER (164890007) and 'AFIB' is atrial FIBRILLATION (164889003). Never map by acronym; map by SNOMED code only."
+  }
+}

@@ -13,3 +13,13 @@ Source: the novelty search note in the Clinical AI Publication Programme project
 ## Gap (provisional)
 
 Prior ECG work reports that a fixed-threshold rejection rule loses coverage under shift. No study found that (a) uses PTB-XL as source with a clean external set from another institution, (b) compares threshold rules on realised selective risk and AUGRC with bootstrap CIs, and (c) reports abstention by age and sex. This gap is narrower than first stated. It is not established that this is enough for a given venue.
+
+## Addendum 21 Nov 2026 (v0.3): independent literature check
+
+Verified in PubMed (abstract level): 
+- Abbasi T, Abbas A, Mehmood UH. Heart Rhythm, e-pub 5 Nov 2026. DOI 10.1016/j.hrthm.2026.10.064 (PMID 42982386). PTB-XL-trained 4-class rhythm model tested on Chapman-Shaoxing (n=2289) and Georgia (n=1990); 90% split-conformal coverage fell 0.901 to 0.758 and 0.722; coverage lower in men than women in the Chinese cohort; local recalibration with about 50 labelled ECGs restored mean coverage with wide variability. CLOSEST PAPER. Full text not yet read.
+- El Allam O, Hamlich M. Physiol Meas 47(10), 30 Oct 2026. DOI 10.1088/1361-6579/aeb3c6 (PMID 42869077). Per-class conformal risk control (FNR), PTB-XL to Chapman, macro class coverage fell 94.3% to 45.5%. Full text not yet read.
+
+Corrections: arXiv 2203.00512 authors are Zhang, Di, Wei, Geng, Fu, Hong (not "Hong et al."); CPSC2018 only, no external validation. arXiv 2405.05160 is Liang, Peng, Sun, TMLR 2024, non-ECG. Pham et al. verified as IEEE EMBC 2026 (PTB-XL only; proceedings DOI UNVERIFIED).
+
+Consequence: "coverage guarantees fail under PTB-XL to Chapman shift" is now published twice and is a confirmatory baseline, not a discovery. Revised gap: no study compares source-frozen abstention rules (source-percentile, target-risk, conformal risk control, oracle) on realised coverage, selective risk and AUGRC for five-class rhythm PTB-XL to Chapman, or audits who is abstained on by age and sex. Use "to our knowledge"; never "first". Add a small-label recalibration comparator arm. Read both full texts before the freeze.
