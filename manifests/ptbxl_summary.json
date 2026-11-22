@@ -4,6 +4,15 @@
   "age_outside_0_120": 293,
   "age_outside_0_120_note": "counted, not altered; decide handling in the pre-registration",
   "counts_per_class_per_split": {
+    "rulefit": {
+      "AFIB": 151,
+      "SA": 77,
+      "SB": 64,
+      "SR": 1670,
+      "ST": 83,
+      "multi": 0,
+      "none": 138
+    },
     "test": {
       "AFIB": 152,
       "SA": 76,
@@ -14,13 +23,22 @@
       "none": 150
     },
     "train": {
-      "AFIB": 1211,
-      "SA": 614,
-      "SB": 506,
-      "SR": 13403,
-      "ST": 661,
+      "AFIB": 1059,
+      "SA": 537,
+      "SB": 442,
+      "SR": 11731,
+      "ST": 578,
       "multi": 4,
-      "none": 1019
+      "none": 894
+    },
+    "tune": {
+      "AFIB": 152,
+      "SA": 77,
+      "SB": 64,
+      "SR": 1672,
+      "ST": 83,
+      "multi": 0,
+      "none": 125
     },
     "unassigned": {
       "AFIB": 0,
@@ -30,15 +48,6 @@
       "ST": 0,
       "multi": 0,
       "none": 0
-    },
-    "val": {
-      "AFIB": 151,
-      "SA": 77,
-      "SB": 64,
-      "SR": 1670,
-      "ST": 83,
-      "multi": 0,
-      "none": 138
     }
   },
   "counts_per_class_total": {
@@ -56,17 +65,19 @@
   "n_excluded_other_flagged": 73,
   "n_multi": 5,
   "n_multi_per_split": {
+    "rulefit": 0,
     "test": 1,
     "train": 4,
-    "unassigned": 0,
-    "val": 0
+    "tune": 0,
+    "unassigned": 0
   },
   "n_none": 1307,
   "n_none_per_split": {
+    "rulefit": 138,
     "test": 150,
-    "train": 1019,
-    "unassigned": 0,
-    "val": 138
+    "train": 894,
+    "tune": 125,
+    "unassigned": 0
   },
   "n_patients": 18869,
   "n_records": 21799,
@@ -95,7 +106,7 @@
     "SVTAC": 27,
     "TRIGU": 20
   },
-  "run_id": "P5-20261121-001",
+  "run_id": "P5-20261122-001",
   "scp_codes_parse_failures": 0,
   "sex_counts": {
     "F": 10445,
@@ -103,5 +114,5 @@
   },
   "sex_missing": 0,
   "sex_missing_fraction": 0.0,
-  "split_rule": "strat_fold 1-8 train, 9 val, 10 test"
+  "split_rule": "strat_fold 1-7 train, 8 tune, 9 rulefit, 10 test"
 }

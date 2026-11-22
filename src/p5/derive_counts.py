@@ -38,7 +38,7 @@ def derive(manifests: Path) -> dict:
                 "fraction_not_single_class": round((n - n_single) / n, 4)}
 
     out["ptbxl_all"] = block(pt, idkey="ecg_id")
-    for sp in ("train", "val", "test"):
+    for sp in ("train", "tune", "rulefit", "test"):
         out[f"ptbxl_{sp}"] = block([r for r in pt if r["split"] == sp], idkey="ecg_id")
     out["chapman_no_dedup"] = block(ch)
     out["chapman_dedup"] = block(ch, dup)

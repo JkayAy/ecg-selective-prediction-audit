@@ -9,8 +9,9 @@ PTB-XL 1.0.3 zip (nothing is extracted) and writes:
   'none' counts, patients that appear in more than one fold (must be 0), and
   age / sex missingness.
 
-Split rule (the dataset's recommended patient-level folds): strat_fold 1-8 is
-train, 9 is val, 10 is test.  No record is dropped here; this is an audit.
+Fold roles (pre-registration v0.4; the dataset's patient-level folds):
+strat_fold 1-7 train, 8 tune (early stopping, hyperparameters, temperature
+scaling), 9 rulefit (abstention thresholds), 10 test.  No record is dropped here; this is an audit.
 
 Usage::
 
@@ -40,18 +41,20 @@ MANIFEST_COLUMNS = [
     "ecg_id", "patient_id", "age", "sex", "strat_fold", "split",
     "label_class", "n_rhythm_labels", "excluded_other",
 ]
-SPLITS = ("train", "val", "test", "unassigned")
+SPLITS = ("train", "tune", "rulefit", "test", "unassigned")
 
 
 def split_for_fold(fold: float | int | None) -> str:
-    """Map a strat_fold value to train (1-8), val (9) or test (10)."""
+    """Map a strat_fold value to a role: train 1-7, tune 8, rulefit 9, test 10."""
     if fold is None or pd.isna(fold):
         return "unassigned"
     f = int(fold)
-    if 1 <= f <= 8:
+    if 1 <= f <= 7:
         return "train"
+    if f == 8:
+        return "tune"
     if f == 9:
-        return "val"
+        return "rulefit"
     if f == 10:
         return "test"
     return "unassigned"
@@ -140,7 +143,7 @@ def build_manifest(db: pd.DataFrame, statements: pd.DataFrame, lm: LabelMap) -> 
         "label_map_version": lm.version,
         "n_records": n,
         "n_patients": int(man["patient_id"].nunique()),
-        "split_rule": "strat_fold 1-8 train, 9 val, 10 test",
+        "split_rule": "strat_fold 1-7 train, 8 tune, 9 rulefit, 10 test",
         "counts_per_class_per_split": per_split,
         "counts_per_class_total": totals,
         "n_multi": totals[MULTI],

@@ -48,7 +48,7 @@
  "inputs_sha256": {
   "chapman_duplicates.csv": "8eb235beb432ff7dcd0265b4172d58302da0608b35987d9e6a3a18679c914242",
   "chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
-  "ptbxl_manifest.csv": "746df6e5999f757a9fcd65551377d168b5b12b124bfdcd737b5dda9114925ea7"
+  "ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75"
  },
  "note": "multi-class pair counts: see chapman_summary.json (pairs double-count records with 3 classes)",
  "ptbxl_all": {
@@ -70,6 +70,27 @@
    "SB": 634,
    "SR": 16746,
    "ST": 826
+  }
+ },
+ "ptbxl_rulefit": {
+  "fraction_not_single_class": 0.0632,
+  "n_multi": 0,
+  "n_none": 138,
+  "n_records": 2183,
+  "n_single_class": 2045,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0738,
+   "SA": 0.0377,
+   "SB": 0.0313,
+   "SR": 0.8166,
+   "ST": 0.0406
+  },
+  "single_class_counts": {
+   "AFIB": 151,
+   "SA": 77,
+   "SB": 64,
+   "SR": 1670,
+   "ST": 83
   }
  },
  "ptbxl_test": {
@@ -94,44 +115,44 @@
   }
  },
  "ptbxl_train": {
-  "fraction_not_single_class": 0.0587,
+  "fraction_not_single_class": 0.0589,
   "n_multi": 4,
-  "n_none": 1019,
-  "n_records": 17418,
-  "n_single_class": 16395,
+  "n_none": 894,
+  "n_records": 15245,
+  "n_single_class": 14347,
   "prevalence_among_single_class": {
-   "AFIB": 0.0739,
-   "SA": 0.0375,
-   "SB": 0.0309,
-   "SR": 0.8175,
+   "AFIB": 0.0738,
+   "SA": 0.0374,
+   "SB": 0.0308,
+   "SR": 0.8177,
    "ST": 0.0403
   },
   "single_class_counts": {
-   "AFIB": 1211,
-   "SA": 614,
-   "SB": 506,
-   "SR": 13403,
-   "ST": 661
+   "AFIB": 1059,
+   "SA": 537,
+   "SB": 442,
+   "SR": 11731,
+   "ST": 578
   }
  },
- "ptbxl_val": {
-  "fraction_not_single_class": 0.0632,
+ "ptbxl_tune": {
+  "fraction_not_single_class": 0.0575,
   "n_multi": 0,
-  "n_none": 138,
-  "n_records": 2183,
-  "n_single_class": 2045,
+  "n_none": 125,
+  "n_records": 2173,
+  "n_single_class": 2048,
   "prevalence_among_single_class": {
-   "AFIB": 0.0738,
-   "SA": 0.0377,
-   "SB": 0.0313,
-   "SR": 0.8166,
-   "ST": 0.0406
+   "AFIB": 0.0742,
+   "SA": 0.0376,
+   "SB": 0.0312,
+   "SR": 0.8164,
+   "ST": 0.0405
   },
   "single_class_counts": {
-   "AFIB": 151,
+   "AFIB": 152,
    "SA": 77,
    "SB": 64,
-   "SR": 1670,
+   "SR": 1672,
    "ST": 83
   }
  }

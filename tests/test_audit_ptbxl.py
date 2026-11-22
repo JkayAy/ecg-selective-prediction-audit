@@ -20,7 +20,7 @@ def _run(tmp: Path, records=None, extra=()):
 
 
 def test_split_rule():
-    assert [split_for_fold(f) for f in (1, 8, 9, 10, 11, None)] == ["train", "train", "val", "test", "unassigned", "unassigned"]
+    assert [split_for_fold(f) for f in (1, 7, 8, 9, 10, 11, None)] == ["train", "train", "tune", "rulefit", "test", "unassigned", "unassigned"]
 
 
 def test_manifest_and_summary_on_clean_data():
@@ -33,7 +33,7 @@ def test_manifest_and_summary_on_clean_data():
                                  "label_class", "n_rhythm_labels", "excluded_other"]
         by_id = {int(r["ecg_id"]): r for r in rows}
         assert by_id[1]["label_class"] == "SR" and by_id[1]["split"] == "train"
-        assert by_id[3]["split"] == "val" and by_id[5]["split"] == "test"
+        assert by_id[3]["split"] == "rulefit" and by_id[5]["split"] == "test"
         assert by_id[4]["label_class"] == "multi" and by_id[4]["n_rhythm_labels"] == "2"
         assert by_id[6]["label_class"] == "none" and by_id[6]["n_rhythm_labels"] == "0"
         assert by_id[7]["label_class"] == "none" and by_id[7]["excluded_other"] == "True"
@@ -44,7 +44,7 @@ def test_manifest_and_summary_on_clean_data():
         assert s["n_multi"] == 1 and s["n_none"] == 2
         assert s["counts_per_class_per_split"]["test"]["AFIB"] == 1
         assert s["counts_per_class_per_split"]["test"]["multi"] == 1
-        assert s["counts_per_class_per_split"]["val"]["ST"] == 1
+        assert s["counts_per_class_per_split"]["rulefit"]["ST"] == 1
         assert s["patients_in_more_than_one_fold"] == 0 and s["fold_integrity_ok"] is True
         assert s["age_missing"] == 1 and s["sex_missing"] == 1
         assert s["n_excluded_other_flagged"] == 2

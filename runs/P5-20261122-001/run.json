@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/src/p5/audit_ptbxl.py",
+    "--ptbxl-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip",
+    "--out-dir",
+    "manifests",
+    "--runs-dir",
+    "runs",
+    "--logs-dir",
+    "logs"
+  ],
+  "end_time_utc": "2026-11-22T20:52:52+00:00",
+  "git_commit": null,
+  "git_dirty": null,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/configs/label_map_v0.1.json": "0edcb6ffcb5589eb75fcd7348502237bdab492125d14ff8148d4d76bff830cdc"
+  },
+  "outputs_sha256": {
+    "manifests/ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75",
+    "manifests/ptbxl_summary.json": "2e497901f8564afd2bbf8eea563d48602a99fe07368b3edfd366f5f21ffbf712"
+  },
+  "run_id": "P5-20261122-001",
+  "script": "p5.audit_ptbxl",
+  "seed": 0,
+  "start_time_utc": "2026-11-22T20:52:38+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "python": "3.10.12"
+  }
+}
