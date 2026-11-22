@@ -1,0 +1,37 @@
+{
+  "synthetic_data_only": true,
+  "datasets": 300,
+  "reps": 200,
+  "scenarios": {
+    "H1_edge": {
+      "shift_s": 0.0477,
+      "shift_c": 0.0,
+      "P_H1_supported": 0.03666666666666667,
+      "P_H2_supported": 0.5033333333333333
+    },
+    "H1_at_-8": {
+      "shift_s": 0.0696,
+      "shift_c": 0.0,
+      "P_H1_supported": 0.96,
+      "P_H2_supported": 0.9966666666666667
+    },
+    "H2_edge": {
+      "shift_s": 0.0,
+      "shift_c": 0.0213,
+      "P_H1_supported": 0.0,
+      "P_H2_supported": 0.0
+    },
+    "H2_at_+4": {
+      "shift_s": 0.0,
+      "shift_c": 0.0416,
+      "P_H1_supported": 0.0,
+      "P_H2_supported": 0.8133333333333334
+    },
+    "H2_at_+6": {
+      "shift_s": 0.0,
+      "shift_c": 0.0619,
+      "P_H1_supported": 0.0,
+      "P_H2_supported": 1.0
+    }
+  }
+}
