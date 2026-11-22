@@ -1,0 +1,21 @@
+{
+  "synthetic_data_only": true,
+  "datasets": 250,
+  "reps": 200,
+  "scenarios": {
+    "H2_edge": {
+      "shift_s": 0.0,
+      "shift_c": 0.0213,
+      "P_H1_supported": 0.0,
+      "P_H2_supported": 0.0,
+      "P_V10_gate_fired": 0.0
+    },
+    "H2_at_+4": {
+      "shift_s": 0.0,
+      "shift_c": 0.0416,
+      "P_H1_supported": 0.0,
+      "P_H2_supported": 0.8,
+      "P_V10_gate_fired": 0.0
+    }
+  }
+}

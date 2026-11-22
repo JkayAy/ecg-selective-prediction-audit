@@ -23,3 +23,8 @@ All numbers come from Paper 5's own code (src/p5, label map v0.1) run on the raw
 
 ## Heart-rate consistency check (run P5-20261121-006)
 Crude lead-II R-peak detector, 400 random single-class records per class and dataset. Median bpm Chapman / PTB-XL: SB 55.7 / 48.8; SR 74.4 / 68.6; ST 110.7 / 109.1; SA 73.6 / 70.6; AFIB 91.3 / 87.0. Rate labels agree with measured rate in both datasets (SB under 60 in 96 to 99%, ST over 100 in 96 to 98%). PTB-XL SR has 19.3% under 60 bpm vs 1.3% in Chapman, so the SR/SB boundary is applied differently. Flutter-coded Chapman records (sample of 400) have median 90.9 bpm, close to AFIB, so the code is not obviously a mislabelled sinus rhythm; not verifiable further without a clinician. Detector limits: no validation against annotations; noise can read as fast; irregular rhythms fail quality filtering more often.
+
+
+## Addendum 22 Nov 2026
+- PTB-XL: all 293 records with age outside 0 to 120 have the value 300 (checked against the manifest), the dataset's top-coded 90-and-over code; they are placed in the 90-and-over band.
+- PTB-XL fold 9 (rule-fit) single-class records: 2,045 records from 1,833 patients; fold 10: 2,047 records from 1,782 patients.
