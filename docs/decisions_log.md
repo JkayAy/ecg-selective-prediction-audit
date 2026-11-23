@@ -30,3 +30,7 @@ Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw a
 ## 2026-11-23 Pre-registration frozen (v1.0)
 - Author instruction: "Freeze". File prereg/preregistration_note_v1.0_FROZEN.md, SHA-256 34cb940b64d2ad4457815df8e0dee2ebc06af5fef78cf7de6b78883ba895087e. Tag p5-prereg-v1.0. Local freeze, not OSF-registered.
 - Defaults in force as listed in section 14 of the note. Lock step (1) (weights, configs, code hashes) not yet done; no model trained.
+
+## 2026-11-23 — External timestamps for the frozen pre-registration
+- GitHub release and tag `p5-prereg-v1.0` created by the author on commit 6143600 (branch scaffold-prereg): https://github.com/JkayAy/ecg-selective-prediction-audit/releases/tag/p5-prereg-v1.0 . Release notes carry the SHA-256 of prereg/preregistration_note_v1.0_FROZEN.md (34cb940b64d2ad4457815df8e0dee2ebc06af5fef78cf7de6b78883ba895087e).
+- OSF registration submitted 23 Nov 2026, public (no embargo), Open-Ended Registration template, licence CC-BY 4.0, subject Cardiology, foreknowledge level "Authors' limited observation of the data could not influence their analysis decisions". Attached file: the frozen note (35,941 bytes, same size as the hashed file). URL: https://osf.io/f726t . Status at submission: pending approval, no DOI yet. Record the DOI here once approved.
