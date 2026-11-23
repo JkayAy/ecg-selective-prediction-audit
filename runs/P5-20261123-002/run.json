@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/src/p5/lead_order_check.py",
+    "--ptbxl-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip",
+    "--chapman-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ecg-arrhythmia-1.0.0.zip",
+    "--out",
+    "scratch"
+  ],
+  "end_time_utc": "2026-11-23T21:48:38+00:00",
+  "git_commit": null,
+  "git_dirty": null,
+  "inputs_hashed": false,
+  "inputs_sha256": {
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ecg-arrhythmia-1.0.0.zip": null,
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip": null
+  },
+  "note": "Run on the author laptop VM (code synced from this repo, uncommitted at the time, git_commit null). Output imported to manifests/lead_order_check.json (sha256 in outputs_sha256). Zip SHA-256 recorded in runs -001 (Nov 21) and -005.",
+  "outputs_sha256": {
+    "scratch/lead_order_check.json": "de5a3f5ce540fc1f34164b13c1d33800a1805dcfa62bd23ace58e4b391ac1d48"
+  },
+  "run_id": "P5-20261123-002",
+  "script": "p5.lead_order_check",
+  "seed": null,
+  "start_time_utc": "2026-11-23T21:48:03+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "python": "3.10.12"
+  }
+}

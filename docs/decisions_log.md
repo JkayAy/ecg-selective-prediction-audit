@@ -34,3 +34,9 @@ Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw a
 ## 2026-11-23 — External timestamps for the frozen pre-registration
 - GitHub release and tag `p5-prereg-v1.0` created by the author on commit 6143600 (branch scaffold-prereg): https://github.com/JkayAy/ecg-selective-prediction-audit/releases/tag/p5-prereg-v1.0 . Release notes carry the SHA-256 of prereg/preregistration_note_v1.0_FROZEN.md (34cb940b64d2ad4457815df8e0dee2ebc06af5fef78cf7de6b78883ba895087e).
 - OSF registration submitted 23 Nov 2026, public (no embargo), Open-Ended Registration template, licence CC-BY 4.0, subject Cardiology, foreknowledge level "Authors' limited observation of the data could not influence their analysis decisions". Attached file: the frozen note (35,941 bytes, same size as the hashed file). URL: https://osf.io/f726t . Status at submission: pending approval, no DOI yet. Record the DOI here once approved.
+
+## 2026-11-23 — Training pipeline built (no training run yet)
+- Pipeline config pinned: configs/pipeline_v1.0.json (details in prereg/deviations_log.md, entry of 23 Nov). Hash recorded in every run.
+- Code: src/p5/{signals,build_arrays,splits,lock,model,train,rules,config,lead_order_check}.py. Held-out guard: fold 10 and Chapman arrays cannot be loaded until lock/lock1.json (and lock2.json for Chapman) exist and every hashed file still matches.
+- Lead-order CHECK closed (runs P5-20261123-001/-002): canonical order in every record except two malformed Chapman headers; JS01052 (ST) excluded as unreadable.
+- Tests: synthetic end-to-end smoke (search -> ensemble A -> temperature -> fold-9 scores -> rules) passes and is bit-for-bit deterministic on CPU.

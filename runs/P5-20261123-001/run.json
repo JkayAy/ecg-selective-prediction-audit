@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/src/p5/lead_order_check.py",
+    "--ptbxl-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip",
+    "--chapman-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ecg-arrhythmia-1.0.0.zip",
+    "--out",
+    "scratch"
+  ],
+  "end_time_utc": null,
+  "error": "ValueError in parse_wfdb_header on Chapman JS01052.hea (malformed first line); process exited before finish() was called. Fixed by catching malformed headers; rerun as P5-20261123-002.",
+  "git_commit": null,
+  "git_dirty": null,
+  "inputs_hashed": false,
+  "inputs_sha256": {
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ecg-arrhythmia-1.0.0.zip": null,
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ptb-xl-1.0.3.zip": null
+  },
+  "note": "Run on the author laptop VM; status corrected from running to failed when imported.",
+  "run_id": "P5-20261123-001",
+  "script": "p5.lead_order_check",
+  "seed": null,
+  "start_time_utc": "2026-11-23T21:46:51+00:00",
+  "status": "failed",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "python": "3.10.12"
+  }
+}
