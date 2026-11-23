@@ -26,3 +26,7 @@ Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw a
 - Numeric success thresholds (to be set before any experiment).
 - Licence for this repo.
 - Two target venues, after checking scope, indexing, fees, review times and preprint policy on each venue's own pages.
+
+## 2026-11-23 Pre-registration frozen (v1.0)
+- Author instruction: "Freeze". File prereg/preregistration_note_v1.0_FROZEN.md, SHA-256 34cb940b64d2ad4457815df8e0dee2ebc06af5fef78cf7de6b78883ba895087e. Tag p5-prereg-v1.0. Local freeze, not OSF-registered.
+- Defaults in force as listed in section 14 of the note. Lock step (1) (weights, configs, code hashes) not yet done; no model trained.
