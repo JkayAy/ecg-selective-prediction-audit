@@ -43,3 +43,7 @@ Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw a
 
 ## 2026-11-24 — OSF registration approved
 - Approved by the author on 24 Nov 2026 (approval link sent to the OSF account email). Public registration https://osf.io/f726t, DOI 10.17605/OSF.IO/F726T. Cite this DOI in the manuscript (Methods, pre-registration) alongside the Git tag p5-prereg-v1.0.
+
+## 2026-11-24 21:56 UTC — LOCK 1 (pre-registration section 9)
+- Written on the training pod before any fold-10 or Chapman inference: lock/lock1.json (SHA-256 0eedd955549af19e50308b683752f12ca41365f019a5dc6e5e3d6de2a2626a5f), 86 files: frozen note, configs (pipeline, label map, sensitivity), manifests, all src/p5 code and scripts, run records of P5-20261124-001 to -013, every ensemble checkpoint (A, B, class-weighted, validated), fold-9 scores and logits, and all rule thresholds. Locked code commit 8c3c52f; the repo-side hashes were re-checked in the cloud workspace and match.
+- Tag p5-lock1 to be pushed at the commit that adds lock/lock1.json. Fold-10 inference only after the tag exists; Chapman inference only after Lock 2 and its tag p5-lock2.
