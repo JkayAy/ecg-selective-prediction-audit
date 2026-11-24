@@ -40,3 +40,6 @@ Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw a
 - Code: src/p5/{signals,build_arrays,splits,lock,model,train,rules,config,lead_order_check}.py. Held-out guard: fold 10 and Chapman arrays cannot be loaded until lock/lock1.json (and lock2.json for Chapman) exist and every hashed file still matches.
 - Lead-order CHECK closed (runs P5-20261123-001/-002): canonical order in every record except two malformed Chapman headers; JS01052 (ST) excluded as unreadable.
 - Tests: synthetic end-to-end smoke (search -> ensemble A -> temperature -> fold-9 scores -> rules) passes and is bit-for-bit deterministic on CPU.
+
+## 2026-11-24 — OSF registration approved
+- Approved by the author on 24 Nov 2026 (approval link sent to the OSF account email). Public registration https://osf.io/f726t, DOI 10.17605/OSF.IO/F726T. Cite this DOI in the manuscript (Methods, pre-registration) alongside the Git tag p5-prereg-v1.0.
