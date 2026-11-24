@@ -131,7 +131,7 @@ def train_model(cfg: PipelineConfig, hp: dict, seed: int, train: Split, tune: Sp
             loss = loss_fn(model(xb), yb)
             loss.backward()
             opt.step()
-            tot += float(loss) * len(idx)
+            tot += loss.item() * len(idx)
             cnt += len(idx)
         tl = log_loss(softmax_np(predict_logits(model, tune.x, device)), tune.y)
         hist.append({"epoch": epoch, "train_loss": tot / max(cnt, 1), "tune_log_loss": tl})
