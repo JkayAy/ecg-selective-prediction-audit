@@ -412,3 +412,21 @@ def test_exploratory_pieces_run_on_synthetic_frames():
     assert "delta_cov_a_weighted" in iw
     rb = ex.rate_boundary(fe, taus)
     assert 0 <= rb["rate_boundary_share_all"] <= 1
+
+
+def test_deviation_d1_keeps_not_binding_replicates():
+    from p5 import confirm
+    cfg = pconfig.load_config()
+    # fold-9 error ~5.1%: rule (c) binds on the frozen fit but not in ~3% of replicates (like the real data)
+    f9 = _score_frame(2045, 9, n_pat=1833)
+    rng = np.random.default_rng(5)
+    f9["correct"] = (rng.random(len(f9)) > (1 - f9["score"]) * 0.75).astype(int)
+    f10, fe = _score_frame(2047, 10, n_pat=1782), _score_frame(20000, 12)
+    frozen = prules.fit_all(f9["score"].to_numpy(), f9["correct"].to_numpy().astype(bool),
+                            f9["record_id"].to_numpy(), f9["patient_id"].to_numpy(), cfg)
+    assert frozen["h2_status"] == "estimable"
+    res = confirm.analyse(f9, f10, fe, frozen, cfg, widen=True, n_boot=200)
+    assert res["H2"]["outcome"] == "not estimable" and res["H2_excluded_share"] > 0.025
+    d1 = res["H2_deviation_D1"]
+    assert d1["label"].startswith("DEVIATION D1") and d1["excluded_share"] == 0.0
+    assert d1["outcome"] != "not estimable" and d1["B_used"] == 200

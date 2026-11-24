@@ -47,7 +47,7 @@ import pandas as pd
 
 from . import runlog
 from .config import PipelineConfig, load_config, threshold_grid
-from .rules import BINDING, fit_grid_rule
+from .rules import BINDING, NOT_BINDING, fit_grid_rule
 
 SQRT2 = math.sqrt(2.0)
 
@@ -176,6 +176,11 @@ def analyse(f9: pd.DataFrame, f10: pd.DataFrame, ext: pd.DataFrame, frozen: dict
     _, g9 = patient_groups(rf_rid, rf_pid)
     _, g10 = patient_groups(f10["record_id"].astype(str).to_numpy(), f10["patient_id"].astype(str).to_numpy())
     dcov_a, v_c, v10_c, excl = [], [], [], 0
+    # Deviation D1 (decided 24 Nov 2026 before any held-out inference; prereg/deviations_log.md):
+    # a replicate where rule (c) is not binding keeps the procedure's own output, threshold 0.40
+    # (last grid value), instead of being excluded. Attainability failures are still excluded.
+    d1_v, d1_v10, d1_excl = [], [], 0
+    loosest = threshold_grid(cfg)[-1]
     c1 = {"V_b": [], "cov_b": [], "cov_c": [], "Vb_minus_Vc": [], "covb_minus_covc": [], "cov_a_ext": [], "risk_a_ext": []}
     for ss in streams:
         rng = np.random.default_rng(ss)
@@ -196,6 +201,17 @@ def analyse(f9: pd.DataFrame, f10: pd.DataFrame, ext: pd.DataFrame, frozen: dict
         dcov_a.append(cae - ca10)
         c1["cov_a_ext"].append(cae)
         c1["risk_a_ext"].append(rae)
+        tc_d1 = t["c"] if t["c_outcome"] == BINDING else (loosest if t["c_outcome"] == NOT_BINDING else None)
+        if tc_d1 is None:
+            d1_excl += 1
+        else:
+            _, r10d = cov_risk(s10[all10], c10[all10], tc_d1)
+            _, red = cov_risk(se[ie], ce[ie], tc_d1)
+            if math.isnan(r10d) or math.isnan(red):
+                d1_excl += 1
+            else:
+                d1_v.append(red - alpha)
+                d1_v10.append(r10d - alpha)
         if t["c_outcome"] != BINDING:
             excl += 1
             continue
@@ -246,6 +262,27 @@ def analyse(f9: pd.DataFrame, f10: pd.DataFrame, ext: pd.DataFrame, frozen: dict
                          "point": point["c"]["V_ext"] - (point["c"]["V10"] if gate else 0.0), **ci,
                          "outcome": h2_outcome(ci["confirmatory"], y, float(frozen["Y_points"])),
                          "B_used": int(len(v_c_a))}
+    # Deviation D1, reported after the registered H2 and labelled as a deviation
+    if frozen["h2_status"] == "estimable" and taus["c"] is not None:
+        share = d1_excl / b
+        d1: dict = {"label": "DEVIATION D1 (decided before held-out inference): not-binding replicates use "
+                             "threshold 0.40 instead of being excluded; secondary to the registered H2",
+                    "excluded_share": share}
+        if share > float(cfg["bootstrap"]["max_excluded_share"]):
+            d1["outcome"] = "not estimable"
+        else:
+            v, v10 = np.asarray(d1_v), np.asarray(d1_v10)
+            gate_ci = interval(v10, widen=False)["plain"]
+            gate = gate_ci["lo"] > 0
+            stat = v - v10 if gate else v
+            ci = interval(stat, widen)
+            y = float(frozen["Y_points"]) / 100.0
+            d1.update({"statistic": "V(c) minus V10(c) (transfer-specific)" if gate else "V(c)", "gate_fired": gate,
+                       "V10_plain_interval": gate_ci,
+                       "point": point["c"]["V_ext"] - (point["c"]["V10"] if gate else 0.0), **ci,
+                       "outcome": h2_outcome(ci["confirmatory"], y, float(frozen["Y_points"])),
+                       "B_used": int(len(v))})
+        res["H2_deviation_D1"] = d1
     return res
 
 
@@ -297,9 +334,10 @@ def main(argv: list[str] | None = None) -> int:
                           widen=not a.no_widen, n_boot=a.n_boot)
             f = run.dir / "confirmatory.json"
             f.write_text(json.dumps(res, indent=2))
-            run.record["summary"] = {"H1": res["H1"]["outcome"], "H2": res["H2"]["outcome"]}
+            run.record["summary"] = {"H1": res["H1"]["outcome"], "H2": res["H2"]["outcome"],
+                                     "H2_deviation_D1": res.get("H2_deviation_D1", {}).get("outcome")}
             run.finish("ok", outputs=[f])
-            print(json.dumps({"H1": res["H1"], "H2": res["H2"]}, indent=1))
+            print(json.dumps({"H1": res["H1"], "H2": res["H2"], "H2_deviation_D1": res.get("H2_deviation_D1")}, indent=1))
     except BaseException as exc:
         run.finish("failed", error=repr(exc))
         raise
