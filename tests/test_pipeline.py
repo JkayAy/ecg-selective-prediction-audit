@@ -292,10 +292,123 @@ def test_build_arrays_on_synthetic_zips():
         cz = write_zip(d / "chap.zip", chap)
         out = d / "arrays"
         assert pb.main(["--ptbxl-zip", str(pz), "--chapman-zip", str(cz), "--manifests", str(md),
-                        "--out", str(out), "--splits", "ptbxl_rulefit", "chapman",
+                        "--out", str(out), "--splits", "ptbxl_rulefit", "chapman", "chapman_other",
                         "--runs-dir", str(d / "runs"), "--logs-dir", str(d / "logs")]) == 0
         z = np.load(out / "ptbxl_rulefit.npz")
         assert z["record_id"].tolist() == ["1", "2", "5"] and z["y"].tolist() == [0, 4, 2]
         assert z["x"].shape == (3, 12, 1000)
         c = np.load(out / "chapman.npz")
         assert c["record_id"].tolist() == ["JS1"] and c["x"].shape == (1, 12, 1000)
+        o = np.load(out / "chapman_other.npz")
+        assert o["record_id"].tolist() == ["JS2", "JS3", "JS5"] and o["y"].tolist() == [1, 1, -1]  # duplicates keep their class
+        assert o["in_duplicate_pair"].tolist() == [True, True, False] and o["label_class"].tolist() == ["SB", "SB", "multi"]
+
+
+# ------------------------------------------------------------------ confirmatory analysis
+
+def _score_frame(n, seed, shift=0.0, err_boost=0.0, n_pat=None, b=4.0):
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    s = np.clip(1 - 0.8 * rng.beta(0.4, b, n) - shift, 0.2, 1.0)  # smaller b: more low scores
+    correct = rng.random(n) > np.clip((1 - s) * 1.8 + err_boost, 0, 1)  # ~13% overall error
+    pid = rng.integers(0, n_pat or n, n)
+    return pd.DataFrame({"record_id": [str(i) for i in range(n)], "patient_id": [str(p) for p in pid],
+                         "score": s, "correct": correct.astype(int)})
+
+
+def test_interval_widening_formula():
+    from p5 import confirm
+    v = np.random.default_rng(0).normal(size=4000)
+    ci = confirm.interval(v, widen=True)
+    p, c = ci["plain"], ci["confirmatory"]
+    assert abs((c["hi"] - c["median"]) - np.sqrt(2) * (p["hi"] - p["median"])) < 1e-12
+    assert abs((c["median"] - c["lo"]) - np.sqrt(2) * (p["median"] - p["lo"])) < 1e-12
+
+
+def test_confirmatory_analysis_detects_large_shift_and_not_small():
+    from p5 import confirm
+    cfg = pconfig.load_config()
+    f9, f10 = _score_frame(2045, 9, n_pat=1833), _score_frame(2047, 10, n_pat=1782)
+    rid = f9["record_id"].to_numpy()
+    frozen = prules.fit_all(f9["score"].to_numpy(), f9["correct"].to_numpy().astype(bool), rid,
+                            f9["patient_id"].to_numpy(), cfg)
+    big = confirm.analyse(f9, f10, _score_frame(20000, 11, b=1.5, err_boost=0.08), frozen, cfg, widen=True, n_boot=200)
+    assert big["H1"]["outcome"].startswith("supported"), big["H1"]
+    assert frozen["h2_status"] == "estimable" and frozen["alpha"] == 0.05, frozen["ladder"]
+    assert big["H2"]["outcome"].startswith("supported"), big["H2"]
+    same = confirm.analyse(f9, f10, _score_frame(20000, 12), frozen, cfg, widen=True, n_boot=200)
+    assert same["H1"]["outcome"].startswith("contradicted"), same["H1"]
+    assert not same["H2"]["outcome"].startswith("supported"), same["H2"]
+    assert same["H2_excluded_share"] <= 0.025
+
+
+def test_class_weights_mean_one_over_records():
+    from p5 import train as ptrain
+    y = np.array([0] * 80 + [1] * 5 + [2] * 5 + [3] * 4 + [4] * 6)
+    w = ptrain.class_weights(y)
+    assert abs(np.mean(w[y]) - 1.0) < 1e-12 and w[1] > w[0]
+
+
+def _prob_frame(n, seed, noise=1.0, n_pat=None):
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    y = rng.choice(5, n, p=[0.6, 0.15, 0.1, 0.05, 0.1])
+    z = rng.normal(size=(n, 5)) * noise
+    z[np.arange(n), y] += 3.0
+    p = np.exp(z) / np.exp(z).sum(1, keepdims=True)
+    pred = p.argmax(1)
+    df = pd.DataFrame({"record_id": [str(i) for i in range(n)],
+                       "patient_id": [str(x) for x in rng.integers(0, n_pat or n, n)],
+                       "y": y, "pred": pred, "score": p.max(1), "correct": (pred == y).astype(int)})
+    for j, c in enumerate(["SR", "SB", "ST", "SA", "AFIB"]):
+        df[f"p_{c}"] = p[:, j]
+    return df, z
+
+
+def test_exploratory_pieces_run_on_synthetic_frames():
+    import pandas as pd
+    from p5 import exploratory as ex
+    cfg = pconfig.load_config()
+    f9, z9 = _prob_frame(2045, 1, n_pat=1833)
+    f10, z10 = _prob_frame(2047, 2, n_pat=1782)
+    fe, ze = _prob_frame(6000, 3, noise=1.3)
+    frozen = prules.fit_all(f9["score"].to_numpy(), f9["correct"].to_numpy().astype(bool),
+                            f9["record_id"].to_numpy(), f9["patient_id"].to_numpy(), cfg)
+    taus, alpha = ex.thresholds(frozen), frozen["alpha"]
+    # H3 with demographics
+    rng = np.random.default_rng(0)
+    fe["age_band"] = [ex.age_band(a) for a in rng.choice([25, 50, 70, 95, 300, np.nan], len(fe))]
+    fe["sex"] = rng.choice(["M", "F", None], len(fe))
+    mix = np.bincount(f10["y"], minlength=5) / len(f10)
+    h = ex.h3(fe, taus, mix, 20, 1, None)
+    assert h["sex"]["excluded_missing"] > 0 and any(e["quantity"] == "abstention_std" for e in h["estimates"])
+    assert ex.age_band(300) == "90+" and ex.age_band(150) is None and ex.age_band(64.9) == "40-64"
+    # S1, label-set-correct and duplicates on a synthetic 'other' frame
+    other, _ = _prob_frame(300, 4)
+    other["label_class"] = ["multi"] * 100 + ["none"] * 150 + ["SB"] * 50
+    other["dx_codes"] = ["426177001;427393009"] * 100 + ["164890007"] * 75 + ["59118001"] * 75 + ["426177001"] * 50
+    other["in_duplicate_pair"] = [False] * 250 + [True] * 50
+    other.loc[250:, "y"] = 1
+    other["record_id"] = [f"JS{i:05d}" for i in range(300)]
+    s1 = ex.s1(other, fe, taus)
+    assert s1["flutter_coded_none"]["n"] == 75 and s1["multi_class"]["n"] == 100
+    lsc = ex.label_set_correct(fe, other, taus, alpha)
+    assert lsc["n_multi_added"] == 100
+    groups = {r: f"G{i // 2}" for i, r in enumerate(other["record_id"][250:])}
+    dh = ex.duplicate_handling(fe, other, taus, alpha, groups)
+    assert dh["keep_both"]["n_added"] == 50 and dh["keep_one_first_record_id"]["n_added"] == 25
+    # S2, S3, sensitivities
+    s2 = ex.s2(fe, alpha, cfg)
+    assert set(s2) == {"100", "250", "500"}
+    p = lambda d: d[[f"p_{c}" for c in ex.CLASSES]].to_numpy()  # noqa: E731
+    s3 = ex.s3(p(f9), f9["y"].to_numpy(), f9["record_id"].to_numpy(), f9["patient_id"].to_numpy(),
+               p(f10), f10["y"].to_numpy(), p(fe), fe["y"].to_numpy(), cfg)
+    assert set(s3) == {"three_class", "afib_vs_rest"}
+    toff = ex.temperature_off(np.stack([z9, z9]), f9["y"].to_numpy(), f9["record_id"].to_numpy(),
+                              f9["patient_id"].to_numpy(), np.stack([z10, z10]), f10["y"].to_numpy(),
+                              np.stack([ze, ze]), fe["y"].to_numpy(), cfg)
+    assert "a" in toff
+    iw = ex.importance_weighted(f10, fe, taus, alpha, 20)
+    assert "delta_cov_a_weighted" in iw
+    rb = ex.rate_boundary(fe, taus)
+    assert 0 <= rb["rate_boundary_share_all"] <= 1

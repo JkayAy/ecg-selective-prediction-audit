@@ -104,14 +104,22 @@ def predict_logits(model: nn.Module, x: np.ndarray, device: str, batch: int = 51
     return np.concatenate(outs) if outs else np.zeros((0, 5))
 
 
+def class_weights(y: np.ndarray, k: int = 5) -> np.ndarray:
+    """w_k = N / (K * n_k) (sensitivity config, classweighted variant)."""
+    n = np.bincount(y, minlength=k).astype(float)
+    if (n == 0).any():
+        raise ValueError("a class has no training records")
+    return len(y) / (k * n)
+
+
 def train_model(cfg: PipelineConfig, hp: dict, seed: int, train: Split, tune: Split, device: str,
-                max_epochs: int | None = None) -> TrainResult:
+                max_epochs: int | None = None, weights: np.ndarray | None = None) -> TrainResult:
     tc = cfg["training"]
     set_determinism(seed)
     model = ResNet1d(cfg["model"], int(hp["base_width"])).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=hp["lr"], weight_decay=hp["weight_decay"],
                             betas=tuple(tc["betas"]))
-    loss_fn = nn.CrossEntropyLoss()
+    loss_fn = nn.CrossEntropyLoss(weight=None if weights is None else torch.tensor(weights, dtype=torch.float32, device=device))
     gen = torch.Generator().manual_seed(seed)
     n, bs = len(train), int(tc["batch_size"])
     epochs = int(max_epochs if max_epochs is not None else tc["max_epochs"])
@@ -197,34 +205,65 @@ def _device(req: str) -> str:
     return req
 
 
+def variant_train(a, train: Split) -> tuple[Split, np.ndarray | None, dict]:
+    """Apply a section-10 training variant (configs/sensitivity_v1.0.json). Primary: unchanged."""
+    if a.variant == "primary":
+        return train, None, {}
+    if a.variant == "classweighted":
+        w = class_weights(train.y)
+        return train, w, {"class_weights": w.tolist()}
+    if a.variant == "validated":
+        import io
+        import zipfile
+
+        import pandas as pd
+        if not a.ptbxl_zip:
+            raise SystemExit("--ptbxl-zip is needed for the validated variant")
+        with zipfile.ZipFile(a.ptbxl_zip) as zf:
+            name = next(m for m in zf.namelist() if m.endswith("ptbxl_database.csv"))
+            db = pd.read_csv(io.BytesIO(zf.read(name)))
+        ok = set(db.loc[db["validated_by_human"].astype(bool), "ecg_id"].astype(int).astype(str))
+        keep = np.array([r in ok for r in train.record_id.astype(str)])
+        sub = Split(train.name + "_validated", train.x[keep], train.y[keep], train.record_id[keep], train.patient_id[keep])
+        return sub, None, {"n_train_before": int(len(train)), "n_train_validated": int(keep.sum())}
+    raise ValueError(a.variant)
+
+
 def stage_search(cfg: PipelineConfig, a, run) -> dict:
     train, tune = load_split(TRAIN, a.array_dir), load_split(TUNE, a.array_dir)
+    train, w, vinfo = variant_train(a, train)
+    run.record["variant"] = {"name": a.variant, **vinfo}
     seed = int(cfg["search"]["trial_training_seed"])
     results = []
     for hp in sample_configs(cfg):
-        r = train_model(cfg, hp, seed, train, tune, a.device, a.max_epochs)
+        r = train_model(cfg, hp, seed, train, tune, a.device, a.max_epochs, w)
         results.append({**hp, "best_epoch": r.best_epoch, "tune_log_loss": r.best_tune_log_loss,
                         "epochs_run": len(r.history)})
         print(json.dumps(results[-1]), flush=True)
     best = min(results, key=lambda d: (d["tune_log_loss"], d["trial"]))
     out = {"trials": results, "selected": {k: best[k] for k in ("trial", "lr", "weight_decay", "base_width")},
-           "selection_rule": cfg["search"]["selection"]}
+           "selection_rule": cfg["search"]["selection"], "variant": a.variant}
     f = run.dir / "search_results.json"
     f.write_text(json.dumps(out, indent=2))
     return {"outputs": [f], "summary": out["selected"]}
 
 
 def stage_ensemble(cfg: PipelineConfig, a, run) -> dict:
-    sel = json.loads((Path(a.search_run) / "search_results.json").read_text())["selected"]
+    sr = json.loads((Path(a.search_run) / "search_results.json").read_text())
+    sel = sr["selected"]
     check_upstream_run(Path(a.search_run), cfg, a.smoke)
+    if sr.get("variant", "primary") != a.variant:
+        raise RuntimeError(f"search run variant {sr.get('variant', 'primary')} != {a.variant}")
     seeds = cfg["ensembles"][a.set]["seeds"]
     train, tune, rf = (load_split(s, a.array_dir) for s in (TRAIN, TUNE, RULEFIT))
+    train, w, vinfo = variant_train(a, train)
+    run.record["variant"] = {"name": a.variant, **vinfo}
     ck, pr = run.dir / "checkpoints", run.dir / "predictions"
     ck.mkdir(exist_ok=True)
     pr.mkdir(exist_ok=True)
     tune_logits, rf_logits, members, outputs = [], [], [], []
     for s in seeds:
-        r = train_model(cfg, sel, int(s), train, tune, a.device, a.max_epochs)
+        r = train_model(cfg, sel, int(s), train, tune, a.device, a.max_epochs, w)
         f = ck / f"member_seed{s}.pt"
         torch.save({"state": r.state, "hp": sel, "seed": int(s)}, f)
         model = load_model(cfg, sel, r.state, a.device)
@@ -251,7 +290,7 @@ def stage_ensemble(cfg: PipelineConfig, a, run) -> dict:
             fh.write(f"{rf.record_id[i]},{rf.patient_id[i]},{int(rf.y[i])},{int(pred[i])},{p9[i].max():.17g},"
                      f"{int(pred[i] == rf.y[i])},{mi[i]:.17g},{single[i]:.17g}\n")
     outputs.append(scores)
-    summary = {"set": a.set, "selected_hp": sel, "temperature": t, "members": members,
+    summary = {"set": a.set, "variant": a.variant, "selected_hp": sel, "temperature": t, "members": members,
                "fold8_log_loss_tempered": log_loss(p8, tune.y),
                "fold8_log_loss_untempered": log_loss(ensemble_proba(tune_logits, 1.0), tune.y),
                "fold9_error_rate": float(np.mean(pred != rf.y)), "fold9_n": int(len(rf))}
@@ -265,6 +304,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("stage", choices=["search", "ensemble"])
     ap.add_argument("--set", choices=["A", "B"], default="A")
     ap.add_argument("--search-run")
+    ap.add_argument("--variant", choices=["primary", "classweighted", "validated"], default="primary",
+                    help="section-10 training variant (configs/sensitivity_v1.0.json)")
+    ap.add_argument("--ptbxl-zip", help="validated variant: reads validated_by_human from ptbxl_database.csv")
     ap.add_argument("--config")
     ap.add_argument("--array-dir", default=str(ARRAY_DIR))
     ap.add_argument("--device", default="auto")
@@ -277,6 +319,8 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--max-epochs is only allowed with --smoke")
     if a.stage == "ensemble" and not a.search_run:
         ap.error("--search-run is required for the ensemble stage")
+    if a.variant != "primary" and a.set != "A":
+        ap.error("variants are trained as one ensemble with seeds 0-4 (--set A)")
     a.device = _device(a.device)
     cfg = load_config(a.config)
     if not a.smoke:
@@ -286,7 +330,9 @@ def main(argv: list[str] | None = None) -> int:
     run = runlog.start_run(f"p5.train.{a.stage}", argv=sys.argv if argv is None else argv,
                            input_files=[cfg.path] + [Path(a.array_dir) / f"{s}.npz" for s in (TRAIN, TUNE, RULEFIT)]
                            + ([Path(a.search_run) / "search_results.json", Path(a.search_run) / "run.json"]
-                              if a.search_run else []),
+                              if a.search_run else [])
+                           + ([Path(a.ptbxl_zip)] if a.variant == "validated" and a.ptbxl_zip else [])
+                           + [cfg.path.parent / "sensitivity_v1.0.json"],
                            seed=None, **kw)
     run.record.update({"config_sha256": cfg.file_sha256, "smoke": bool(a.smoke), "device": a.device,
                        "torch": torch.__version__})

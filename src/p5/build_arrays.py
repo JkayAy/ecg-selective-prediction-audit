@@ -5,7 +5,7 @@ none are not scored). Chapman: both copies of every identical-signal pair are
 removed (manifests/chapman_duplicates.csv). Output per split, under ``--out``
 (default ``data/arrays``, git-ignored):
 
-    <split>.npz  with  x (N, 12, 1000) float32, y (N,) int64, record_id (N,), patient_id (N,)
+    <split>.npz  with  x (N, 12, 1000) float32, y (N,) int64 (-1 when not one of the five classes), record_id (N,), patient_id (N,)
 
 Splits: ptbxl_train, ptbxl_tune, ptbxl_rulefit, ptbxl_test, chapman. Building an
 array is not inference; ``p5.splits.load_split`` enforces the lock before
@@ -33,7 +33,7 @@ from .signals import SignalError, preprocess, read_chapman, read_ptbxl
 from .zipio import iter_members, stem
 
 PTBXL_SPLITS = {"ptbxl_train": "train", "ptbxl_tune": "tune", "ptbxl_rulefit": "rulefit", "ptbxl_test": "test"}
-ALL_SPLITS = list(PTBXL_SPLITS) + ["chapman"]
+ALL_SPLITS = list(PTBXL_SPLITS) + ["chapman", "chapman_other"]
 
 
 def ptbxl_table(manifest: pd.DataFrame, classes: list[str], split: str) -> pd.DataFrame:
@@ -51,6 +51,19 @@ def chapman_table(manifest: pd.DataFrame, dups: pd.DataFrame, classes: list[str]
     # No patient IDs in Chapman: each record is its own unit (repeat-recording CHECK open).
     m["patient_id"] = m["record_id"]
     return m.sort_values("record_id")[["record_id", "patient_id", "label_class"]].reset_index(drop=True)
+
+
+def chapman_other_table(manifest: pd.DataFrame, dups: pd.DataFrame, classes: list[str]) -> pd.DataFrame:
+    """Every Chapman record not in the primary array: multi, none, and both copies of duplicate pairs."""
+    dup_ids = set(dups["record_id"].astype(str))
+    m = manifest.copy()
+    m["record_id"] = m["record_id"].astype(str)
+    primary = m["label_class"].isin(classes) & ~m["record_id"].isin(dup_ids)
+    m = m[~primary].copy()
+    m["patient_id"] = m["record_id"]
+    m["in_duplicate_pair"] = m["record_id"].isin(dup_ids)
+    m["dx_codes"] = m["dx_codes"].fillna("").astype(str)
+    return m.sort_values("record_id")[["record_id", "patient_id", "label_class", "dx_codes", "in_duplicate_pair"]].reset_index(drop=True)
 
 
 def _index(zf: zipfile.ZipFile, suffixes: tuple[str, ...], must_contain: str | None = None) -> dict[str, dict[str, str]]:
@@ -76,6 +89,9 @@ def build(table: pd.DataFrame, zf: zipfile.ZipFile, dataset: str, cfg, run) -> d
         reader, second = read_chapman, ".mat"
     xs, ys, rids, pids = [], [], [], []
     failed: list[tuple[str, str]] = []
+    extra_lab: list[str] = []
+    extra_dx: list[str] = []
+    extra_dup: list[bool] = []
     flat_records = flat_leads = 0
     for r in table.itertuples(index=False):
         ent = idx.get(key(r.record_id), {})
@@ -92,7 +108,10 @@ def build(table: pd.DataFrame, zf: zipfile.ZipFile, dataset: str, cfg, run) -> d
             flat_records += 1
             flat_leads += pre.flat_leads
         xs.append(pre.x)
-        ys.append(classes.index(r.label_class))
+        ys.append(classes.index(r.label_class) if r.label_class in classes else -1)
+        extra_lab.append(r.label_class)
+        extra_dx.append(getattr(r, "dx_codes", ""))
+        extra_dup.append(bool(getattr(r, "in_duplicate_pair", False)))
         rids.append(r.record_id)
         pids.append(r.patient_id)
     out = {
@@ -101,6 +120,10 @@ def build(table: pd.DataFrame, zf: zipfile.ZipFile, dataset: str, cfg, run) -> d
         "record_id": np.asarray(rids),
         "patient_id": np.asarray(pids),
     }
+    if "dx_codes" in table.columns:  # chapman_other keeps labels and Dx codes for S1 and the sensitivities
+        out["label_class"] = np.asarray(extra_lab)
+        out["dx_codes"] = np.asarray(extra_dx)
+        out["in_duplicate_pair"] = np.asarray(extra_dup, dtype=bool)
     return {"arrays": out, "n_in": len(table), "n_out": len(xs), "failed": failed,
             "flat_records": flat_records, "flat_leads": flat_leads}
 
@@ -125,7 +148,14 @@ def main(argv: list[str] | None = None) -> int:
     outputs, summary = [], {}
     try:
         for split in a.splits:
-            if split == "chapman":
+            if split == "chapman_other":
+                if not a.chapman_zip:
+                    raise SystemExit("--chapman-zip needed")
+                table = chapman_other_table(pd.read_csv(md / "chapman_manifest.csv", dtype={"record_id": str}),
+                                            pd.read_csv(md / "chapman_duplicates.csv", dtype={"record_id": str}),
+                                            cfg["data"]["classes"])
+                zpath, ds = a.chapman_zip, "chapman"
+            elif split == "chapman":
                 if not a.chapman_zip:
                     raise SystemExit("--chapman-zip needed")
                 table = chapman_table(pd.read_csv(md / "chapman_manifest.csv", dtype={"record_id": str}),

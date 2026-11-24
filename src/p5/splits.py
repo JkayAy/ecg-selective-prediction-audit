@@ -25,6 +25,7 @@ class Split:
     y: np.ndarray
     record_id: np.ndarray
     patient_id: np.ndarray
+    extra: dict | None = None  # chapman_other: label_class, dx_codes, in_duplicate_pair
 
     def __len__(self) -> int:
         return len(self.y)
@@ -33,7 +34,8 @@ class Split:
 def load_split(name: str, array_dir: str | Path = ARRAY_DIR, lock_dir: str | Path = LOCK_DIR) -> Split:
     require_lock(name, lock_dir)
     with np.load(Path(array_dir) / f"{name}.npz", allow_pickle=False) as z:
-        s = Split(name, z["x"], z["y"], z["record_id"], z["patient_id"])
+        extra = {k: z[k] for k in ("label_class", "dx_codes", "in_duplicate_pair") if k in z.files}
+        s = Split(name, z["x"], z["y"], z["record_id"], z["patient_id"], extra or None)
     if s.x.ndim != 3 or s.x.shape[0] != len(s.y):
         raise ValueError(f"{name}: bad array shapes {s.x.shape} / {s.y.shape}")
     return s
