@@ -430,3 +430,16 @@ def test_deviation_d1_keeps_not_binding_replicates():
     d1 = res["H2_deviation_D1"]
     assert d1["label"].startswith("DEVIATION D1") and d1["excluded_share"] == 0.0
     assert d1["outcome"] != "not estimable" and d1["B_used"] == 200
+
+
+def test_collect_lock_files_covers_requirements():
+    with tempfile.TemporaryDirectory() as d:
+        run = Path(d) / "P5-X"
+        (run / "checkpoints").mkdir(parents=True)
+        (run / "checkpoints" / "member_seed0.pt").write_bytes(b"w")
+        (run / "rules_fold9.json").write_text("{}")
+        (run / "run.json").write_text("{}")
+        files = plock.collect_lock_files(1, [run])
+        keys = [str(f) for f in files]
+        assert any(k.endswith("member_seed0.pt") for k in keys) and any(k.endswith("rules_fold9.json") for k in keys)
+        assert any(k.endswith("preregistration_note_v1.0_FROZEN.md") for k in keys)

@@ -81,7 +81,8 @@ def write_lock(step: int, files: Iterable[str | Path], tag: str, lock_dir: str |
     if step == 2 and not (ld / "lock1.json").exists():
         raise LockError("lock 2 needs lock 1")
     commit = _git("rev-parse", "HEAD")
-    dirty = bool(_git("status", "--porcelain"))
+    # tracked files only: run folders and arrays are untracked by design and are hashed below instead
+    dirty = bool(_git("status", "--porcelain", "--untracked-files=no"))
     if require_clean_git and (commit is None or dirty):
         raise LockError("working tree must be a clean git checkout to lock")
     hashes = {}
@@ -128,3 +129,39 @@ def require_lock(split: str, lock_dir: str | Path = LOCK_DIR, check_tag: bool = 
     steps = (1,) if split in LOCK1_ONLY else (1, 2)
     for step in steps:
         verify_lock(step, lock_dir, check_tag)
+
+
+def collect_lock_files(step: int, run_dirs: list[str | Path]) -> list[Path]:
+    """Required files plus, from each run folder, its run.json and every artefact that fixes a model or a rule."""
+    files = [REPO_ROOT / r for r in required_files(step)]
+    files += [p for p in sorted((REPO_ROOT / "scripts").glob("*")) if p.is_file()]
+    files += [REPO_ROOT / "configs" / "sensitivity_v1.0.json"]
+    for d in run_dirs:
+        d = Path(d)
+        for pat in ("run.json", "search_results.json", "ensemble_summary.json", "rules_fold9.json",
+                    "checkpoints/*.pt", "predictions/fold9_scores.csv", "predictions/logits.npz"):
+            files += sorted(d.glob(pat))
+    seen, out = set(), []
+    for f in files:
+        if f.resolve() not in seen and f.is_file():
+            seen.add(f.resolve())
+            out.append(f)
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Write lock 1 or 2 (pre-registration section 9).")
+    ap.add_argument("--step", type=int, choices=[1, 2], required=True)
+    ap.add_argument("--tag", required=True, help="name of the signed tag the author will push for this lock")
+    ap.add_argument("--runs", nargs="+", required=True, help="run folders whose artefacts are locked")
+    a = ap.parse_args(argv)
+    files = collect_lock_files(a.step, a.runs)
+    out = write_lock(a.step, files, a.tag)
+    rec = json.loads(out.read_text())
+    print(f"{out}: {len(rec['files_sha256'])} files, commit {rec['git_commit']}, tag to push: {rec['tag']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
