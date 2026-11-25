@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/exploratory.py",
+    "--ensemble-run",
+    "runs/P5-20261124-003",
+    "--rules-run",
+    "runs/P5-20261124-004",
+    "--fold10-run",
+    "runs/P5-20261124-014",
+    "--chapman-run",
+    "runs/P5-20261124-018",
+    "--chapman-other-run",
+    "runs/P5-20261124-019"
+  ],
+  "end_time_utc": "2026-11-24T22:06:46+00:00",
+  "git_commit": "d1afdc08365ea527c74a12dcbd36236b818f2b7a",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-003/predictions/logits.npz": "f5ed6e481c50b94ed75f623d8468ac415f9747300418b3a1783bc84c65d34e5b",
+    "runs/P5-20261124-004/rules_fold9.json": "a30ae9810f9cdbec6f52b2ee669930d6c852a64b61d24303585bad9ac6f4ea19",
+    "runs/P5-20261124-014/ptbxl_test_member_logits.npz": "81d8302328df940ab3abe224da3843ab1a6b919003490f3fd31c463c1e753535",
+    "runs/P5-20261124-014/ptbxl_test_scores.csv": "fbe9be34fbf328c969222640878e652c5b061328c9587c72d81de6d6e04f131b",
+    "runs/P5-20261124-018/chapman_member_logits.npz": "ba999a4ce80ca5186df237714d6ceaa56e49a922793ad43f9ba7db745f9f3163",
+    "runs/P5-20261124-018/chapman_scores.csv": "b48e274a999c2b336a88be0422da1b37a10b2deeded55d5f08375080fed89851",
+    "runs/P5-20261124-019/chapman_other_scores.csv": "c590232ee86d8a25fff9c35b24e4d9bdd94a6df5ed543de992c15b5d1f661963"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-028/exploratory.json": "7d5d5a9c5cf5fdbbb2c4d23b43b339c759be5bc2d7963b64dfcdcf9be41a193a"
+  },
+  "run_id": "P5-20261124-028",
+  "script": "p5.exploratory",
+  "seed": 2000,
+  "start_time_utc": "2026-11-24T22:03:46+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

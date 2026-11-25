@@ -1,0 +1,59 @@
+{
+  "alpha": 0.05,
+  "Y_points": 2.0,
+  "h2_status": "estimable",
+  "ladder": [
+    {
+      "alpha": 0.05,
+      "rule_c": {
+        "threshold": 0.75,
+        "outcome": "binding",
+        "n_accepted": 1557,
+        "k_errors": 63
+      }
+    }
+  ],
+  "rule_a": {
+    "threshold": 0.667700033204912,
+    "coverage": 0.8997555012224939,
+    "selective_risk": 0.05543478260869565,
+    "n_accepted": 1840
+  },
+  "rule_b": {
+    "threshold": 0.69,
+    "outcome": "binding",
+    "n_accepted": 1627,
+    "k_errors": 79,
+    "fold9_subsample": {
+      "coverage": 0.8876159301691217,
+      "selective_risk": 0.04855562384757222,
+      "n_accepted": 1627
+    },
+    "fold9_all": {
+      "coverage": 0.8845965770171149,
+      "selective_risk": 0.04975124378109453,
+      "n_accepted": 1809
+    }
+  },
+  "rule_c": {
+    "threshold": 0.75,
+    "outcome": "binding",
+    "n_accepted": 1557,
+    "k_errors": 63,
+    "fold9_subsample": {
+      "coverage": 0.8494271685761048,
+      "selective_risk": 0.04046242774566474,
+      "n_accepted": 1557
+    },
+    "fold9_all": {
+      "coverage": 0.8449877750611247,
+      "selective_risk": 0.04050925925925926,
+      "n_accepted": 1728
+    }
+  },
+  "fold9_n_records": 2045,
+  "subsample_n": 1833,
+  "subsample_record_ids_sha256": "bb30b9127362bc445447e9e1891ec42290fdf2055f0cc61ae0838ae20ef29a89",
+  "no_abstention_error_fold9": 0.09339853300733496,
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c"
+}

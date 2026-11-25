@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/rules.py",
+    "--scores",
+    "runs/P5-20261124-009/predictions/fold9_scores.csv"
+  ],
+  "end_time_utc": "2026-11-24T21:42:29+00:00",
+  "git_commit": "8f074764426d9a4c529c1a210aa441f834d8d609",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-009/predictions/fold9_scores.csv": "e59a874ef07e50ffa1e714a17283e8196c14eb332a9d3f95939f0117477ea774"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-010/rules_fold9.json": "7e55484c50e7d14fcf32512c28e5cbc18a775e2b0a901973ad4552e6a040225d"
+  },
+  "run_id": "P5-20261124-010",
+  "script": "p5.rules",
+  "seed": 4000,
+  "start_time_utc": "2026-11-24T21:42:29+00:00",
+  "status": "ok",
+  "summary": {
+    "Y_points": 2.0,
+    "alpha": 0.05,
+    "h2_status": "estimable"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}
