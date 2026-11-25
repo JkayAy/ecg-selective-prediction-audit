@@ -166,8 +166,8 @@ def main() -> int:
                     f"{f(d1.get('point'))} {ci(d1)} | {d1.get('outcome', 'n/a').split(':')[0]} | {SRC[key]} |")
     t2 = ("| Model | delta_cov(a), points [95% CI, widened] | H1 | H2 as registered | V(c) under D1, points [95% CI] | "
           "H2 under D1 | Run |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
-    (TAB / "table2_confirmatory.md").write_text(t2)
-    outputs.append(TAB / "table2_confirmatory.md")
+    (TAB / "table3_hypothesis_tests_autogen.md").write_text(t2)
+    outputs.append(TAB / "table3_hypothesis_tests_autogen.md")
 
     # ---- Table 4: H3 (class-standardised abstention by subgroup, rule (c))
     ex = json.loads((R / SRC["expl"] / "exploratory.json").read_text())
@@ -184,9 +184,9 @@ def main() -> int:
                     f"{100 * e['point']:.1f} [{100 * e['ci']['lo']:.1f}, {100 * e['ci']['hi']:.1f}]" if e["ci"] else f"{100 * e['point']:.1f}")
                 lines.append(f"| {dsl} | {var.replace('_', ' ')} | {lev} | {info['n']:,} | {fmt(a)} | {fmt(s)} | "
                              f"{', '.join(info['unreliable_classes']) or 'none'} |")
-    (TAB / "table4_h3_subgroups.md").write_text("\n".join(lines) + f"\n\nSource: run {SRC['expl']} (rule (c), frozen threshold). "
+    (TAB / "table5_h3_subgroups.md").write_text("\n".join(lines) + f"\n\nSource: run {SRC['expl']} (rule (c), frozen threshold). "
                                                  "Class-standardised to the fold-10 class mix. Exploratory.\n")
-    outputs.append(TAB / "table4_h3_subgroups.md")
+    outputs.append(TAB / "table5_h3_subgroups.md")
     run.finish("ok", outputs=outputs)
     print("written:", len(outputs), "files")
     return 0
