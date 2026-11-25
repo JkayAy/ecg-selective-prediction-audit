@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "scripts/make_figures.py"
+  ],
+  "end_time_utc": "2026-11-25T12:02:37+00:00",
+  "git_commit": "de25aaf0acfa0344bb0633bb3ceff7c3cafd7f14",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/manifests/hr_check_records.csv": "acd3c16360cd74fa6dbf3700ae1bc18764f1cedf1f93486d76b4f0334231defa",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-004/rules_fold9.json": "a30ae9810f9cdbec6f52b2ee669930d6c852a64b61d24303585bad9ac6f4ea19",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-014/ptbxl_test_scores.csv": "fbe9be34fbf328c969222640878e652c5b061328c9587c72d81de6d6e04f131b",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-018/chapman_scores.csv": "b48e274a999c2b336a88be0422da1b37a10b2deeded55d5f08375080fed89851"
+  },
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig1_risk_coverage.caption.md": "5a866f9065a2d2e8df86eac378421d2fd6620dc5e6e96fc43c2657827d89ed46",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig1_risk_coverage.pdf": "3bc51217aa8d2d994df38670aa0da4b53d4ecc95b5ba93fc83883d32adbf912d",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig1_risk_coverage.png": "928eeef260591d00d37572f5da61c038370b9691d23b819f603936026ca841f7",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig2_confusion.caption.md": "7c002e081850fe84a2d8a67080763dc7e4f78b50103ace3d41b09a4035eed2cb",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig2_confusion.pdf": "4af88f8758f6c81dafaa558744603c74703b889b5e4c1e5eb1366c955196fa0f",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig2_confusion.png": "04b5578f4e67576f05d90962a8a537452b890ac09b9b0f585221858afdbed52d",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig3_heart_rate.caption.md": "f7a83cfc7e4f6e3b51f0a12ed862d95b101c010cee7a3a9531f40a6094b41002",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig3_heart_rate.pdf": "b4fff494fc627cebea02c61edbf4081f55040acee0e5966c842c358460203b51",
+    "/home/claude/ecg-selective-prediction-audit/docs/figures/fig3_heart_rate.png": "68692d93c1678ae2ab631e17b49f2b75f1d7b2bd7a8964ac21fd79dd0a401ded",
+    "/home/claude/ecg-selective-prediction-audit/docs/tables/table2_confirmatory.md": "6aa02c1810b33e0920537e2c8e03ef0e97af6beb839745d8d187b9b55b726f45",
+    "/home/claude/ecg-selective-prediction-audit/docs/tables/table4_h3_subgroups.md": "a85eca665dea049f2b9da4862c8edb0e1951976b649544fbf138965468891a43"
+  },
+  "run_id": "P5-20261125-004",
+  "script": "scripts.make_figures",
+  "seed": null,
+  "start_time_utc": "2026-11-25T12:02:35+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

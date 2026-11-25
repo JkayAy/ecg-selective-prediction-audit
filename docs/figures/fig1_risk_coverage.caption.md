@@ -1,0 +1,1 @@
+Figure 1. Risk-coverage curves of ensemble A on PTB-XL fold 10 (blue, solid) and Chapman (orange, dashed), for the five-class task (left) and the three-class task with SR, SB and ST merged (right). Markers show the thresholds frozen on fold 9 for rule (a) (circle) and rule (c) (square). Sources: runs P5-20261124-014, P5-20261124-018, P5-20261124-004, P5-20261125-003.
