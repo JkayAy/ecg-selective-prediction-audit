@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "scripts/h3_differences.py"
+  ],
+  "end_time_utc": "2026-11-25T12:28:47+00:00",
+  "git_commit": "4ae95df5efd8c89fa2adcd9bc07ead5b04178803",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/manifests/chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+    "/home/claude/ecg-selective-prediction-audit/manifests/ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-014/ptbxl_test_scores.csv": "fbe9be34fbf328c969222640878e652c5b061328c9587c72d81de6d6e04f131b",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-018/chapman_scores.csv": "b48e274a999c2b336a88be0422da1b37a10b2deeded55d5f08375080fed89851",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-026/confirmatory.json": "4435360359a4381f6bd418a6a98899533cf7a69effa334e37917ddc8887cb1a6"
+  },
+  "label": "EXPLORATORY CODE written after unblinding: registered H3 differences with bootstrap CIs; class-standardised selective risk is post hoc",
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261125-009/h3_differences.json": "1b2c73c66a211eff9fae6e47aa8bc72e340b8fd08c531c5a9bf7e24ee800fbfa"
+  },
+  "run_id": "P5-20261125-009",
+  "script": "scripts.h3_differences",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T12:27:18+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

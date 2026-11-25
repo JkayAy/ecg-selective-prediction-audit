@@ -1,0 +1,1645 @@
+{
+ "thresholds": {
+  "a": 0.8241960734062092,
+  "b": 0.5,
+  "c": 0.61
+ },
+ "B": 2000,
+ "fold10_class_mix": [
+  0.8172936003908158,
+  0.03126526624328285,
+  0.040058622374206154,
+  0.03712750366389839,
+  0.07425500732779677
+ ],
+ "missing": {
+  "fold10_age": 0,
+  "fold10_sex": 0,
+  "chapman_age": 2,
+  "chapman_sex": 4
+ },
+ "fold10": [
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "abstention_std",
+   "point": 0.08203257441453472,
+   "lo": 0.06609759232477488,
+   "hi": 0.09756652470121355,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_crude",
+   "point": 0.03790983606557374,
+   "lo": 0.02681164881543479,
+   "hi": 0.05020987572712852,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_std",
+   "point": 0.06377668933818181,
+   "lo": 0.053249698192346394,
+   "hi": 0.07417510569646174,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "abstention_std",
+   "point": 0.1106064057497071,
+   "lo": 0.09167337100841326,
+   "hi": 0.12946674790680415,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_crude",
+   "point": 0.03428571428571425,
+   "lo": 0.02296145419690538,
+   "hi": 0.046785463659147854,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_std",
+   "point": 0.050439864841588286,
+   "lo": 0.03984252650551697,
+   "hi": 0.06117297606042525,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "abstention_std",
+   "point": 0.028573831335172384,
+   "lo": 0.0026900616883521323,
+   "hi": 0.051722032936553954,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_crude",
+   "point": -0.0036241217798594905,
+   "lo": -0.021127518975108613,
+   "hi": 0.013647404224946398,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_std",
+   "point": -0.013336824496593527,
+   "lo": -0.028640333616271857,
+   "hi": 0.0020240916122086132,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "abstention_std",
+   "point": 0.061472627611484816,
+   "lo": 0.046548623804903204,
+   "hi": 0.07791909805120706,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_crude",
+   "point": 0.037371134020618535,
+   "lo": 0.025219094752036337,
+   "hi": 0.05156105296030668,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_std",
+   "point": 0.06821481985560919,
+   "lo": 0.05684256699487587,
+   "hi": 0.08107605131317105,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "abstention_std",
+   "point": 0.12499405906959966,
+   "lo": 0.09428860054908557,
+   "hi": 0.16528047888869568,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_crude",
+   "point": 0.04385964912280704,
+   "lo": 0.01834862385321101,
+   "hi": 0.07408172635445358,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_std",
+   "point": 0.1094614787781258,
+   "lo": 0.024743697578555556,
+   "hi": 0.12570845355958357,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "abstention_std",
+   "point": 0.10776930168381146,
+   "lo": 0.08786210902459958,
+   "hi": 0.12755025087782018,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_crude",
+   "point": 0.032727272727272716,
+   "lo": 0.021403091557669396,
+   "hi": 0.04505684002987131,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_std",
+   "point": 0.05895375298225126,
+   "lo": 0.04673132691317781,
+   "hi": 0.07051641736907763,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "abstention_std",
+   "point": 0.23570945374598343,
+   "lo": 0.053050481988838154,
+   "hi": 0.4529888216581438,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "risk_crude",
+   "point": 0.045454545454545414,
+   "lo": 0.0,
+   "hi": 0.13636363636363635,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "risk_std",
+   "point": 0.03247082699137494,
+   "lo": 0.0,
+   "hi": 0.03388035997882478,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.06352143145811484,
+   "lo": 0.027986321964028484,
+   "hi": 0.1074836628239065,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.006488515102188508,
+   "lo": -0.021367218449594445,
+   "hi": 0.03839038646105404,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.04124665892251661,
+   "lo": -0.04518358417904004,
+   "hi": 0.05992391414609634,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.04629667407232665,
+   "lo": 0.021060553597059852,
+   "hi": 0.07087179513908407,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.004643861293345819,
+   "lo": -0.02336785757137435,
+   "hi": 0.012432479774469042,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_std",
+   "point": -0.009261066873357933,
+   "lo": -0.027553723521993662,
+   "hi": 0.007834823485591197,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.17423682613449862,
+   "lo": -0.00924051592461572,
+   "hi": 0.3923966918102488,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.00808341143392688,
+   "lo": -0.04731592408130299,
+   "hi": 0.09886785899896057,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "risk_std",
+   "point": -0.03574399286423425,
+   "lo": -0.07662329210698297,
+   "hi": -0.02500928395542467,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "abstention_std",
+   "point": 0.0049373309068868835,
+   "lo": 0.0009437026804461846,
+   "hi": 0.009836331741423402,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_crude",
+   "point": 0.06267806267806264,
+   "lo": 0.049476035382315146,
+   "hi": 0.07823035971002824,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_std",
+   "point": 0.06836204025321267,
+   "lo": 0.0586045556017156,
+   "hi": 0.07886212596361222,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "abstention_std",
+   "point": 0.0045834317669957185,
+   "lo": 0.0008629397323572593,
+   "hi": 0.009334912673108733,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_crude",
+   "point": 0.06605691056910568,
+   "lo": 0.05091565098036731,
+   "hi": 0.08200412872936837,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_std",
+   "point": 0.061642343260704405,
+   "lo": 0.0490313345679788,
+   "hi": 0.0742205371499161,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "abstention_std",
+   "point": -0.000353899139891165,
+   "lo": -0.006618727820901486,
+   "hi": 0.005612736545745143,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_crude",
+   "point": 0.0033788478910430353,
+   "lo": -0.01767308368179317,
+   "hi": 0.02417058364699022,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_std",
+   "point": -0.006719696992508267,
+   "lo": -0.023749156572341574,
+   "hi": 0.008704414573112976,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "abstention_std",
+   "point": 0.005250248378903769,
+   "lo": 0.0011165213120092673,
+   "hi": 0.011057728416205812,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_crude",
+   "point": 0.05494505494505497,
+   "lo": 0.04052202454935449,
+   "hi": 0.07160501581983997,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_std",
+   "point": 0.06571685919431358,
+   "lo": 0.05216701382474912,
+   "hi": 0.07977616844451112,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "abstention_std",
+   "point": 0.004079880386670813,
+   "lo": 0.0,
+   "hi": 0.01225865138434465,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_crude",
+   "point": 0.0945454545454546,
+   "lo": 0.06047354097800063,
+   "hi": 0.12996758954813248,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_std",
+   "point": 0.11962955541744205,
+   "lo": 0.03543291599285933,
+   "hi": 0.13628297103186107,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "abstention_std",
+   "point": 0.0037776488152539227,
+   "lo": 0.0,
+   "hi": 0.008910319374140337,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_crude",
+   "point": 0.06222707423580787,
+   "lo": 0.04735667299067786,
+   "hi": 0.0782315659382724,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_std",
+   "point": 0.07302018886930857,
+   "lo": 0.05964369429089928,
+   "hi": 0.0867697022090582,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "abstention_std",
+   "point": 0.053050481988838154,
+   "lo": 0.0,
+   "hi": 0.18188736681887369,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "risk_crude",
+   "point": 0.11111111111111116,
+   "lo": 0.0,
+   "hi": 0.23809523809523814,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "risk_std",
+   "point": 0.05597835278200576,
+   "lo": 0.0,
+   "hi": 0.08809941115877187,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "abstention_std",
+   "point": -0.0011703679922329567,
+   "lo": -0.008909135481752808,
+   "hi": 0.007794436613191859,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.03960039960039963,
+   "lo": 6.66318680845546e-05,
+   "hi": 0.0774884734219043,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.05391269622312847,
+   "lo": -0.03329107967095158,
+   "hi": 0.07446750542066899,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "abstention_std",
+   "point": -0.0014725995636498466,
+   "lo": -0.008730540027249739,
+   "hi": 0.005031824200699372,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.007282019290752895,
+   "lo": -0.015563359662850018,
+   "hi": 0.02848680333852036,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.007303329674994988,
+   "lo": -0.012628076930973111,
+   "hi": 0.025697330155777198,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.047800233609934385,
+   "lo": -0.009845206092804221,
+   "hi": 0.17327067962780193,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.05616605616605619,
+   "lo": -0.054093414190897575,
+   "hi": 0.1837462243027065,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "risk_std",
+   "point": -0.00973850641230782,
+   "lo": -0.06592073244096411,
+   "hi": 0.022459205278819446,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "abstention_std",
+   "point": 0.02612960304775501,
+   "lo": 0.017010402726232717,
+   "hi": 0.0367531774827531,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_crude",
+   "point": 0.05523255813953487,
+   "lo": 0.042307030481809206,
+   "hi": 0.06985762066242389,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_std",
+   "point": 0.0671760227776975,
+   "lo": 0.05781609878776686,
+   "hi": 0.07722467207114266,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "abstention_std",
+   "point": 0.02686785848403535,
+   "lo": 0.018034805817191045,
+   "hi": 0.037305108274699905,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_crude",
+   "point": 0.05312499999999998,
+   "lo": 0.038933725931288854,
+   "hi": 0.0679661033689221,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_std",
+   "point": 0.05404738570852143,
+   "lo": 0.042695445669089026,
+   "hi": 0.06555257300742955,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "abstention_std",
+   "point": 0.0007382554362803419,
+   "lo": -0.012946566813165757,
+   "hi": 0.01496439545744788,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_crude",
+   "point": -0.002107558139534893,
+   "lo": -0.02265958476353737,
+   "hi": 0.017631356864617666,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_std",
+   "point": -0.013128637069176073,
+   "lo": -0.029120839650929212,
+   "hi": 0.0017395103985901746,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "abstention_std",
+   "point": 0.013845677467187628,
+   "lo": 0.0063112828377019,
+   "hi": 0.022557222022868507,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_crude",
+   "point": 0.052890528905289,
+   "lo": 0.03902320192507653,
+   "hi": 0.06905145727511358,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_std",
+   "point": 0.06853396928903427,
+   "lo": 0.05596454381067934,
+   "hi": 0.08238881644726843,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "abstention_std",
+   "point": 0.017932299105003716,
+   "lo": 0.008084581326755522,
+   "hi": 0.032485883632460535,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_crude",
+   "point": 0.07490636704119846,
+   "lo": 0.04561572427327359,
+   "hi": 0.10810810810810811,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_std",
+   "point": 0.11472992520165233,
+   "lo": 0.030167957232558835,
+   "hi": 0.13009186455129396,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "abstention_std",
+   "point": 0.03663198871141808,
+   "lo": 0.02449335075815771,
+   "hi": 0.050434041677505634,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_crude",
+   "point": 0.04847801578354005,
+   "lo": 0.035145404315572386,
+   "hi": 0.06263917773156294,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_std",
+   "point": 0.06468447879512013,
+   "lo": 0.05199586842602532,
+   "hi": 0.07694264082168394,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "abstention_std",
+   "point": 0.1199687130052427,
+   "lo": 0.0,
+   "hi": 0.2829359039404702,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "risk_crude",
+   "point": 0.07999999999999996,
+   "lo": 0.0,
+   "hi": 0.193709677419354,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "90+",
+   "quantity": "risk_std",
+   "point": 0.042110603754439375,
+   "lo": 0.0,
+   "hi": 0.06331811263318114,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.0040866216378160885,
+   "lo": -0.009192428952553204,
+   "hi": 0.020286074240008826,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.02201583813590946,
+   "lo": -0.012327127999228193,
+   "hi": 0.05763692792685488,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.04619595591261806,
+   "lo": -0.04132062773827511,
+   "hi": 0.06521797640024253,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.022786311244230452,
+   "lo": 0.008062115056981392,
+   "hi": 0.03891314205136659,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.004412513121748951,
+   "lo": -0.025120136288378784,
+   "hi": 0.01480880848518496,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_std",
+   "point": -0.0038494904939141428,
+   "lo": -0.023153021937436857,
+   "hi": 0.01357801398621352,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.10612303553805508,
+   "lo": -0.013952792652804092,
+   "hi": 0.2688744025408912,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "risk_crude",
+   "point": 0.027109471094710957,
+   "lo": -0.05936119276061603,
+   "hi": 0.14276210181884005,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "90+ minus 40-64",
+   "quantity": "risk_std",
+   "point": -0.026423365534594893,
+   "lo": -0.07440625441230153,
+   "hi": -0.002931297349379,
+   "n_rep": 2000
+  }
+ ],
+ "chapman": [
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "abstention_std",
+   "point": 0.08750550117068312,
+   "lo": 0.08095273447007903,
+   "hi": 0.0941503131564457,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_crude",
+   "point": 0.5315287791763412,
+   "lo": 0.5241011146111774,
+   "hi": 0.5387756109416062,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_std",
+   "point": 0.06584314082725537,
+   "lo": 0.06393064114116341,
+   "hi": 0.06783360056929759,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "abstention_std",
+   "point": 0.07589830901303443,
+   "lo": 0.07091827502127572,
+   "hi": 0.08137284721586491,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_crude",
+   "point": 0.41423399830547636,
+   "lo": 0.4054867981856976,
+   "hi": 0.42267164067905894,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_std",
+   "point": 0.0653286385972864,
+   "lo": 0.06387806534103085,
+   "hi": 0.06670286262173382,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "abstention_std",
+   "point": -0.011607192157648688,
+   "lo": -0.01966262705131849,
+   "hi": -0.0030133526884991426,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_crude",
+   "point": -0.11729478087086487,
+   "lo": -0.12834381711632198,
+   "hi": -0.1061695487572032,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_std",
+   "point": -0.0005145022299689744,
+   "lo": -0.0030427437952484262,
+   "hi": 0.0017740257875999798,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "abstention_std",
+   "point": 0.08315750139038756,
+   "lo": 0.07518344877899573,
+   "hi": 0.09203723105661347,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_crude",
+   "point": 0.45420326223337515,
+   "lo": 0.4448079944798495,
+   "hi": 0.46402153291483994,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_std",
+   "point": 0.06518257618381389,
+   "lo": 0.0619186787719939,
+   "hi": 0.06830837558889127,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "abstention_std",
+   "point": 0.04054484371784278,
+   "lo": 0.03672681553644498,
+   "hi": 0.04449174395538803,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_crude",
+   "point": 0.5362099766387247,
+   "lo": 0.5281743063099652,
+   "hi": 0.5443803609179526,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_std",
+   "point": 0.06652884966065463,
+   "lo": 0.06567002254376038,
+   "hi": 0.06737727738679128,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "abstention_std",
+   "point": 0.1638428064656431,
+   "lo": 0.14432417627284488,
+   "hi": 0.18821966060273787,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_crude",
+   "point": 0.35355129650507333,
+   "lo": 0.33909610484016917,
+   "hi": 0.36776469378336457,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_std",
+   "point": 0.06698579835715436,
+   "lo": 0.06387898149858784,
+   "hi": 0.07040817517253468,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.1232979627478003,
+   "lo": 0.10330377835940475,
+   "hi": 0.14754573356800252,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.18265868013365139,
+   "lo": -0.19912489890777388,
+   "hi": -0.16691327140511145,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.0004569486964997316,
+   "lo": -0.002748747743872229,
+   "hi": 0.003915149266230683,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.04261265767254478,
+   "lo": 0.03361738655875605,
+   "hi": 0.0519173163884837,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.08200671440534957,
+   "lo": -0.0946116479995352,
+   "hi": -0.06965405917428234,
+   "n_rep": 2000
+  },
+  {
+   "rule": "a",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_std",
+   "point": -0.0013462734768407425,
+   "lo": -0.004665788705143191,
+   "hi": 0.001793445890862242,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "abstention_std",
+   "point": 0.01025250119314763,
+   "lo": 0.007706686257364269,
+   "hi": 0.013032223480744027,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_crude",
+   "point": 0.538429076330643,
+   "lo": 0.5316914847431206,
+   "hi": 0.5453729701735573,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_std",
+   "point": 0.08167618653952723,
+   "lo": 0.07755237530282919,
+   "hi": 0.085937033108047,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "abstention_std",
+   "point": 0.006621087435438992,
+   "lo": 0.005069184983123145,
+   "hi": 0.008448355880179472,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_crude",
+   "point": 0.4320648532761624,
+   "lo": 0.4238523450713509,
+   "hi": 0.4400858110810213,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_std",
+   "point": 0.07688973700376346,
+   "lo": 0.07389434600344102,
+   "hi": 0.07990638004856268,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "abstention_std",
+   "point": -0.003631413757708639,
+   "lo": -0.00688534635125503,
+   "hi": -0.0005786592961911144,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_crude",
+   "point": -0.10636422305448057,
+   "lo": -0.11689703457067127,
+   "hi": -0.09622898413871094,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_std",
+   "point": -0.004786449535763765,
+   "lo": -0.010294887542108168,
+   "hi": 0.0003191968552147145,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "abstention_std",
+   "point": 0.0075449778688103,
+   "lo": 0.005093203766551533,
+   "hi": 0.010239862160496686,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_crude",
+   "point": 0.45865556216537773,
+   "lo": 0.44977541429351925,
+   "hi": 0.4677261470451649,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_std",
+   "point": 0.07285612428118707,
+   "lo": 0.06839592900630927,
+   "hi": 0.07753178942653655,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "abstention_std",
+   "point": 0.0013461857517172238,
+   "lo": 0.0007079301552287624,
+   "hi": 0.002175342380458935,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_crude",
+   "point": 0.5312814702920443,
+   "lo": 0.5236382209973819,
+   "hi": 0.5392387686150552,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_std",
+   "point": 0.06354891103596078,
+   "lo": 0.06173892922233692,
+   "hi": 0.06537939189607968,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "abstention_std",
+   "point": 0.022983812150182262,
+   "lo": 0.01723945423376528,
+   "hi": 0.029040497817348507,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_crude",
+   "point": 0.4526484751203852,
+   "lo": 0.4397248558551243,
+   "hi": 0.4648022770566337,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_std",
+   "point": 0.1211037591639723,
+   "lo": 0.1115367765295094,
+   "hi": 0.1306497075992851,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.02163762639846504,
+   "lo": 0.015856524373316756,
+   "hi": 0.027662071355210455,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.07863299517165911,
+   "lo": -0.09246791107779558,
+   "hi": -0.0640551998596241,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.057554848128011524,
+   "lo": 0.047990178342177565,
+   "hi": 0.06727974216372065,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.006198792117093076,
+   "lo": 0.0035997769040423066,
+   "hi": 0.008894055281980087,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.07262590812666658,
+   "lo": -0.08426348781810125,
+   "hi": -0.06075538892924062,
+   "n_rep": 2000
+  },
+  {
+   "rule": "b",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.009307213245226292,
+   "lo": 0.0046076562039333874,
+   "hi": 0.014269139293846673,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "abstention_std",
+   "point": 0.03247313470612301,
+   "lo": 0.028328075546533805,
+   "hi": 0.036679772083187,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_crude",
+   "point": 0.5366255144032922,
+   "lo": 0.5297796872727281,
+   "hi": 0.5434228638129733,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "M",
+   "quantity": "risk_std",
+   "point": 0.07622302612370838,
+   "lo": 0.07278203262497336,
+   "hi": 0.07987336425709807,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "abstention_std",
+   "point": 0.02306823091810534,
+   "lo": 0.020266104338849143,
+   "hi": 0.026108482127232033,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_crude",
+   "point": 0.4276124567474049,
+   "lo": 0.41938316752440974,
+   "hi": 0.435906885687348,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F",
+   "quantity": "risk_std",
+   "point": 0.0728889585004004,
+   "lo": 0.07029785063457253,
+   "hi": 0.07566003010273936,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "abstention_std",
+   "point": -0.009404903788017668,
+   "lo": -0.01434977366488733,
+   "hi": -0.004065778051780365,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_crude",
+   "point": -0.10901305765588731,
+   "lo": -0.11966631729854,
+   "hi": -0.0987033961086657,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "sex",
+   "level": "F minus M",
+   "quantity": "risk_std",
+   "point": -0.003334067623307971,
+   "lo": -0.00790940458245711,
+   "hi": 0.0009632508783376637,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "abstention_std",
+   "point": 0.025576148714309854,
+   "lo": 0.021301206061425437,
+   "hi": 0.03047469856158865,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_crude",
+   "point": 0.4559004032965106,
+   "lo": 0.4469486619463187,
+   "hi": 0.46512949245244073,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89",
+   "quantity": "risk_std",
+   "point": 0.06912844166730878,
+   "lo": 0.06520292950123455,
+   "hi": 0.07310866475320069,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "abstention_std",
+   "point": 0.011523241355518899,
+   "lo": 0.009366621998239396,
+   "hi": 0.013667344993530643,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_crude",
+   "point": 0.5328396651641983,
+   "lo": 0.5252208901368477,
+   "hi": 0.5408327248384424,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "40-64",
+   "quantity": "risk_std",
+   "point": 0.06397839077283109,
+   "lo": 0.06238604722139071,
+   "hi": 0.06557490897290652,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "abstention_std",
+   "point": 0.05924898799982742,
+   "lo": 0.05056203237940049,
+   "hi": 0.06831967407039863,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_crude",
+   "point": 0.4330256052952447,
+   "lo": 0.42035235527267695,
+   "hi": 0.445860544695653,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40",
+   "quantity": "risk_std",
+   "point": 0.10581255091562518,
+   "lo": 0.09734312274932039,
+   "hi": 0.1144173219851047,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.04772574664430852,
+   "lo": 0.038785819483063644,
+   "hi": 0.05726472534423121,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.09981405986895364,
+   "lo": -0.11421235459550233,
+   "hi": -0.08448851727012238,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "<40 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.04183416014279409,
+   "lo": 0.033186656826091565,
+   "hi": 0.05028039718003446,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "abstention_std",
+   "point": 0.014052907358790955,
+   "lo": 0.009160665967686351,
+   "hi": 0.01926394217958255,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_crude",
+   "point": -0.07693926186768774,
+   "lo": -0.08873740003387806,
+   "hi": -0.0654778696183855,
+   "n_rep": 2000
+  },
+  {
+   "rule": "c",
+   "variable": "age_band",
+   "level": "65-89 minus 40-64",
+   "quantity": "risk_std",
+   "point": 0.00515005089447769,
+   "lo": 0.0009816555680959595,
+   "hi": 0.00953397548171095,
+   "n_rep": 2000
+  }
+ ]
+}

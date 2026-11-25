@@ -131,21 +131,36 @@ def rule_table(conf, correct, y, thresholds):
 
 
 def oracle(conf, correct, grid, alpha, min_n=100):
-    """Loosest grid threshold whose realised risk on these (external) labels is <= alpha. Non-deployable."""
-    best = None
-    for t in grid:  # strict to loose
+    """Registered oracle (prereg section 6): threshold chosen with the evaluation set's own labels to meet alpha
+    exactly, i.e. the largest coverage (cut only where the score changes, at least min_n accepted) whose realised
+    selective risk is <= alpha. Continuous, not restricted to the rule grid. Non-deployable reference.
+    The grid-restricted version (v1 of this script, run P5-20261125-005) is also reported for comparison."""
+    order = np.argsort(-conf, kind="stable")
+    s, e = conf[order], np.cumsum(1 - correct[order])
+    k = np.arange(1, len(s) + 1)
+    cut_ok = np.r_[s[1:] < s[:-1], True]  # a cut after position i keeps all ties together
+    risk = e / k
+    ok = cut_ok & (k >= min_n) & (risk <= alpha)
+    res = {"alpha": alpha}
+    if ok.any():
+        i = int(np.max(np.nonzero(ok)[0]))
+        res.update({"status": "ok", "threshold": float(s[i]), "coverage": float(k[i] / len(s)),
+                    "selective_risk": float(risk[i]), "n_accepted": int(k[i])})
+    else:
+        res["status"] = "not attainable"
+    g = None
+    for t in grid:  # grid-restricted variant, strict to loose
         acc = conf >= t
         if acc.sum() < min_n:
             continue
         if 1 - correct[acc].mean() <= alpha:
-            best = t
+            g = t
         else:
             break
-    if best is None:
-        return {"status": "not attainable", "alpha": alpha}
-    acc = conf >= best
-    return {"status": "ok", "alpha": alpha, "threshold": best, "coverage": float(acc.mean()),
-            "selective_risk": float(1 - correct[acc].mean())}
+    res["grid_restricted"] = ({"status": "not attainable"} if g is None else
+                              {"status": "ok", "threshold": g, "coverage": float((conf >= g).mean()),
+                               "selective_risk": float(1 - correct[conf >= g].mean())})
+    return res
 
 
 def hr_table(counts):
@@ -181,7 +196,7 @@ def main() -> int:
                            input_files=[cfg.path, F10 / "ptbxl_test_member_logits.npz",
                                         CHA / "chapman_member_logits.npz", ROOT / "manifests/hr_check_records.csv",
                                         ROOT / "runs/P5-20261124-026/confirmatory.json"])
-    run.record["label"] = "EXPLORATORY CODE written after unblinding: pre-registered secondary outcomes + post hoc HR table"
+    run.record["label"] = "EXPLORATORY CODE written after unblinding: pre-registered secondary outcomes + post hoc HR table; v2 oracle continuous as registered (supersedes grid-restricted oracle of P5-20261125-005)"
     try:
         out = {"thresholds": thr, "temperature": t, "bootstrap_B": B}
         counts = {}
