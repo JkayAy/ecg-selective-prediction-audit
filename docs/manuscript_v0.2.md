@@ -307,7 +307,7 @@ We present the label-definition explanation as consistent with the evidence, not
 
 ### 4.2 Relation to earlier work
 
-Two PTB-XL to Chapman studies report that conformal coverage weakens under this shift [5,6], and we agree in direction. Our additions:
+Two PTB-XL to Chapman studies report that conformal guarantees weaken under this shift, and we agree in direction (both known to us from their abstracts). Abbasi and colleagues evaluated a four-class classifier on 2,289 Chapman records and 1,990 Georgia records. Split-conformal coverage fell from 0.901 to 0.758 and 0.722, and expected calibration error rose. Local AF risk control certified auto-clearing of 68% of held-out ECGs in China but abstained in the US cohort [5]. El Allam and Hamlich controlled per-class false-negative rates with exact binomial bounds; macro class coverage fell from 94.3% to 45.5% under the shift [6]. Both studies control coverage or false-negative rates for diagnostic sets, often with local labels. Our focus is different: the selective risk of source-frozen rules for single-label rhythm classification, on the full 34,325-record closed set. Our additions:
 - a pre-registered comparison of source-frozen rules on realised selective risk;
 - a decomposition in which most of the five-class failure is associated with one class boundary and the external class mix, supported by a label-only heart-rate analysis;
 - an oracle analysis showing that the 5% target is unattainable on Chapman with this score.
@@ -410,8 +410,8 @@ Each caption names its source runs.
 2. Lakshminarayanan B, Pritzel A, Blundell C. Simple and scalable predictive uncertainty estimation using deep ensembles. Advances in Neural Information Processing Systems 30 (NeurIPS 2017). arXiv:1612.01474.
 3. Simão R, Barandas M, Belo D, Gamboa H. Study of uncertainty quantification using multi-label ECG in deep learning models. Proceedings of BIOSTEC 2023, vol 4 (BIOSIGNALS), pp 252–259.
 4. Barandas M, Famiglini L, Campagner A, Folgado D, Simão R, Cabitza F, Gamboa H. Evaluation of uncertainty quantification methods in multi-label classification: a case study with automatic diagnosis of electrocardiogram. Information Fusion. 2024;101:101978.
-5. Abbasi T, Abbas A, Mehmood UH. [Title: CHECK]. Heart Rhythm. 2026 (e-pub 5 Nov). doi:10.1016/j.hrthm.2026.10.064. PMID 42982386. (Abstract read; full text not yet read.)
-6. El Allam O, Hamlich M. [Title: CHECK]. Physiological Measurement. 2026;47(10). doi:10.1088/1361-6579/aeb3c6. PMID 42869077. (Abstract read; full text not yet read.)
+5. Abbasi T, Abbas A, Mehmood UH. Local conformal auditing exposes and restores reliability of AI-ECG atrial fibrillation detection under external deployment shift. Heart Rhythm. 2026 (e-pub 5 Nov). doi:10.1016/j.hrthm.2026.10.064. PMID 42982386. (Abstract read; full text not yet read.)
+6. El Allam O, Hamlich M. Per-class conformal risk control for multi-label ECG classification: achieving clinically-justified false negative rate guarantees. Physiological Measurement. 2026;47(10). doi:10.1088/1361-6579/aeb3c6. PMID 42869077. (Abstract read; full text not yet read.)
 7. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378. doi:10.1136/bmj-2023-078378. [Complete author list.]
 8. Wagner P, Strodthoff N, Bousseljot R-D, Kreiseler D, Lunze FI, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset. Scientific Data. 2020;7:154. doi:10.1038/s41597-020-0495-6.
 9. Wagner P, Strodthoff N, Bousseljot R, Samek W, Schaeffter T. PTB-XL, a large publicly available electrocardiography dataset (version 1.0.3). PhysioNet. 2022. doi:10.13026/kfzx-aw45.
