@@ -1,0 +1,284 @@
+{
+  "three_class": {
+    "alpha": 0.02,
+    "Y_points": 0.8,
+    "X_points": 5.0,
+    "point_frozen": {
+      "a": {
+        "threshold": 0.8790761032636286,
+        "fold10_coverage": 0.907181240840254,
+        "fold10_risk": 0.017770597738287562,
+        "ext_coverage": 0.9021121631463948,
+        "ext_risk": 0.018827708703374777,
+        "delta_cov": -0.005069077693859225,
+        "delta_risk": 0.001057110965087215
+      },
+      "b": {
+        "threshold": 0.87,
+        "fold10_coverage": 0.9159745969711773,
+        "fold10_risk": 0.0192,
+        "ext_coverage": 0.9058120903131828,
+        "ext_risk": 0.019780007719027402,
+        "delta_cov": -0.010162506657994563,
+        "delta_risk": 0.000580007719027404,
+        "V10": -0.0008000000000000021,
+        "V_ext": -0.00021999228097259807
+      },
+      "c": {
+        "threshold": 0.92,
+        "fold10_coverage": 0.8768930141670738,
+        "fold10_risk": 0.013927576601671309,
+        "ext_coverage": 0.8769410050983248,
+        "ext_risk": 0.013122487624995847,
+        "delta_cov": 4.799093125107401e-05,
+        "delta_risk": -0.0008050889766754617,
+        "V10": -0.006072423398328692,
+        "V_ext": -0.006877512375004153
+      }
+    },
+    "h2_status_frozen_fit": "estimable",
+    "widened": true,
+    "C1_descriptive": {
+      "V_b": {
+        "n": 2000,
+        "lo": -0.007252679498600828,
+        "median": 0.0002190522956332184,
+        "hi": 0.027891559260073497
+      },
+      "cov_b": {
+        "n": 2000,
+        "lo": 0.8758033503277495,
+        "median": 0.9066715222141297,
+        "hi": 0.9663612527312454
+      },
+      "cov_c": {
+        "n": 2000,
+        "lo": 0.7879963583394028,
+        "median": 0.8873415877640204,
+        "hi": 0.9243437727603787
+      },
+      "Vb_minus_Vc": {
+        "n": 2000,
+        "lo": 0.001770952069634433,
+        "median": 0.006640013670614466,
+        "hi": 0.022477409358284725
+      },
+      "covb_minus_covc": {
+        "n": 2000,
+        "lo": 0.008040058266569564,
+        "median": 0.02811361981063365,
+        "hi": 0.1038616168973052
+      },
+      "cov_a_ext": {
+        "n": 2000,
+        "lo": 0.8894945375091041,
+        "median": 0.9015003641660597,
+        "hi": 0.9087851420247633
+      },
+      "risk_a_ext": {
+        "n": 2000,
+        "lo": 0.015531700528541945,
+        "median": 0.018732942530279864,
+        "hi": 0.0210898366119365
+      }
+    },
+    "C1_note": "descriptive only; rules are points on one risk-coverage curve, never ranked on risk alone",
+    "H1": {
+      "statistic": "delta_cov(a)",
+      "point": -0.005069077693859225,
+      "plain": {
+        "lo": -0.020147239115616368,
+        "median": -0.00662348144942021,
+        "hi": 0.007213888038047389
+      },
+      "confirmatory": {
+        "lo": -0.025748962955201935,
+        "median": -0.00662348144942021,
+        "hi": 0.012945514147324113
+      },
+      "widened": true,
+      "outcome": "contradicted: coverage fell by less than 5 points (the data are compatible with a smaller drop)",
+      "B": 2000
+    },
+    "H2_excluded_share": 0.0,
+    "H2": {
+      "statistic": "V(c)",
+      "gate_fired": false,
+      "V10_plain_interval": {
+        "lo": -0.012953809974499601,
+        "median": -0.005197363971776164,
+        "hi": 0.004453471143204254
+      },
+      "point": -0.006877512375004153,
+      "plain": {
+        "lo": -0.014965661866879488,
+        "median": -0.004754645995640883,
+        "hi": 0.006732354505933497
+      },
+      "confirmatory": {
+        "lo": -0.019195203126353446,
+        "median": -0.004754645995640883,
+        "hi": 0.011490425904672152
+      },
+      "widened": true,
+      "outcome": "inconclusive",
+      "B_used": 2000
+    },
+    "H2_deviation_D1": {
+      "label": "DEVIATION D1 (decided before held-out inference): not-binding replicates use threshold 0.40 instead of being excluded; secondary to the registered H2",
+      "excluded_share": 0.0,
+      "statistic": "V(c)",
+      "gate_fired": false,
+      "V10_plain_interval": {
+        "lo": -0.012953809974499601,
+        "median": -0.005197363971776164,
+        "hi": 0.004453471143204254
+      },
+      "point": -0.006877512375004153,
+      "plain": {
+        "lo": -0.014965661866879488,
+        "median": -0.004754645995640883,
+        "hi": 0.006732354505933497
+      },
+      "confirmatory": {
+        "lo": -0.019195203126353446,
+        "median": -0.004754645995640883,
+        "hi": 0.011490425904672152
+      },
+      "widened": true,
+      "outcome": "inconclusive",
+      "B_used": 2000
+    },
+    "frozen_fit": {
+      "alpha": 0.02,
+      "Y_points": 0.8,
+      "h2_status": "estimable",
+      "ladder": [
+        {
+          "alpha": 0.05,
+          "rule_c": {
+            "threshold": 0.4,
+            "outcome": "not_binding",
+            "n_accepted": 1833,
+            "k_errors": 72
+          }
+        },
+        {
+          "alpha": 0.02,
+          "rule_c": {
+            "threshold": 0.92,
+            "outcome": "binding",
+            "n_accepted": 1603,
+            "k_errors": 23
+          }
+        }
+      ]
+    }
+  },
+  "afib_vs_rest": {
+    "alpha": 0.02,
+    "Y_points": null,
+    "X_points": 5.0,
+    "point_frozen": {
+      "a": {
+        "threshold": 0.9952217059194924,
+        "fold10_coverage": 0.8783585735222277,
+        "fold10_risk": 0.0033370411568409346,
+        "ext_coverage": 0.8183831026948288,
+        "ext_risk": 7.119718059164857e-05,
+        "delta_cov": -0.05997547082739885,
+        "delta_risk": -0.003265843976249286
+      },
+      "b": {
+        "threshold": 0.4,
+        "fold10_coverage": 1.0,
+        "fold10_risk": 0.010258915486077186,
+        "ext_coverage": 1.0,
+        "ext_risk": 0.025549890750182082,
+        "delta_cov": 0.0,
+        "delta_risk": 0.015290975264104896,
+        "V10": -0.009741084513922815,
+        "V_ext": 0.005549890750182081
+      },
+      "c": {
+        "threshold": 0.4,
+        "fold10_coverage": 1.0,
+        "fold10_risk": 0.010258915486077186,
+        "ext_coverage": 1.0,
+        "ext_risk": 0.025549890750182082,
+        "delta_cov": 0.0,
+        "delta_risk": 0.015290975264104896,
+        "V10": -0.009741084513922815,
+        "V_ext": 0.005549890750182081
+      }
+    },
+    "h2_status_frozen_fit": "not_estimable",
+    "widened": true,
+    "H2": {
+      "outcome": "not estimable",
+      "reason": "frozen fit: not_estimable"
+    },
+    "C1_descriptive": {
+      "V_b": null,
+      "cov_b": null,
+      "cov_c": null,
+      "Vb_minus_Vc": null,
+      "covb_minus_covc": null,
+      "cov_a_ext": {
+        "n": 2000,
+        "lo": 0.8050109249817917,
+        "median": 0.8194173343044429,
+        "hi": 0.8422432629278951
+      },
+      "risk_a_ext": {
+        "n": 2000,
+        "lo": 0.0,
+        "median": 7.135976023120562e-05,
+        "hi": 0.00024347021579550272
+      }
+    },
+    "C1_note": "descriptive only; rules are points on one risk-coverage curve, never ranked on risk alone",
+    "H1": {
+      "statistic": "delta_cov(a)",
+      "point": -0.05997547082739885,
+      "plain": {
+        "lo": -0.0768634200025037,
+        "median": -0.061260414318894896,
+        "hi": -0.04498732568144613
+      },
+      "confirmatory": {
+        "lo": -0.08332639657043894,
+        "median": -0.061260414318894896,
+        "hi": -0.03824679166611534
+      },
+      "widened": true,
+      "outcome": "inconclusive: the data do not settle whether the drop exceeds 5 points",
+      "B": 2000
+    },
+    "frozen_fit": {
+      "alpha": 0.02,
+      "Y_points": null,
+      "h2_status": "not_estimable",
+      "ladder": [
+        {
+          "alpha": 0.05,
+          "rule_c": {
+            "threshold": 0.4,
+            "outcome": "not_binding",
+            "n_accepted": 1833,
+            "k_errors": 14
+          }
+        },
+        {
+          "alpha": 0.02,
+          "rule_c": {
+            "threshold": 0.4,
+            "outcome": "not_binding",
+            "n_accepted": 1833,
+            "k_errors": 14
+          }
+        }
+      ]
+    }
+  }
+}

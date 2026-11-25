@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/home/claude/ecg-selective-prediction-audit/src/p5/confirm.py",
+    "analyse",
+    "--ensemble-run",
+    "runs/P5-20261124-009",
+    "--rules-run",
+    "runs/P5-20261124-010",
+    "--fold10",
+    "runs/P5-20261124-016/ptbxl_test_scores.csv",
+    "--chapman",
+    "runs/P5-20261124-022/chapman_scores.csv"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-25T11:58:46+00:00",
+  "git_commit": "fe7b5867629cf5431894bee7d9902936869b9490",
+  "git_dirty": false,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-009/ensemble_summary.json": "9227cbf5cdb56c81d637b43949adb188f9f5f27f95a132fd71c86090793d697d",
+    "runs/P5-20261124-009/predictions/fold9_scores.csv": "e59a874ef07e50ffa1e714a17283e8196c14eb332a9d3f95939f0117477ea774",
+    "runs/P5-20261124-010/rules_fold9.json": "7e55484c50e7d14fcf32512c28e5cbc18a775e2b0a901973ad4552e6a040225d",
+    "runs/P5-20261124-016/ptbxl_test_scores.csv": "a48dde04ba1d0c77baadded38fc36503ef7709dd433a2c37a81166d9bd4ebc1c",
+    "runs/P5-20261124-022/chapman_scores.csv": "09d2a5abe517a84abf89b66ea8964de8f01357ec6cb74e81dbfb5309d9964398"
+  },
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261125-001/confirmatory.json": "23691235f263911a3fd28eae982550c15b0b7714d323c78c0c2f738515d53cfe"
+  },
+  "run_id": "P5-20261125-001",
+  "script": "p5.confirm.analyse",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T11:58:32+00:00",
+  "status": "ok",
+  "summary": {
+    "H1": "inconclusive: the data do not settle whether the drop exceeds 5 points",
+    "H2": "supported: risk exceeded the target by more than 2 points",
+    "H2_deviation_D1": "supported: risk exceeded the target by more than 2 points"
+  },
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}
