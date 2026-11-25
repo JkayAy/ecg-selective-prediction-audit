@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/build_arrays.py",
+    "--chapman-zip",
+    "/workspace/zips/ecg-arrhythmia-1.0.0.zip",
+    "--splits",
+    "chapman_other"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-24T21:21:42+00:00",
+  "git_commit": "8f074764426d9a4c529c1a210aa441f834d8d609",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/manifests/chapman_duplicates.csv": "8eb235beb432ff7dcd0265b4172d58302da0608b35987d9e6a3a18679c914242",
+    "/workspace/repo/manifests/chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+    "/workspace/repo/manifests/ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/data/arrays/chapman_other.npz": "dac31ac5a67092547cbd58080500fc8dd0aeb9319701b4bec4f626b7a919fef5"
+  },
+  "run_id": "P5-20261124-007",
+  "script": "p5.build_arrays",
+  "seed": null,
+  "start_time_utc": "2026-11-24T21:21:13+00:00",
+  "status": "ok",
+  "summary": {
+    "chapman_other": {
+      "flat_leads": 1023,
+      "flat_records": 256,
+      "n_failed": 1,
+      "n_in": 10826,
+      "n_out": 10825
+    }
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

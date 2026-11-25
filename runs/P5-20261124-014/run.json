@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/confirm.py",
+    "infer",
+    "--ensemble-run",
+    "runs/P5-20261124-003",
+    "--split",
+    "ptbxl_test"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-24T21:58:56+00:00",
+  "git_commit": "f7649d3c5db62e57ea9122a4272b546ab9b0da02",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-003/ensemble_summary.json": "217de3e1614b3fd637862e36160edd953f263dcb89eb637cfad86f4f1760829f"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-014/ptbxl_test_member_logits.npz": "81d8302328df940ab3abe224da3843ab1a6b919003490f3fd31c463c1e753535",
+    "/workspace/repo/runs/P5-20261124-014/ptbxl_test_scores.csv": "fbe9be34fbf328c969222640878e652c5b061328c9587c72d81de6d6e04f131b"
+  },
+  "run_id": "P5-20261124-014",
+  "script": "p5.confirm.infer",
+  "seed": null,
+  "start_time_utc": "2026-11-24T21:58:52+00:00",
+  "status": "ok",
+  "summary": {
+    "error_rate": 0.06546165119687353,
+    "n": 2047,
+    "split": "ptbxl_test"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

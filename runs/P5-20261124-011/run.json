@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/train.py",
+    "search",
+    "--variant",
+    "validated",
+    "--ptbxl-zip",
+    "/workspace/zips/ptb-xl-1.0.3.zip",
+    "--device",
+    "cuda"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "device": "cuda",
+  "end_time_utc": "2026-11-24T21:49:45+00:00",
+  "git_commit": "8f074764426d9a4c529c1a210aa441f834d8d609",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/configs/sensitivity_v1.0.json": "415b188259ad59f8f2e1a2ded5d496124377070ea980ae57d6be6fbba4999b47",
+    "/workspace/repo/data/arrays/ptbxl_rulefit.npz": "77c11b0f768c1215d0c05e1575ffda2b2c84f8f7872b89fce0e2c765c4e861d4",
+    "/workspace/repo/data/arrays/ptbxl_train.npz": "fe4253455335cee63ffcc50bc23811b61244fc5fff7d0a977bec564ef71aa9b2",
+    "/workspace/repo/data/arrays/ptbxl_tune.npz": "8cdaf36b80ef4d91e59487375653e4031973b3080b11d0a0015e127b227bd0bd",
+    "/workspace/zips/ptb-xl-1.0.3.zip": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-011/search_results.json": "f5c73e7dcddc727f4b18a766e794bb18be337c004bec0965147f9347df4ab3b9"
+  },
+  "run_id": "P5-20261124-011",
+  "script": "p5.train.search",
+  "seed": null,
+  "smoke": false,
+  "start_time_utc": "2026-11-24T21:42:31+00:00",
+  "status": "ok",
+  "summary": {
+    "base_width": 32,
+    "lr": 0.002628245459031137,
+    "trial": 11,
+    "weight_decay": 0.0012823332920496033
+  },
+  "torch": "2.8.0+cu128",
+  "variant": {
+    "n_train_before": 14347,
+    "n_train_validated": 9689,
+    "name": "validated"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

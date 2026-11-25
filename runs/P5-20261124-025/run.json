@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/confirm.py",
+    "infer",
+    "--ensemble-run",
+    "runs/P5-20261124-012",
+    "--split",
+    "chapman_other"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-24T22:02:01+00:00",
+  "git_commit": "d1afdc08365ea527c74a12dcbd36236b818f2b7a",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-012/ensemble_summary.json": "286d0b99daa9f1e9b5d70d33bbb27e60ff9a98dad136cf13e7bc5f6cbb874ae6"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-025/chapman_other_member_logits.npz": "370eff44af68873f0629ce238d0d1c15d10017218e27a81f3865a6fa04f21f2f",
+    "/workspace/repo/runs/P5-20261124-025/chapman_other_scores.csv": "c9bcc2bfd3849165783196b457cfffdd85bdcef0a0d5438769dd16150040d12a"
+  },
+  "run_id": "P5-20261124-025",
+  "script": "p5.confirm.infer",
+  "seed": null,
+  "start_time_utc": "2026-11-24T22:01:56+00:00",
+  "status": "ok",
+  "summary": {
+    "error_rate": 0.9940877598152424,
+    "n": 10825,
+    "split": "chapman_other"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

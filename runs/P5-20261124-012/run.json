@@ -1,0 +1,111 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/train.py",
+    "ensemble",
+    "--set",
+    "A",
+    "--variant",
+    "validated",
+    "--search-run",
+    "runs/P5-20261124-011",
+    "--ptbxl-zip",
+    "/workspace/zips/ptb-xl-1.0.3.zip",
+    "--device",
+    "cuda"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "device": "cuda",
+  "end_time_utc": "2026-11-24T21:52:24+00:00",
+  "git_commit": "8f074764426d9a4c529c1a210aa441f834d8d609",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/configs/sensitivity_v1.0.json": "415b188259ad59f8f2e1a2ded5d496124377070ea980ae57d6be6fbba4999b47",
+    "/workspace/repo/data/arrays/ptbxl_rulefit.npz": "77c11b0f768c1215d0c05e1575ffda2b2c84f8f7872b89fce0e2c765c4e861d4",
+    "/workspace/repo/data/arrays/ptbxl_train.npz": "fe4253455335cee63ffcc50bc23811b61244fc5fff7d0a977bec564ef71aa9b2",
+    "/workspace/repo/data/arrays/ptbxl_tune.npz": "8cdaf36b80ef4d91e59487375653e4031973b3080b11d0a0015e127b227bd0bd",
+    "/workspace/zips/ptb-xl-1.0.3.zip": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812",
+    "runs/P5-20261124-011/run.json": "1a86ca17f81ef4f20a4dd324ff5737709ba6e72a9cb16225e6496f177328d947",
+    "runs/P5-20261124-011/search_results.json": "f5c73e7dcddc727f4b18a766e794bb18be337c004bec0965147f9347df4ab3b9"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-012/checkpoints/member_seed0.pt": "b7e731992380e422e20d879a85d4a913d2149edb6bbc312c407b01ad39f865fc",
+    "/workspace/repo/runs/P5-20261124-012/checkpoints/member_seed1.pt": "ce2acdb846d34cd8f9645732a5e035f1af269374e4110e9b0abf7b374a54b38d",
+    "/workspace/repo/runs/P5-20261124-012/checkpoints/member_seed2.pt": "5ddbd7189b83e5c630c0a2b8851d42c9485ebb632b4c90975049a24fd059bac5",
+    "/workspace/repo/runs/P5-20261124-012/checkpoints/member_seed3.pt": "4d67e483fafb34846362f06cb1bc0b539fc78839eb526d972d0e23d23e83209b",
+    "/workspace/repo/runs/P5-20261124-012/checkpoints/member_seed4.pt": "92ec0eaa0e64be3b77355086dd5d9bbeeb9dae1a49089a789ebc69e8b3cbc392",
+    "/workspace/repo/runs/P5-20261124-012/ensemble_summary.json": "286d0b99daa9f1e9b5d70d33bbb27e60ff9a98dad136cf13e7bc5f6cbb874ae6",
+    "/workspace/repo/runs/P5-20261124-012/predictions/fold9_scores.csv": "9735e58cea737bf773a747bb700318120f6f7af9cdd1c09403e8c1f20822ed97",
+    "/workspace/repo/runs/P5-20261124-012/predictions/logits.npz": "91ac5ffeb893fb4e113cf0de2481c1b5c30de93c9ce25f13a239cdf8a3083266"
+  },
+  "run_id": "P5-20261124-012",
+  "script": "p5.train.ensemble",
+  "seed": null,
+  "smoke": false,
+  "start_time_utc": "2026-11-24T21:49:48+00:00",
+  "status": "ok",
+  "summary": {
+    "fold8_log_loss_tempered": 0.18973813523020822,
+    "fold8_log_loss_untempered": 0.1897619216421895,
+    "fold9_error_rate": 0.05476772616136919,
+    "fold9_n": 2045,
+    "members": [
+      {
+        "best_epoch": 12,
+        "checkpoint": "checkpoints/member_seed0.pt",
+        "epochs_run": 21,
+        "seed": 0,
+        "tune_log_loss": 0.21062924488251183
+      },
+      {
+        "best_epoch": 11,
+        "checkpoint": "checkpoints/member_seed1.pt",
+        "epochs_run": 20,
+        "seed": 1,
+        "tune_log_loss": 0.21321898020240973
+      },
+      {
+        "best_epoch": 8,
+        "checkpoint": "checkpoints/member_seed2.pt",
+        "epochs_run": 17,
+        "seed": 2,
+        "tune_log_loss": 0.21337392971004635
+      },
+      {
+        "best_epoch": 11,
+        "checkpoint": "checkpoints/member_seed3.pt",
+        "epochs_run": 20,
+        "seed": 3,
+        "tune_log_loss": 0.20244291934207623
+      },
+      {
+        "best_epoch": 10,
+        "checkpoint": "checkpoints/member_seed4.pt",
+        "epochs_run": 19,
+        "seed": 4,
+        "tune_log_loss": 0.21043154243020235
+      }
+    ],
+    "selected_hp": {
+      "base_width": 32,
+      "lr": 0.002628245459031137,
+      "trial": 11,
+      "weight_decay": 0.0012823332920496033
+    },
+    "set": "A",
+    "temperature": 1.0123838717485298,
+    "variant": "validated"
+  },
+  "torch": "2.8.0+cu128",
+  "variant": {
+    "n_train_before": 14347,
+    "n_train_validated": 9689,
+    "name": "validated"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

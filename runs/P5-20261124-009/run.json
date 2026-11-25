@@ -1,0 +1,115 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/train.py",
+    "ensemble",
+    "--set",
+    "A",
+    "--variant",
+    "classweighted",
+    "--search-run",
+    "runs/P5-20261124-008",
+    "--ptbxl-zip",
+    "/workspace/zips/ptb-xl-1.0.3.zip",
+    "--device",
+    "cuda"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "device": "cuda",
+  "end_time_utc": "2026-11-24T21:42:26+00:00",
+  "git_commit": "8f074764426d9a4c529c1a210aa441f834d8d609",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/configs/sensitivity_v1.0.json": "415b188259ad59f8f2e1a2ded5d496124377070ea980ae57d6be6fbba4999b47",
+    "/workspace/repo/data/arrays/ptbxl_rulefit.npz": "77c11b0f768c1215d0c05e1575ffda2b2c84f8f7872b89fce0e2c765c4e861d4",
+    "/workspace/repo/data/arrays/ptbxl_train.npz": "fe4253455335cee63ffcc50bc23811b61244fc5fff7d0a977bec564ef71aa9b2",
+    "/workspace/repo/data/arrays/ptbxl_tune.npz": "8cdaf36b80ef4d91e59487375653e4031973b3080b11d0a0015e127b227bd0bd",
+    "runs/P5-20261124-008/run.json": "80d877f947ae0f1eb3e51a01b53e18e0dd4b06a92fc7a4b57d257490c63777b0",
+    "runs/P5-20261124-008/search_results.json": "bba2f21cd3df8868c90cb27d35b5ddbd7057c469d9c69b3dde14918a1011d677"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-009/checkpoints/member_seed0.pt": "57f8d5d684d3ba049965cbc051f277b4b6c0f13bf80ac9bf39a821e580452e4f",
+    "/workspace/repo/runs/P5-20261124-009/checkpoints/member_seed1.pt": "afa59a068f23fe74579977e8d1b14fcf19639c66328c42618e7696b50d0fc452",
+    "/workspace/repo/runs/P5-20261124-009/checkpoints/member_seed2.pt": "76a86f85f17ce46c731858b9c1d8f47a7b83c9d09832a38859d9b6560034126c",
+    "/workspace/repo/runs/P5-20261124-009/checkpoints/member_seed3.pt": "c24d923d1b8e9ab5e8e4f431251b8fa0b46d5aadfa4507b024a31f9c54c98634",
+    "/workspace/repo/runs/P5-20261124-009/checkpoints/member_seed4.pt": "267f369d245ccf8b0ef8da03a374ec4831512d80fbdbb5d26fef1f4a1556d849",
+    "/workspace/repo/runs/P5-20261124-009/ensemble_summary.json": "9227cbf5cdb56c81d637b43949adb188f9f5f27f95a132fd71c86090793d697d",
+    "/workspace/repo/runs/P5-20261124-009/predictions/fold9_scores.csv": "e59a874ef07e50ffa1e714a17283e8196c14eb332a9d3f95939f0117477ea774",
+    "/workspace/repo/runs/P5-20261124-009/predictions/logits.npz": "0115132092a7e89647543f3820b438f60230e1aecd5ed9f618cc5b5417a2536b"
+  },
+  "run_id": "P5-20261124-009",
+  "script": "p5.train.ensemble",
+  "seed": null,
+  "smoke": false,
+  "start_time_utc": "2026-11-24T21:37:52+00:00",
+  "status": "ok",
+  "summary": {
+    "fold8_log_loss_tempered": 0.2505978263096158,
+    "fold8_log_loss_untempered": 0.26057868161226916,
+    "fold9_error_rate": 0.09339853300733496,
+    "fold9_n": 2045,
+    "members": [
+      {
+        "best_epoch": 31,
+        "checkpoint": "checkpoints/member_seed0.pt",
+        "epochs_run": 40,
+        "seed": 0,
+        "tune_log_loss": 0.2750005312039311
+      },
+      {
+        "best_epoch": 7,
+        "checkpoint": "checkpoints/member_seed1.pt",
+        "epochs_run": 16,
+        "seed": 1,
+        "tune_log_loss": 0.35963865103412385
+      },
+      {
+        "best_epoch": 15,
+        "checkpoint": "checkpoints/member_seed2.pt",
+        "epochs_run": 24,
+        "seed": 2,
+        "tune_log_loss": 0.30802651592761265
+      },
+      {
+        "best_epoch": 15,
+        "checkpoint": "checkpoints/member_seed3.pt",
+        "epochs_run": 24,
+        "seed": 3,
+        "tune_log_loss": 0.26001895352461074
+      },
+      {
+        "best_epoch": 2,
+        "checkpoint": "checkpoints/member_seed4.pt",
+        "epochs_run": 11,
+        "seed": 4,
+        "tune_log_loss": 0.46483578209458254
+      }
+    ],
+    "selected_hp": {
+      "base_width": 64,
+      "lr": 0.0007217019282485662,
+      "trial": 10,
+      "weight_decay": 9.185096774676845e-05
+    },
+    "set": "A",
+    "temperature": 0.716181152057661,
+    "variant": "classweighted"
+  },
+  "torch": "2.8.0+cu128",
+  "variant": {
+    "class_weights": [
+      0.24459977836501576,
+      6.4918552036199095,
+      4.964359861591696,
+      5.343389199255121,
+      2.709537299338999
+    ],
+    "name": "classweighted"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

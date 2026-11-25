@@ -1,0 +1,52 @@
+{
+  "set": "A",
+  "variant": "classweighted",
+  "selected_hp": {
+    "trial": 10,
+    "lr": 0.0007217019282485662,
+    "weight_decay": 9.185096774676845e-05,
+    "base_width": 64
+  },
+  "temperature": 0.716181152057661,
+  "members": [
+    {
+      "seed": 0,
+      "best_epoch": 31,
+      "tune_log_loss": 0.2750005312039311,
+      "epochs_run": 40,
+      "checkpoint": "checkpoints/member_seed0.pt"
+    },
+    {
+      "seed": 1,
+      "best_epoch": 7,
+      "tune_log_loss": 0.35963865103412385,
+      "epochs_run": 16,
+      "checkpoint": "checkpoints/member_seed1.pt"
+    },
+    {
+      "seed": 2,
+      "best_epoch": 15,
+      "tune_log_loss": 0.30802651592761265,
+      "epochs_run": 24,
+      "checkpoint": "checkpoints/member_seed2.pt"
+    },
+    {
+      "seed": 3,
+      "best_epoch": 15,
+      "tune_log_loss": 0.26001895352461074,
+      "epochs_run": 24,
+      "checkpoint": "checkpoints/member_seed3.pt"
+    },
+    {
+      "seed": 4,
+      "best_epoch": 2,
+      "tune_log_loss": 0.46483578209458254,
+      "epochs_run": 11,
+      "checkpoint": "checkpoints/member_seed4.pt"
+    }
+  ],
+  "fold8_log_loss_tempered": 0.2505978263096158,
+  "fold8_log_loss_untempered": 0.26057868161226916,
+  "fold9_error_rate": 0.09339853300733496,
+  "fold9_n": 2045
+}
