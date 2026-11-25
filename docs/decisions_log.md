@@ -54,3 +54,8 @@ Next steps agreed: merge PR #1; write Paper 5's own manifest code from the raw a
 
 ## 2026-11-24 22:00-22:07 UTC — Chapman inference and registered analyses
 - After tag p5-lock2 and verification of Locks 1 and 2 on the pod: Chapman and chapman_other inference (runs -018 to -025); confirmatory analysis ensemble A (run -026) and B (run -027); exploratory analyses A (run -028). Summary: docs/results_summary_v0.1.md. Registered outcomes (ensemble A): H1 inconclusive; H2 not estimable (as known from fold 9); deviation D1 supported (V(c) about +44 points). Mechanism: 86% of Chapman errors are SR/SB/ST rate-boundary confusions; on the registered S3(i) three-class task the rules transfer with near-zero coverage and risk change.
+
+## 2026-11-25 — Results copied off the pod
+- Pod run records and results (runs P5-20261124-001 to -028; 58 files, about 30 MB: run.json, search/ensemble/rule summaries, fold-9, fold-10 and Chapman score tables, confirmatory and exploratory JSON) pushed from the pod to branch p5-results (commit 6fb2c2a) with a short-lived write token, then merged into scaffold-prereg.
+- Ensemble weights, fold-9 logits, held-out member logits and both lock files archived as release asset p5_weights_logits_20261124.tar.gz on release p5-lock2 (183,460,846 bytes, SHA-256 88c6ee2b48202aad52545a126ff3ca9718e589c22084106263cc1f66d6b2a33c; GitHub-reported digest identical). Signal arrays are not archived; they are rebuilt from the PhysioNet zips by run P5-20261124-001's command.
+- Pod restarted on CPU only (its GPU host was busy) for the copy, then stopped. It keeps a 60 GB disk at about $0.017/hour until terminated.
