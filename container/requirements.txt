@@ -1,0 +1,8 @@
+# Pinned for the Paper 5 analysis container (CPU). numpy/pandas/python match the confirmatory runs
+# (P5-20261124-026/-027: python 3.12.3, numpy 2.1.2, pandas 3.1.1). torch matches the training pod (2.8.0).
+numpy==2.1.2
+pandas==3.1.1
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.3
+torch==2.8.0
