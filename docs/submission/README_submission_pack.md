@@ -52,13 +52,17 @@ Submission site: http://mc04.manuscriptcentral.com/pmea-ipem
 3. **Ethics wording.** Confirm that no approval was needed for public de-identified data.
 4. **Funding and competing interests.** The suggested COI wording discloses the commercial-platform plan; keep it.
 5. **Licence.** Apache-2.0 is recommended for the code. It is permissive and includes a patent grant, which suits later commercial use. Weights and outputs are derived from CC BY 4.0 data and carry attribution to PTB-XL and Chapman.
-6. **Container.**
-   - Go to GitHub, then Actions, then "p5 container", then Run workflow, with the tag p5-submission-v1.
+6. **Make the code public and archive it.** The repository JkayAy/ecg-selective-prediction-audit is currently **private**, but the data and code statements say "openly available".
+   - Merge scaffold-prereg into main.
+   - Make the repository public. Before doing so, check that no token or secret was ever committed; a scan of the full git history for GitHub and RunPod token patterns on 28 Nov found none.
+   - Optionally, connect it to Zenodo and create a release, which gives a citable DOI for the code statement.
+7. **Container.** Manual workflows only run from the default branch, so merge to main first.
+   - Then go to GitHub, Actions, "p5 container", Run workflow, with the tag p5-submission-v1.
    - Copy the printed digest into the manuscript (§2.8).
    - The workflow also re-runs the confirmatory analysis inside the container and fails if any value differs.
-7. **Tag the submitted commit** as p5-submission-v1 after the final edits.
-8. **Optional:** suggest 3 to 5 reviewers with no conflicts. Do not suggest the authors of refs 5 and 6 as your only choices.
-9. **Convert and upload.** PMEA accepts any format. Convert the markdown to PDF or Word (pandoc works), with figures embedded in the text.
+8. **Tag the submitted commit** as p5-submission-v1 after the final edits.
+9. **Optional:** suggest 3 to 5 reviewers with no conflicts. Do not suggest the authors of refs 5 and 6 as your only choices.
+10. **Convert and upload.** PMEA accepts any format. Convert the markdown to PDF or Word (pandoc works), with figures embedded in the text.
 
 ## Draft emails requesting full texts
 
