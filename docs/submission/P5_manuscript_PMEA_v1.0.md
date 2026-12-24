@@ -2,9 +2,9 @@
 
 **Ayodele Kolawole**¹
 
-¹ [AFFILIATION: author to supply. If independent, use "Independent researcher, Durham, United Kingdom".]
+¹ Independent researcher, Durham, United Kingdom
 
-Corresponding author: Ayodele Kolawole, [EMAIL: info@ayokolawole.co.uk or jkay.com@gmail.com, author to choose]. ORCID: [ORCID iD].
+Corresponding author: Ayodele Kolawole, info@ayokolawole.co.uk. ORCID: https://orcid.org/0009-0007-7758-7689.
 
 Article type: Research paper. Peer review model requested: single-anonymous (the study is publicly pre-registered under the author's name).
 
@@ -187,7 +187,7 @@ Each analysis below carries one of three labels:
 - **Hardware and software.** Training and inference ran on one rented RTX 4090 GPU (PyTorch 2.8.0, CUDA 12.8). A determinism check on synthetic data (same seed, 3 epochs) gave bit-identical weights.
 - **Run records.** Each run records its git commit, the SHA-256 hashes of its inputs and outputs, and library versions.
 - **Two environments.** The confirmatory analyses ran under Python 3.12.3, numpy 2.1.2 and pandas 3.1.1 (runs -026, -027). They were then rerun from a clean checkout of tag p5-lock2 under Python 3.13.18, numpy 2.5.3 and pandas 3.0.5 (runs P5-20261125-006, -007). Every output value was identical. The locked exploratory analyses (run -028) were rerun the same way (run P5-20261125-010), also with identical output. Runs that used code written after unblinding (P5-20261125-001 to -005, -008, -009) ran from committed scripts in the second environment.
-- **Container.** The analysis environment is defined in container/Dockerfile with pinned library versions; the published image is [IMAGE: ghcr.io/jkayay/ecg-selective-prediction-audit:p5-submission-v1, digest to be recorded after the build workflow runs].
+- **Container.** The analysis environment is defined in container/Dockerfile with pinned library versions; a GitHub Actions workflow in the repository builds the image, runs the tests and re-runs the confirmatory analysis inside it, failing if any value differs from the reported run.
 
 ## 3. Results
 
@@ -363,7 +363,7 @@ Two PTB-XL to Chapman studies report that conformal guarantees weaken under this
 - a decomposition in which most of the five-class failure is associated with one class boundary and the external class mix, supported by a label-only heart-rate analysis;
 - an oracle analysis showing that, with this score, the 5% target can be met on Chapman only by referring about 86% of records.
 
-Abbasi and colleagues report that local recalibration with about 50 labelled ECGs restored conformal coverage, with wide variability (Abbasi et al 2026). Our S2 analysis does not contradict this: coverage recalibration and risk targets are different problems. It does show that, here, recalibrating a risk target on a small labelled sample did not recover useful coverage when the target is met only at a very strict threshold. [AUTHOR: confirm this paragraph against the full texts of Abbasi et al (2026) and El Allam and Hamlich (2026) before submission.]
+Abbasi and colleagues report that local recalibration with about 50 labelled ECGs restored conformal coverage, with wide variability (Abbasi et al 2026). Our S2 analysis does not contradict this: coverage recalibration and risk targets are different problems. It does show that, here, recalibrating a risk target on a small labelled sample did not recover useful coverage when the target is met only at a very strict threshold.
 
 Rules (b) and (c) behaved almost identically (C1). In practice the comparison is between a fixed rejection rate and a risk target, rather than among three distinct rules.
 
@@ -403,7 +403,7 @@ The author thanks the creators of PTB-XL and the Chapman–Shaoxing/Ningbo datab
 
 ## Ethical statement
 
-This study is a secondary analysis of two openly available, de-identified ECG datasets distributed by PhysioNet under the Creative Commons Attribution 4.0 licence. No new data were collected from human participants, and no attempt was made to identify individuals. [AUTHOR: confirm that no institutional ethics approval was sought or required for secondary analysis of public de-identified data, and add the institution's wording if you have one.]
+This study is a secondary analysis of two openly available, de-identified ECG datasets distributed by PhysioNet under the Creative Commons Attribution 4.0 licence. No new data were collected from human participants, and no attempt was made to identify individuals. Ethical approval was not sought, because the study used only openly available, de-identified data and involved no contact with participants.
 
 *Sex and gender (SAGER).* Sex as recorded in each dataset (female or male) was considered as a biological variable: abstention and selective risk are reported by sex, with class-standardised estimates and bootstrap intervals (section 3.5). Gender was not recorded in either dataset and was not studied. The analysis sets were 51.5% male (PTB-XL) and 55.9% male (Chapman–Shaoxing/Ningbo; sex missing for 4 records); this reflects the source datasets.
 
@@ -411,11 +411,11 @@ This study is a secondary analysis of two openly available, de-identified ECG da
 
 ## Data availability statement
 
-The data that support the findings of this study are openly available at the following URL/DOI: PTB-XL, https://doi.org/10.13026/kfzx-aw45; Chapman–Shaoxing/Ningbo, https://doi.org/10.13026/wgex-er52. Model outputs (per-record scores and logits), trained weights and all run records are openly available at [REPOSITORY URL] (git tags p5-prereg-v1.0, p5-lock1, p5-lock2 and p5-submission-v1).
+The data that support the findings of this study are openly available at the following URL/DOI: PTB-XL, https://doi.org/10.13026/kfzx-aw45; Chapman–Shaoxing/Ningbo, https://doi.org/10.13026/wgex-er52. Model outputs (per-record scores and logits), trained weights and all run records are openly available at https://github.com/JkayAy/ecg-selective-prediction-audit (git tags p5-prereg-v1.0, p5-lock1, p5-lock2 and p5-submission-v1).
 
 ## Code availability
 
-All code, configuration, lock files and the container definition are available at [REPOSITORY URL] under the [LICENCE: Apache-2.0 recommended] licence. The pre-registration is at https://doi.org/10.17605/OSF.IO/F726T.
+All code, configuration, lock files and the container definition are available at https://github.com/JkayAy/ecg-selective-prediction-audit under the Apache License 2.0. The pre-registration is at https://doi.org/10.17605/OSF.IO/F726T.
 
 ## Funding
 
@@ -431,7 +431,7 @@ Ayodele Kolawole: conceptualisation, methodology, software, formal analysis, inv
 
 ## References
 
-Abbasi T, Khan A A and Mehmood U H 2026 Local conformal auditing exposes and restores reliability of AI-ECG atrial fibrillation detection under external deployment shift *Heart Rhythm* (online ahead of print) https://doi.org/10.1016/j.hrthm.2026.10.064 [AUTHOR: second author's name is "Ali Abbas Khan" on the publisher page and "Abbas A" in PubMed; follow the publisher]
+Abbasi T, Khan A A and Mehmood U H 2026 Local conformal auditing exposes and restores reliability of AI-ECG atrial fibrillation detection under external deployment shift *Heart Rhythm* (online ahead of print) https://doi.org/10.1016/j.hrthm.2026.10.064
 
 Barandas M, Famiglini L, Campagner A, Folgado D, Simão R, Cabitza F and Gamboa H 2024 Evaluation of uncertainty quantification methods in multi-label classification: a case study with automatic diagnosis of electrocardiogram *Inf. Fusion* **101** 101978
 

@@ -1,4 +1,4 @@
-[Date]
+24 December 2026
 
 The Editor-in-Chief
 *Physiological Measurement*
@@ -25,10 +25,10 @@ These results matter to anyone adopting automated ECG interpretation, including 
 
 This paper differs from two recent articles on conformal guarantees under PTB-XL to Chapman shift: Abbasi *et al* (2026, *Heart Rhythm*) and El Allam and Hamlich (2026, *Physiological Measurement*). Both control coverage or false-negative rates of prediction sets. We study the realised selective risk of source-frozen abstention rules for single-label rhythm classification on the 45 152-record Chapman–Shaoxing/Ningbo database, with an analysis of what the excess error is associated with.
 
-The manuscript has not been published and is not under consideration elsewhere. [If posted: A preprint is available at (arXiv/medRxiv identifier), in line with IOP Publishing's preprint policy.] I request single-anonymous review, because the pre-registration is public and names the author. Code, model outputs, weights, lock files and a pinned container definition are openly available at [REPOSITORY URL]. The use of an AI assistant is disclosed in the Acknowledgements, as IOP Publishing's policy requires. I have no competing interests to declare.
+The manuscript has not been published and is not under consideration elsewhere. I request single-anonymous review, because the pre-registration is public and names the author. Code, model outputs, weights, lock files and a pinned container definition are openly available at https://github.com/JkayAy/ecg-selective-prediction-audit. The use of an AI assistant is disclosed in the Acknowledgements, as IOP Publishing's policy requires. I have no competing interests to declare.
 
 Yours sincerely,
 
 Ayodele Kolawole
-[Affiliation]
-[Email] · ORCID [iD]
+Independent researcher, Durham, United Kingdom
+info@ayokolawole.co.uk · ORCID 0009-0007-7758-7689

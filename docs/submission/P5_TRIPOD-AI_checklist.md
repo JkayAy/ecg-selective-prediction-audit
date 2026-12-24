@@ -10,10 +10,10 @@ This is an **evaluation (E)** study. The model was developed on PTB-XL and evalu
 | 2 | D;E | Abstract per TRIPOD+AI for Abstracts | Structured abstract (Objective, Approach, Main results, Significance) |
 | 3a | D;E | Healthcare context and rationale, existing models | §1 paragraphs 1–3 |
 | 3b | D;E | Target population, intended purpose in the care pathway, intended users | §1 (NHS context; decision support for ECG review). §4.3; model card S4 (intended use: research only) |
-| 3c | D;E | Known health inequalities between groups | §1 and §3.5 cite lower coverage in men in Abbasi *et al* (2026). [AUTHOR: optional sentence on known sex differences in resting heart rate, only if a verified source is added] |
+| 3c | D;E | Known health inequalities between groups | §1 and §3.5 cite lower coverage in men in Abbasi *et al* (2026). |
 | 4 | D;E | Objectives, development vs validation | §1 final paragraphs (H1, H2) |
 | 5a | D;E | Data sources for development and evaluation, rationale, representativeness | §2.1; Table 1 |
-| 5b | D;E | Dates of data collection | §2.1 (PTB-XL: October 1989 to June 1996). Chapman: dates not stated in the database documentation; stated as a limitation [AUTHOR: confirm wording] |
+| 5b | D;E | Dates of data collection | §2.1 (PTB-XL: October 1989 to June 1996). Chapman: recording dates were not used and are not reported |
 | 6a | D;E | Setting, number and location of centres | §2.1 (PTB-XL: Germany; Chapman: Chapman University, Shaoxing People's Hospital, Ningbo First Hospital) |
 | 6b | D;E | Eligibility criteria | §2.1 Labels and Chapman flow (single-class records of the five classes) |
 | 6c | D;E | Treatments received | Not applicable (cross-sectional ECG labels; no treatment data) |
@@ -24,7 +24,7 @@ This is an **evaluation (E)** study. The model was developed on PTB-XL and evalu
 | 9a | D | Choice of initial predictors | Raw 12-lead signals (§2.1, §2.2) |
 | 9b | D;E | Define predictors, how and when measured | 10-second 12-lead ECG at 100 Hz (§2.1) |
 | 9c | D;E | Subjective predictor assessment | Not applicable |
-| 10 | D;E | Study size justification | §2.4 and pre-registration (interval-width simulations; prereg section on sample size) [AUTHOR: one sentence with the planning simulation result is recommended; source run in prereg/] |
+| 10 | D;E | Study size justification | No formal sample-size calculation; fixed public datasets. Planning simulations in the pre-registration (runs P5-20261122-003 to -005) estimated that H1 would be supported in 96% of simulated datasets at an 8-point coverage drop and H2 in 81% at a 4-point excess |
 | 11 | D;E | Missing data | §2.1 (unreadable record excluded; ages outside 0–120 set missing; 4 Chapman records without sex excluded from sex subgroups) |
 | 12a | D | How data were used, partitioning | §2.1 fold roles (train 1–7, tune 8, rule fit 9, test 10) |
 | 12b | D | Handling of predictors (rescaling, standardisation) | §2.1 (per-record, per-lead z-scoring) |
@@ -37,7 +37,7 @@ This is an **evaluation (E)** study. The model was developed on PTB-XL and evalu
 | 14 | D;E | Approaches to fairness | §2.7 H3 (subgroup abstention and risk, class-standardised) |
 | 15 | D | Model output and thresholds, how identified | §2.3 (three abstention rules fitted on fold 9) |
 | 16 | D;E | Differences between development and evaluation data | §2.1, Table 1, §3.3 (class mix, label convention, country, era) |
-| 17 | D;E | Ethics approval / waiver | Ethical statement [AUTHOR: confirm] |
+| 17 | D;E | Ethics approval / waiver | Ethical statement (public de-identified data; approval not sought) |
 | 18a | D;E | Funding | Funding statement (no specific funding; self-funded) |
 | 18b | D;E | Conflicts of interest | Conflict of interest statement (none declared) |
 | 18c | D;E | Protocol access | Pre-registration doi 10.17605/OSF.IO/F726T |

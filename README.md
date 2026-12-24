@@ -34,4 +34,4 @@ PTB-XL v1.0.3 (training), Chapman-Shaoxing/Ningbo v1.0.0 (primary external, five
 
 ## Licence
 
-Not yet chosen.
+Apache License 2.0 (see LICENSE). Trained weights and outputs derive from CC BY 4.0 datasets (PTB-XL, Chapman-Shaoxing/Ningbo); attribute them when reusing.
