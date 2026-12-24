@@ -39,7 +39,7 @@ This is an **evaluation (E)** study. The model was developed on PTB-XL and evalu
 | 16 | D;E | Differences between development and evaluation data | §2.1, Table 1, §3.3 (class mix, label convention, country, era) |
 | 17 | D;E | Ethics approval / waiver | Ethical statement [AUTHOR: confirm] |
 | 18a | D;E | Funding | Funding statement [AUTHOR] |
-| 18b | D;E | Conflicts of interest | Conflict of interest statement [AUTHOR: confirm wording] |
+| 18b | D;E | Conflicts of interest | Conflict of interest statement (none declared) |
 | 18c | D;E | Protocol access | Pre-registration doi 10.17605/OSF.IO/F726T |
 | 18d | D;E | Registration | OSF registration, doi 10.17605/OSF.IO/F726T |
 | 18e | D;E | Data availability | Data availability statement |

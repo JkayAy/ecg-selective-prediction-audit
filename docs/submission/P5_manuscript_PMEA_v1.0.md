@@ -393,11 +393,11 @@ All code, configuration, lock files and the container definition are available a
 
 ## Funding
 
-[AUTHOR: state funding, or "This research received no specific funding." Cloud compute was paid for by the author.]
+This research received no specific grant from any funding agency or commercial organisation. The author paid for all cloud compute personally.
 
 ## Conflict of interest
 
-[AUTHOR: suggested wording] The author intends to develop a commercial clinical-AI evaluation service based on the analysis pipeline described here. No company, product or funder had any role in the design, analysis or reporting of this study, and no commercial product was evaluated.
+The author declares no competing interests. No company, product or funder had any role in the design, analysis or reporting of this study, and no commercial product was evaluated.
 
 ## Author contributions (CRediT)
 

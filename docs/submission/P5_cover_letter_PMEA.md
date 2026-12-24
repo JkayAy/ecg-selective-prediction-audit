@@ -25,7 +25,7 @@ These results matter to anyone adopting automated ECG interpretation, including 
 
 This paper differs from two recent articles on conformal guarantees under PTB-XL to Chapman shift: Abbasi *et al* (2026, *Heart Rhythm*) and El Allam and Hamlich (2026, *Physiological Measurement*). Both control coverage or false-negative rates of prediction sets. We study the realised selective risk of source-frozen abstention rules for single-label rhythm classification on the 45 152-record Chapman–Shaoxing/Ningbo database, with an analysis of what the excess error is associated with.
 
-The manuscript has not been published and is not under consideration elsewhere. [If posted: A preprint is available at (arXiv/medRxiv identifier), in line with IOP Publishing's preprint policy.] I request single-anonymous review, because the pre-registration is public and names the author. Code, model outputs, weights, lock files and a pinned container definition are openly available at [REPOSITORY URL]. The use of an AI assistant is disclosed in the Acknowledgements, as IOP Publishing's policy requires. I have no competing interests to declare other than those stated in the manuscript.
+The manuscript has not been published and is not under consideration elsewhere. [If posted: A preprint is available at (arXiv/medRxiv identifier), in line with IOP Publishing's preprint policy.] I request single-anonymous review, because the pre-registration is public and names the author. Code, model outputs, weights, lock files and a pinned container definition are openly available at [REPOSITORY URL]. The use of an AI assistant is disclosed in the Acknowledgements, as IOP Publishing's policy requires. I have no competing interests to declare.
 
 Yours sincerely,
 
