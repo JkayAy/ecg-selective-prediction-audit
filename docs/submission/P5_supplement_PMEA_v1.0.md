@@ -40,7 +40,7 @@ The complete, dated deviations log is prereg/deviations_log.md in the repository
 
 | Failure mode | Evidence here | How it could be detected locally |
 |---|---|---|
-| Class-definition mismatch (bradycardia cut-off) | 86.1% of Chapman errors were SR/SB/ST confusions; label-by-rate curves differ (Fig 4) | Compare local definitions with training labels; plot predicted class against measured heart rate |
+| Class-definition mismatch (bradycardia cut-off) | 86.1% of Chapman errors were SR/SB/ST confusions; label-by-rate curves differ (Figure 3) | Compare local definitions with training labels; plot predicted class against measured heart rate |
 | Confident errors pass the abstention rule | Rule (c) accepted 95.20% of Chapman records at 48.84% risk; ECE 0.414 | Audit a labelled local sample of accepted records; check calibration locally |
 | Risk target met only at very low coverage at the new site | Oracle: 5% risk only at 14.3% coverage (2% at 6.7%) | Attainability and coverage check on local labels before go-live |
 | Out-of-scope rhythms accepted | 94.7% of flutter-coded records accepted (S1) | Track the share of accepted records with rhythms outside the label set |

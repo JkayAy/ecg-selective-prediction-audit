@@ -27,11 +27,13 @@ In the NHS, automated ECG analysis already sits upstream of human review. NICE h
 Deep learning classifiers of the 12-lead ECG perform well on the dataset they were trained on, but often worse on data from another institution, device or labelling team. A common safeguard is selective prediction (Geifman and El-Yaniv 2017, Lakshminarayanan et al 2017). The model outputs a label only when its confidence passes a threshold, and otherwise abstains and passes the record to a human reader. A threshold chosen to meet an error target on development data is an implicit promise about error at deployment. That promise holds only if the relation between confidence and correctness carries over. In a clinical simulation, referring the most uncertain ECGs to a physician raised the accuracy of the remaining automated classifications (Vranken et al 2021); whether such thresholds keep their error targets when moved between datasets is the question here.
 
 Earlier ECG work found that rejection rates rise on external data when the rejection threshold is fixed on training data (Simão et al 2023, Barandas et al 2024). Two recent studies trained on PTB-XL and tested on Chapman-Shaoxing found that conformal coverage guarantees weakened under that shift (Abbasi et al 2026, El Allam and Hamlich 2026). We do not claim these findings as new. Our aims are narrower:
+
 - to compare, in a pre-registered design, source-frozen abstention rules on both realised coverage and realised selective risk for five-class rhythm classification;
 - to quantify how much of the failure is associated with class mix and with one class boundary;
 - to report who the rules abstain on.
 
 The question is: **when an abstention rule is fitted on the development dataset and applied unchanged to ECGs from other hospitals, do its coverage and its error target hold?** Before seeing any held-out data, we pre-registered two hypotheses:
+
 - **H1:** the coverage of a source-percentile rule falls by more than 5 percentage points;
 - **H2:** a rule with a nominal 5% risk target exceeds that target on external data by more than 2 points.
 
@@ -44,17 +46,20 @@ Reporting follows TRIPOD+AI (Collins et al 2024), as applied to the evaluation o
 ### 2.1 Data
 
 **Source dataset: PTB-XL v1.0.3** (Wagner et al 2020, 2022).
+
 - 21,799 ten-second 12-lead ECGs from 18,869 patients, recorded from October 1989 to June 1996 with Schiller devices.
 - Distributed by PhysioNet (Pollard et al 2026) under CC BY 4.0.
 - We used the 100 Hz signals and the recommended patient-level folds: training on folds 1 to 7, early stopping and temperature fitting on fold 8, rule fitting on fold 9, internal testing on fold 10.
 
 **External dataset: Chapman-Shaoxing/Ningbo v1.0.0** (Zheng et al 2022, 2020a).
+
 - 45,152 ten-second ECGs at 500 Hz, collected by Chapman University, Shaoxing People's Hospital and Ningbo First Hospital, China.
 - Distributed by PhysioNet under CC BY 4.0.
 - Signals were resampled to 100 Hz (polyphase, factor 1/5). Both datasets were z-scored per record and lead.
 - The records carry no patient identifier.
 
 **Labels.** Records were mapped to SR, SB, ST, SA or AF by a label map fixed in the pre-registration. The analysis set is records with exactly one of these classes.
+
 - PTB-XL: 20,487 of 21,799 records qualify (Table 1).
 - Chapman flow:
   - 45,152 records;
@@ -95,6 +100,7 @@ Each rule chooses a confidence threshold on fold 9, is frozen, and is applied un
 - **(c) Clopper-Pearson upper bound.** As (b), but the one-sided 90% Clopper-Pearson upper bound (Clopper and Pearson 1934) on selective risk must be at most α. This gives a nominal guarantee on the source distribution.
 
 Rules (b) and (c) are fitted on one record per patient. Two terms describe their outcomes:
+
 - **Not binding:** even the loosest threshold (0.40) meets the criterion, so the rule constrains nothing.
 - **Not attainable:** no threshold that accepts at least 100 records meets the criterion.
 
@@ -115,6 +121,7 @@ The registered α is 5%. A pre-registered ladder lowers α to 2% (and the margin
 - **Multiplicity.** H1 and H2 are each assessed at one-sided level 0.025, giving a nominal family-wise error of at most 0.05 (union bound).
 
 **Bootstrap.**
+
 - Percentile bootstrap, B = 2,000, seeded with SeedSequence(2000).
 - Each replicate resamples fold 9, fold 10 and Chapman, redraws the fold-9 patient subsample, refits the rules and applies them. The interval therefore covers the whole procedure.
 - The ensemble is held fixed, so intervals exclude training variance. Ensemble B shows that variance.
@@ -125,6 +132,7 @@ The registered α is 5%. A pre-registered ladder lowers α to 2% (and the margin
 **The problem.** Before any fold-10 or Chapman inference, we ran the registered bootstrap on fold 9 alone. Rule (c) was not binding in 123 of 2,000 replicates (6.15%). The registered H2 was therefore bound to be "not estimable", whatever the external data showed. The cause is that the model's fold-9 error (5.23%) is close to α.
 
 **The decision.** On 24 Nov 2026, after the freeze but before any held-out inference, the author decided:
+
 - to keep the registered H2 and report it first;
 - to add a deviation analysis (D1) in which not-binding replicates keep the procedure's own output (threshold 0.40) instead of being dropped.
 
@@ -137,11 +145,13 @@ Analysis code, configuration, manifests, checkpoints and frozen thresholds were 
 ### 2.7 Secondary, exploratory and sensitivity analyses
 
 Each analysis below carries one of three labels:
+
 - **(R)** pre-registered, and its code is in the locked commit;
 - **(R\*)** pre-registered, but its code was written after unblinding;
 - **(P)** post hoc.
 
 **Secondary outcomes (R\*; run P5-20261125-008).** These follow the definitions frozen in the pre-registration. A first version (run -005) restricted the oracle to the rule grid (strictest value 0.99). The registration defines the oracle as meeting α exactly, so it was corrected to a continuous threshold (run -008); the grid-restricted values are reported beside it. All other values are identical between the two runs.
+
 - Discrimination: per-class AUROC and AUPRC.
 - Calibration: 15-bin reliability, ECE, Brier score, and calibration slope and intercept of correctness on logit confidence.
 - AURC, and AUGRC (Traub et al 2024) normalised by each dataset's no-abstention error, for the primary score and for two secondary scores (single-model maximum probability, ensemble mutual information).
@@ -151,17 +161,18 @@ Each analysis below carries one of three labels:
 - Bootstrap intervals for these use B = 1,000.
 
 **Pre-registered secondary and exploratory analyses (no error-rate claims).**
+
 - **H3 (R; differences R\*):** abstention and selective risk of rules (a) to (c) by age band and sex. Abstention is standardised to the fold-10 class mix (run -028). The registered subgroup differences (F − M; each age band − 40–64) with bootstrap intervals were computed in run P5-20261125-009 (PTB-XL resampled by patient, Chapman by record, B = 2,000). That run also adds class-standardised selective risk (P).
 - **S1 (R):** abstention on records outside the analysis set.
 - **S2 (R):** rule (b) refitted on 100, 250 or 500 labelled Chapman records.
 - **S3 (R, pre-registered secondary task; intervals R\*):**
-  - (i) three-class task: SR, SB and ST merged into "regular sinus";
-  - (ii) AF against the rest;
+  - \(i) three-class task: SR, SB and ST merged into "regular sinus";
+  - \(ii) AF against the rest;
   - rules are refitted on fold 9; intervals come from the registered bootstrap (run P5-20261125-003).
 - **Mechanism.**
   - Confusion matrices and per-class recall (R\*).
-  - Predicted SB by measured heart rate (P, Figure 3).
-  - A label-only analysis (P, Figure 4): the share of SR/SB/ST records labelled SB in each heart-rate bin. It uses the heart-rate audit sample drawn before unblinding (run P5-20261121-006; 400 records per class and dataset, weighted to each dataset's class mix) and no model output.
+  - A label-only analysis (P, Figure 3): the share of SR/SB/ST records labelled SB in each heart-rate bin. It uses the heart-rate audit sample drawn before unblinding (run P5-20261121-006; 400 records per class and dataset, weighted to each dataset's class mix) and no model output.
+  - Predicted SB by measured heart rate (P, Figure 4).
 - **Sensitivities (R):**
   - temperature scaling off;
   - α of 2% and 10%;
@@ -215,7 +226,9 @@ The point estimate of V(c) uses the frozen threshold and is the same under both 
 
 **Gate.** The plain interval of V10(c) was −0.87 to 2.16 points, which contains 0. The gate did not fire, so H2 uses V(c) on Chapman.
 
-**H2 under deviation D1: supported.** On Chapman, rule (c) accepted 95.20% of records with 48.84% selective risk. It exceeded its 5% target by 43.84 points (confirmatory interval 42.90 to 44.89).
+**H2 under deviation D1: supported.** On Chapman, rule (c) accepted 95.20% of records with 48.84% selective risk (Figure 1, left). It exceeded its 5% target by 43.84 points (confirmatory interval 42.90 to 44.89).
+
+![**Figure 1.** Risk-coverage curves of ensemble A on PTB-XL fold 10 (blue, solid) and Chapman (orange, dashed), for the five-class task (left) and the three-class task with SR, SB and ST merged (right). Markers show the thresholds frozen on fold 9 for rule (a) (circle) and rule (c) (square). Sources: runs P5-20261124-014, P5-20261124-018, P5-20261124-004, P5-20261125-003.](../figures/fig1_risk_coverage.png){width=16cm}
 
 **Robustness of H2.** Across the four models, the share of excluded replicates ranged from 0% to 6.15% (Table 3). Whether the registered test was estimable therefore depended on small differences in in-distribution error. Where it was estimable (B and class-weighted), it was supported. Given a violation of more than 30 points, the 2-point margin carries little information. The informative quantity is the size of the violation.
 
@@ -249,21 +262,29 @@ The point estimate of V(c) uses the frozen threshold and is the same under both 
 
 **Confusions (Figure 2; R\*).** On Chapman, 86.1% of all errors were confusions among SR, SB and ST. Among records accepted by rule (c), the figure was 88.9%. Of 15,823 Chapman SB records, 14,336 were predicted SR (SB recall 8.8%). Per-class selective risk under rule (c) was 92.0% for SB and 84.5% for SA, against 1.2% for SR, 9.8% for ST and 0.2% for AF. Two other confusions are large: 1,279 of 1,626 SA records were predicted SR, and 794 ST records (11%) were predicted AF.
 
-**Labels by heart rate, no model (Figure 4; P).** In PTB-XL, records labelled SB dominate below 50 beats per minute. At 50–55 and 55–60 beats per minute, only 8.5% and 4.4% of weighted SR/SB/ST records are labelled SB. In Chapman the corresponding shares are 100% and 98.9%, falling to 13.2% at 60–65. In the sample, 19.3% of PTB-XL SR records had a measured rate below 60 beats per minute, against 1.3% of Chapman SR records. This is consistent with PTB-XL labelling sinus bradycardia at a lower rate cut-off (near 50 beats per minute) than Chapman (near 60).
+![**Figure 2.** Row-normalised confusion matrices of ensemble A (no abstention) on PTB-XL fold 10 and Chapman; cells show the row proportion and the count. Sources: runs P5-20261124-014, P5-20261124-018.](../figures/fig2_confusion.png){width=16cm}
+
+**Labels by heart rate, no model (Figure 3; P).** In PTB-XL, records labelled SB dominate below 50 beats per minute. At 50–55 and 55–60 beats per minute, only 8.5% and 4.4% of weighted SR/SB/ST records are labelled SB. In Chapman the corresponding shares are 100% and 98.9%, falling to 13.2% at 60–65. In the sample, 19.3% of PTB-XL SR records had a measured rate below 60 beats per minute, against 1.3% of Chapman SR records. This is consistent with PTB-XL labelling sinus bradycardia at a lower rate cut-off (near 50 beats per minute) than Chapman (near 60).
+
+![**Figure 3.** Share of records labelled sinus bradycardia among records labelled SR, SB or ST, by measured heart rate, in the heart-rate audit sample (quality-filtered; manifests/hr_check_records.csv, run P5-20261121-006) weighted to each dataset's class mix. No model output is used. Bins with fewer than 5 sampled records are not shown. Post hoc (written after unblinding). Source: run P5-20261125-005.](../figures/fig4_hr_labels.png){width=16cm}
 
 Some caveats:
+
 - Heart rate here comes from our own R-peak detector on a sample.
 - We did not check either dataset's labelling protocol.
 - The lowest bin (< 45 beats per minute) contains few records and is likely affected by detector error.
 - The pre-registration had read a cruder version of this check as "consistent with a cohort difference rather than an obvious label-construct failure". The finer binning reported here was done after unblinding.
 
-**Predictions by heart rate (Figure 3; P).** Model behaviour matches the label pattern. Ensemble A predicted SB for most Chapman SB records below 50 beats per minute (25 of 32 in the sample). It rarely did so at 50–60 beats per minute. Only 15 PTB-XL fold-10 SB records fall at 50–60 beats per minute, so the PTB-XL side of Figure 3 is imprecise.
+**Predictions by heart rate (Figure 4; P).** Model behaviour matches the label pattern. Ensemble A predicted SB for most Chapman SB records below 50 beats per minute (25 of 32 in the sample). It rarely did so at 50–60 beats per minute. Only 15 PTB-XL fold-10 SB records fall at 50–60 beats per minute, so the PTB-XL side of Figure 4 is imprecise.
+
+![**Figure 4.** Share of records predicted SB by ensemble A against measured heart rate, among records labelled SR or SB in the heart-rate audit sample (quality-filtered; manifests/hr_check_records.csv, run P5-20261121-006) that fall in PTB-XL fold 10 or the Chapman analysis set. Bins with fewer than 5 records are not shown. Sources: runs P5-20261124-014, P5-20261124-018. Post hoc (written after unblinding).](../figures/fig3_heart_rate.png){width=16cm}
 
 **Weighting to the source class mix (R).** Chapman is 46.1% SB against 3.1% in PTB-XL. With weights re-estimated in each bootstrap replicate (plain, unwidened interval), V(c) was 1.79 points (0.95 to 2.71) and Δcov(a) +1.46 (0.20 to 2.79). Read against the registered table as a sensitivity analysis, V(c) is inconclusive against Y = 2. Under the source mix, SB (3.1% weight, 92.0% risk among accepted) and SA (3.7% weight, 84.5%) contribute similarly to the residual weighted risk. The size of the unweighted five-class violation is associated mainly with the combination of SB disagreement and Chapman's high SB share.
 
 ### 3.4 Tasks without the rate boundary (S3, pre-registered secondary; exploratory, no error-rate claim)
 
 **Three-class task (S3 i).** SR, SB and ST were merged into "regular sinus", and the rules were refitted on fold 9. Rule (c) did not bind at 5%, so the ladder set α = 2% (Y = 0.8 points). Results (Figure 1, right; run P5-20261125-003):
+
 - Rule (c) coverage was 87.69% on both fold 10 and Chapman, with selective risk 1.39% and 1.31%.
 - V(c) on Chapman was −0.69 points (confirmatory interval −1.92 to 1.15): inconclusive against Y = 0.8.
 - Rule (a): Δcov −0.51 (−2.57 to 1.29). By the registered table this contradicts a fall of more than 5 points.
@@ -294,6 +315,7 @@ Source: run P5-20261124-028 (rule (c), frozen threshold). Class-standardised to 
  In fold 10 almost every age and sex cell has fewer than 50 records of at least one class, so fold-10 subgroup estimates are imprecise and their percentile intervals are unstable.
 
 Rule (c), differences with 95% bootstrap intervals:
+
 - **Fold 10.** Class-standardised abstention: women minus men 0.07 points (−1.29 to 1.50); 65–89 minus 40–64 2.28 (0.81 to 3.89); under 40 minus 40–64 0.41 (−0.92 to 2.03). The 90-and-over band (28 records) is reported only in supplementary material S6 and is not interpreted.
 - **Chapman, abstention.** Women minus men −0.94 points (−1.43 to −0.41); under 40 minus 40–64 4.77 (3.88 to 5.73); 65–89 minus 40–64 1.41 (0.92 to 1.93). No closed-set Chapman records are aged 90 or over.
 - **Chapman, selective risk.** The crude difference between women and men was −10.90 points (−11.97 to −9.87). Standardised to the fold-10 class mix (post hoc), it was −0.33 (−0.79 to 0.10). SB made up 52.2% of men's records and 38.3% of women's. Within classes (post hoc, run P5-20261125-011), women had higher selective risk than men for SB (94.45% vs 90.63%; difference 3.82 points, 3.00 to 4.65) and similar risk for SA (difference 1.70, −2.53 to 5.62). The crude sex gap is therefore largely associated with class mix. The fold-10 standardisation down-weights SB, where most errors are, so it does not show that within-class accuracy is the same. Abbasi and colleagues also report lower conformal coverage in Chinese men (Abbasi et al 2026). Whether that gap has the same explanation cannot be judged from their abstract. The under-40 band had higher class-standardised risk than 40–64 (4.18 points, 3.32 to 5.03).
@@ -318,6 +340,7 @@ Rules (a) and (b) are in the supplement table (run -009).
 ### 4.1 Main findings
 
 An abstention rule fitted on PTB-XL and applied unchanged to Chapman did not keep its error target.
+
 - **Coverage.** The source-percentile rule lost about 5 points of coverage. This agrees in direction with earlier ECG studies (Simão et al 2023, Barandas et al 2024) but is much smaller than the rises in rejection they reported (to roughly 32% to 51% in (Simão et al 2023) and from about 21% to 32–39% in (Barandas et al 2024), with different datasets and scores). Our registered margin test was inconclusive.
 - **Error.** The risk-target rules accepted almost every record while selective risk rose from about 5% to about 49%. The registered test of this was not estimable. Under a deviation fixed before unblinding, and in the two models where the registered test was estimable, the target was exceeded by more than 30 points.
 - **Calibration.** Discrimination fell less than calibration (SB AUROC 0.95), but calibration collapsed. Even a threshold chosen on Chapman labels met the 5% target only by referring 86% of records.
@@ -326,6 +349,7 @@ An abstention rule fitted on PTB-XL and applied unchanged to Chapman did not kee
 Most excess error consisted of confident SR predictions for records Chapman labels SB, at 50–60 beats per minute. In a label-only analysis, the two datasets appear to assign that heart-rate range to different classes. A rule that uses only the model's confidence did not detect errors the model was confident about; the score retained some ranking ability (SB AUROC 0.951), but only at very strict thresholds.
 
 The result splits into parts:
+
 - Removing the SR/SB/ST boundary was compatible with preserved coverage. Re-weighting to the source class mix brought the risk violation close to the margin.
 - What remains (an inconclusive risk test in the three-class task, and a 6-point coverage fall for AF against the rest) shows that boundary and class mix are not the whole story.
 
@@ -334,6 +358,7 @@ We present the label-definition explanation as consistent with the evidence, not
 ### 4.2 Relation to earlier work
 
 Two PTB-XL to Chapman studies report that conformal guarantees weaken under this shift, and we agree in direction. Abbasi and colleagues evaluated a four-class classifier on 2,289 Chapman records and 1,990 Georgia records. Split-conformal coverage fell from 0.901 to 0.758 and 0.722, and expected calibration error rose. Local AF risk control certified auto-clearing of 68% of held-out ECGs in China but abstained in the US cohort (Abbasi et al 2026). El Allam and Hamlich controlled per-class false-negative rates with exact binomial bounds; macro class coverage fell from 94.3% to 45.5% under the shift (El Allam and Hamlich 2026). Both studies control coverage or false-negative rates for prediction sets, often with local labels, and both cite the earlier 10 646-patient Chapman database (Zheng et al 2020b) rather than the 45 152-record database used here (Zheng et al 2022). A third recent study transferred ECG models from PTB-XL to Chapman–Ningbo with label-efficient fine-tuning and deliberately left isolated rate-only findings such as sinus bradycardia unmapped (Wang and Lu 2026); it did not evaluate abstention. Our focus is different: the selective risk of source-frozen rules for single-label rhythm classification, on the full 34,325-record closed set. Our additions:
+
 - a pre-registered comparison of source-frozen rules on realised selective risk;
 - a decomposition in which most of the five-class failure is associated with one class boundary and the external class mix, supported by a label-only heart-rate analysis;
 - an oracle analysis showing that, with this score, the 5% target can be met on Chapman only by referring about 86% of records.
@@ -345,6 +370,7 @@ Rules (b) and (c) behaved almost identically (C1). In practice the comparison is
 ### 4.3 Implications
 
 For anyone evaluating an ECG classifier for a new setting:
+
 1. **Source figures transfer poorly.** An abstention threshold and its source-site error rate say little about error where label definitions or the class mix differ.
 2. **Compare class definitions first.** The class definitions behind the labels, such as the heart-rate cut-off for bradycardia, should be compared with local practice before any figures are trusted. A simple check is to plot predicted class against measured heart rate on local data.
 3. **Validate locally.** Local validation on the deploying site's own labelled data is needed. It should include an attainability check: at what coverage, if any, a threshold meets the target.
@@ -402,15 +428,6 @@ The author declares no competing interests. No company, product or funder had an
 ## Author contributions (CRediT)
 
 Ayodele Kolawole: conceptualisation, methodology, software, formal analysis, investigation, data curation, writing (original draft, review and editing), visualisation, project administration.
-
-## Figure captions
-
-1. Risk-coverage curves, five-class and three-class (fig1_risk_coverage).
-2. Confusion matrices (fig2_confusion).
-3. Share predicted SB by measured heart rate, post hoc (fig3_heart_rate).
-4. Share labelled SB by measured heart rate, no model, post hoc (fig4_hr_labels).
-
-Each caption names its source runs.
 
 ## References
 

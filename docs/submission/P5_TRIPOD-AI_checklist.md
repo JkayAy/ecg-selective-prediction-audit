@@ -47,7 +47,7 @@ This is an **evaluation (E)** study. The model was developed on PTB-XL and evalu
 | 19 | D;E | Patient and public involvement | Ethical statement: none |
 | 20a | D;E | Participant flow | §2.1 Chapman flow [optional: flow diagram figure] |
 | 20b | D;E | Characteristics by data source | Table 1 |
-| 20c | E | Comparison of evaluation vs development distributions | Table 1; §3.3 (class mix; heart-rate label audit, Figure 4) |
+| 20c | E | Comparison of evaluation vs development distributions | Table 1; §3.3 (class mix; heart-rate label audit, Figure 3) |
 | 21 | D;E | Numbers of participants and events per analysis | Table 1; Table 2; §3.1 |
 | 22 | D | Full model details for third-party use | Weights, logits and code released (Data and code availability) |
 | 23a | D;E | Performance with CIs, including subgroups | Tables 2–5; §3.1–3.6 |
