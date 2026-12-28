@@ -1,0 +1,99 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/train.py",
+    "ensemble",
+    "--set",
+    "B",
+    "--search-run",
+    "runs/P5-20261124-002",
+    "--device",
+    "cuda"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "device": "cuda",
+  "end_time_utc": "2026-11-24T21:18:47+00:00",
+  "git_commit": "ae5cecb4bf185ac859c74104d4260f76e4b69452",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/data/arrays/ptbxl_rulefit.npz": "77c11b0f768c1215d0c05e1575ffda2b2c84f8f7872b89fce0e2c765c4e861d4",
+    "/workspace/repo/data/arrays/ptbxl_train.npz": "fe4253455335cee63ffcc50bc23811b61244fc5fff7d0a977bec564ef71aa9b2",
+    "/workspace/repo/data/arrays/ptbxl_tune.npz": "8cdaf36b80ef4d91e59487375653e4031973b3080b11d0a0015e127b227bd0bd",
+    "runs/P5-20261124-002/run.json": "83d8124d2c812c18c24e6f0640ad752776f4e6d0556829d799688d7cfb46367a",
+    "runs/P5-20261124-002/search_results.json": "67a210da5281c908770793b8c78ef9c84419a643e0080bdc63cc3d4f6848f04e"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-005/checkpoints/member_seed100.pt": "8759b04cdb803bbd6a347aeded4dcf0ae22332df26f650900d418726025ae3fb",
+    "/workspace/repo/runs/P5-20261124-005/checkpoints/member_seed101.pt": "abf82c7ee0af55341834bfe3e5cd5493083217ada8b2e18b58beb325a93aedb6",
+    "/workspace/repo/runs/P5-20261124-005/checkpoints/member_seed102.pt": "283876051cfab751e2a85b599a166fb5cf27200f8344d69803df6e8eb218e9a6",
+    "/workspace/repo/runs/P5-20261124-005/checkpoints/member_seed103.pt": "63798c4172a4c29160197b2b06f3183c7d0a2a453f6e2f606a599c2c250e2a9c",
+    "/workspace/repo/runs/P5-20261124-005/checkpoints/member_seed104.pt": "17787aa43cd6ec9a142abe68e12c4ac4eff144ba5d73c57d25d7dff7ed122ba4",
+    "/workspace/repo/runs/P5-20261124-005/ensemble_summary.json": "1f10f9cb127e4914c86003db82860fcd03c2da3d00aca8cb0f93f4bf43624700",
+    "/workspace/repo/runs/P5-20261124-005/predictions/fold9_scores.csv": "37b7077a6ee1ce90fff36a87f8bdf53e4a1e415521fab198619caf9869143f2b",
+    "/workspace/repo/runs/P5-20261124-005/predictions/logits.npz": "ccaac6230dd998df287f6b9b9a2354090997860525a12d135ad0be466268988a"
+  },
+  "run_id": "P5-20261124-005",
+  "script": "p5.train.ensemble",
+  "seed": null,
+  "smoke": false,
+  "start_time_utc": "2026-11-24T21:14:12+00:00",
+  "status": "ok",
+  "summary": {
+    "fold8_log_loss_tempered": 0.17143750851801648,
+    "fold8_log_loss_untempered": 0.17151396667044896,
+    "fold9_error_rate": 0.05525672371638142,
+    "fold9_n": 2045,
+    "members": [
+      {
+        "best_epoch": 13,
+        "checkpoint": "checkpoints/member_seed100.pt",
+        "epochs_run": 22,
+        "seed": 100,
+        "tune_log_loss": 0.19068716540587316
+      },
+      {
+        "best_epoch": 15,
+        "checkpoint": "checkpoints/member_seed101.pt",
+        "epochs_run": 24,
+        "seed": 101,
+        "tune_log_loss": 0.18851327900940457
+      },
+      {
+        "best_epoch": 16,
+        "checkpoint": "checkpoints/member_seed102.pt",
+        "epochs_run": 25,
+        "seed": 102,
+        "tune_log_loss": 0.18583856842432964
+      },
+      {
+        "best_epoch": 14,
+        "checkpoint": "checkpoints/member_seed103.pt",
+        "epochs_run": 23,
+        "seed": 103,
+        "tune_log_loss": 0.19704818123424933
+      },
+      {
+        "best_epoch": 12,
+        "checkpoint": "checkpoints/member_seed104.pt",
+        "epochs_run": 21,
+        "seed": 104,
+        "tune_log_loss": 0.19205845830793905
+      }
+    ],
+    "selected_hp": {
+      "base_width": 64,
+      "lr": 0.0028914576557233997,
+      "trial": 5,
+      "weight_decay": 0.0010232729595212263
+    },
+    "set": "B",
+    "temperature": 0.9769314806662454
+  },
+  "torch": "2.8.0+cu128",
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

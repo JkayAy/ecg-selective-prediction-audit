@@ -1,0 +1,118 @@
+{
+  "age_missing": 0,
+  "age_missing_fraction": 0.0,
+  "age_outside_0_120": 293,
+  "age_outside_0_120_note": "counted, not altered; decide handling in the pre-registration",
+  "counts_per_class_per_split": {
+    "rulefit": {
+      "AFIB": 151,
+      "SA": 77,
+      "SB": 64,
+      "SR": 1670,
+      "ST": 83,
+      "multi": 0,
+      "none": 138
+    },
+    "test": {
+      "AFIB": 152,
+      "SA": 76,
+      "SB": 64,
+      "SR": 1673,
+      "ST": 82,
+      "multi": 1,
+      "none": 150
+    },
+    "train": {
+      "AFIB": 1059,
+      "SA": 537,
+      "SB": 442,
+      "SR": 11731,
+      "ST": 578,
+      "multi": 4,
+      "none": 894
+    },
+    "tune": {
+      "AFIB": 152,
+      "SA": 77,
+      "SB": 64,
+      "SR": 1672,
+      "ST": 83,
+      "multi": 0,
+      "none": 125
+    },
+    "unassigned": {
+      "AFIB": 0,
+      "SA": 0,
+      "SB": 0,
+      "SR": 0,
+      "ST": 0,
+      "multi": 0,
+      "none": 0
+    }
+  },
+  "counts_per_class_total": {
+    "AFIB": 1514,
+    "SA": 767,
+    "SB": 634,
+    "SR": 16746,
+    "ST": 826,
+    "multi": 5,
+    "none": 1307
+  },
+  "excluded_other_note": "atrial flutter (AFLT) is not mapped to any class",
+  "fold_integrity_ok": true,
+  "label_map_version": "0.1",
+  "n_excluded_other_flagged": 73,
+  "n_multi": 5,
+  "n_multi_per_split": {
+    "rulefit": 0,
+    "test": 1,
+    "train": 4,
+    "tune": 0,
+    "unassigned": 0
+  },
+  "n_none": 1307,
+  "n_none_per_split": {
+    "rulefit": 138,
+    "test": 150,
+    "train": 894,
+    "tune": 125,
+    "unassigned": 0
+  },
+  "n_patients": 18869,
+  "n_records": 21799,
+  "n_records_with_any_rhythm_statement": 21030,
+  "n_rhythm_labels_distribution": {
+    "0": 769,
+    "1": 20887,
+    "2": 142,
+    "3": 1
+  },
+  "patients_in_more_than_one_fold": 0,
+  "patients_in_more_than_one_fold_examples": {},
+  "records_missing_patient_id": 0,
+  "records_missing_strat_fold": 0,
+  "rhythm_statement_record_counts": {
+    "AFIB": 1514,
+    "AFLT": 73,
+    "BIGU": 82,
+    "PACE": 294,
+    "PSVT": 24,
+    "SARRH": 772,
+    "SBRAD": 637,
+    "SR": 16748,
+    "STACH": 826,
+    "SVARR": 157,
+    "SVTAC": 27,
+    "TRIGU": 20
+  },
+  "run_id": "P5-20261122-001",
+  "scp_codes_parse_failures": 0,
+  "sex_counts": {
+    "F": 10445,
+    "M": 11354
+  },
+  "sex_missing": 0,
+  "sex_missing_fraction": 0.0,
+  "split_rule": "strat_fold 1-7 train, 8 tune, 9 rulefit, 10 test"
+}

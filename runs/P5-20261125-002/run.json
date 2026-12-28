@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/home/claude/ecg-selective-prediction-audit/src/p5/confirm.py",
+    "analyse",
+    "--ensemble-run",
+    "runs/P5-20261124-012",
+    "--rules-run",
+    "runs/P5-20261124-013",
+    "--fold10",
+    "runs/P5-20261124-017/ptbxl_test_scores.csv",
+    "--chapman",
+    "runs/P5-20261124-024/chapman_scores.csv"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-25T11:59:03+00:00",
+  "git_commit": "fe7b5867629cf5431894bee7d9902936869b9490",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-012/ensemble_summary.json": "286d0b99daa9f1e9b5d70d33bbb27e60ff9a98dad136cf13e7bc5f6cbb874ae6",
+    "runs/P5-20261124-012/predictions/fold9_scores.csv": "9735e58cea737bf773a747bb700318120f6f7af9cdd1c09403e8c1f20822ed97",
+    "runs/P5-20261124-013/rules_fold9.json": "3537f7bf04a589477b5cb105018c67dfcc06cc5a8af12519a73e847adeac58b8",
+    "runs/P5-20261124-017/ptbxl_test_scores.csv": "e99e8622fd68ea497fe2b7a1836e76482e134d167d3cabcae94f2bb931472ce5",
+    "runs/P5-20261124-024/chapman_scores.csv": "b4b0f6f77fb09e81affd9142ab9ab2cfcbdbd51bf6164b63d47a812eda56eccb"
+  },
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261125-002/confirmatory.json": "a76f058673927f1522571b470017017e5ae6d9d5c41070ed6ee88ac7109ced1f"
+  },
+  "run_id": "P5-20261125-002",
+  "script": "p5.confirm.analyse",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T11:58:47+00:00",
+  "status": "ok",
+  "summary": {
+    "H1": "inconclusive: the data do not settle whether the drop exceeds 5 points",
+    "H2": "not estimable",
+    "H2_deviation_D1": "supported: risk exceeded the target by more than 2 points"
+  },
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

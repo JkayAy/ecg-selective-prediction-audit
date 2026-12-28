@@ -1,0 +1,22 @@
+{
+  "conflict_definitions": "dx: member Dx code sets differ; five-class: label_class differs ('none' and 'multi' count as labels)",
+  "group_size_distribution": {
+    "2": 87
+  },
+  "hash_method_counts": {
+    "int16_array": 45152
+  },
+  "limit_applied": null,
+  "n_duplicate_groups": 87,
+  "n_duplicate_members_without_header": 0,
+  "n_duplicate_pairs": 87,
+  "n_groups_with_conflicting_dx_sets": 43,
+  "n_groups_with_conflicting_five_class_label": 12,
+  "n_mat_files_hashed": 45152,
+  "n_pairs_with_conflicting_dx_sets": 43,
+  "n_pairs_with_conflicting_five_class_label": 12,
+  "n_records_in_duplicate_groups": 174,
+  "nothing_dropped": true,
+  "register_expectation": "87 pairs, 43 conflicting (earlier count by another code base; this run is the Paper 5 count)",
+  "run_id": "P5-20261121-005"
+}

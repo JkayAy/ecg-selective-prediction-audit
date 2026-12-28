@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/train.py",
+    "search",
+    "--device",
+    "cuda"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "device": "cuda",
+  "end_time_utc": "2026-11-24T21:08:59+00:00",
+  "git_commit": "ae5cecb4bf185ac859c74104d4260f76e4b69452",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/data/arrays/ptbxl_rulefit.npz": "77c11b0f768c1215d0c05e1575ffda2b2c84f8f7872b89fce0e2c765c4e861d4",
+    "/workspace/repo/data/arrays/ptbxl_train.npz": "fe4253455335cee63ffcc50bc23811b61244fc5fff7d0a977bec564ef71aa9b2",
+    "/workspace/repo/data/arrays/ptbxl_tune.npz": "8cdaf36b80ef4d91e59487375653e4031973b3080b11d0a0015e127b227bd0bd"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-002/search_results.json": "67a210da5281c908770793b8c78ef9c84419a643e0080bdc63cc3d4f6848f04e"
+  },
+  "run_id": "P5-20261124-002",
+  "script": "p5.train.search",
+  "seed": null,
+  "smoke": false,
+  "start_time_utc": "2026-11-24T20:55:24+00:00",
+  "status": "ok",
+  "summary": {
+    "base_width": 64,
+    "lr": 0.0028914576557233997,
+    "trial": 5,
+    "weight_decay": 0.0010232729595212263
+  },
+  "torch": "2.8.0+cu128",
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

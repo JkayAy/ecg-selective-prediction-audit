@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "scripts/secondary_metrics.py"
+  ],
+  "end_time_utc": "2026-11-25T12:26:44+00:00",
+  "git_commit": "4ae95df5efd8c89fa2adcd9bc07ead5b04178803",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/home/claude/ecg-selective-prediction-audit/manifests/hr_check_records.csv": "acd3c16360cd74fa6dbf3700ae1bc18764f1cedf1f93486d76b4f0334231defa",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-014/ptbxl_test_member_logits.npz": "81d8302328df940ab3abe224da3843ab1a6b919003490f3fd31c463c1e753535",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-018/chapman_member_logits.npz": "ba999a4ce80ca5186df237714d6ceaa56e49a922793ad43f9ba7db745f9f3163",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-026/confirmatory.json": "4435360359a4381f6bd418a6a98899533cf7a69effa334e37917ddc8887cb1a6"
+  },
+  "label": "EXPLORATORY CODE written after unblinding: pre-registered secondary outcomes + post hoc HR table; v2 oracle continuous as registered (supersedes grid-restricted oracle of P5-20261125-005)",
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261125-008/secondary_metrics.json": "16fd7171a17f58d6f40cc01aab4d6d93ec944769a5ee6f98708d1b61bdf3200d"
+  },
+  "run_id": "P5-20261125-008",
+  "script": "scripts.secondary_metrics",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T12:25:40+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

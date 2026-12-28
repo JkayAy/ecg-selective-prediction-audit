@@ -1,0 +1,255 @@
+{
+  "version": "1.0",
+  "status": "Pinned before any training. Implements pre-registration v1.0 sections 6 and 7. Any change after fold-9 scores exist is a deviation (prereg/deviations_log.md).",
+  "prereg": {
+    "file": "prereg/preregistration_note_v1.0_FROZEN.md",
+    "sha256": "34cb940b64d2ad4457815df8e0dee2ebc06af5fef78cf7de6b78883ba895087e",
+    "git_tag": "p5-prereg-v1.0",
+    "osf": "https://osf.io/f726t",
+    "osf_doi": "10.17605/OSF.IO/F726T"
+  },
+  "label_map": "configs/label_map_v0.1.json",
+  "data": {
+    "classes": [
+      "SR",
+      "SB",
+      "ST",
+      "SA",
+      "AFIB"
+    ],
+    "lead_order": [
+      "I",
+      "II",
+      "III",
+      "AVR",
+      "AVL",
+      "AVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "fs_hz": 100,
+    "n_samples": 1000,
+    "ptbxl": {
+      "version": "1.0.3",
+      "signal_folder": "records100",
+      "expected_fs_hz": 100,
+      "expected_n_samples": 1000,
+      "fold_roles": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "tune": [
+          8
+        ],
+        "rulefit": [
+          9
+        ],
+        "test": [
+          10
+        ]
+      }
+    },
+    "chapman": {
+      "version": "1.0.0",
+      "expected_fs_hz": 500,
+      "expected_n_samples": 5000,
+      "resample": {
+        "method": "scipy.signal.resample_poly",
+        "up": 1,
+        "down": 5,
+        "window": "default"
+      },
+      "remove_identical_signal_pairs": "both copies (run P5-20261122-005 list)"
+    }
+  },
+  "preprocessing": {
+    "zscore": "per record, per lead, over the 10 s window; population std (ddof=0)",
+    "zscore_eps": 1e-06,
+    "flat_lead_policy": "a lead with std < eps is set to all zeros and counted in the provenance log",
+    "nan_policy": "records with any non-finite sample are excluded and counted in the provenance log",
+    "fitted_on_data": false
+  },
+  "model": {
+    "family": "resnet1d",
+    "in_channels": 12,
+    "stem": {
+      "kernel": 15,
+      "stride": 2
+    },
+    "stages": [
+      {
+        "width_mult": 1,
+        "blocks": 2,
+        "stride": 1
+      },
+      {
+        "width_mult": 2,
+        "blocks": 2,
+        "stride": 2
+      },
+      {
+        "width_mult": 2,
+        "blocks": 2,
+        "stride": 2
+      },
+      {
+        "width_mult": 4,
+        "blocks": 2,
+        "stride": 2
+      }
+    ],
+    "block_kernel": 7,
+    "norm": "batchnorm",
+    "activation": "relu",
+    "pooling": "global_average",
+    "head_dropout": 0.2,
+    "n_classes": 5
+  },
+  "training": {
+    "loss": "cross_entropy",
+    "class_weighting": "none (primary)",
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "batch_size": 128,
+    "max_epochs": 60,
+    "early_stopping": {
+      "monitor": "fold8_log_loss",
+      "patience": 8,
+      "restore_best": true
+    },
+    "lr_schedule": "constant",
+    "augmentation": "none",
+    "deterministic": true,
+    "num_threads_note": "torch.use_deterministic_algorithms(True); CUBLAS_WORKSPACE_CONFIG=:4096:8 on GPU"
+  },
+  "search": {
+    "n_configs": 20,
+    "sampler_seed": 1000,
+    "trial_training_seed": 1000,
+    "space": {
+      "lr": {
+        "dist": "log_uniform",
+        "low": 0.0003,
+        "high": 0.003
+      },
+      "weight_decay": {
+        "dist": "log_uniform",
+        "low": 1e-05,
+        "high": 0.01
+      },
+      "base_width": {
+        "dist": "choice",
+        "values": [
+          32,
+          48,
+          64
+        ]
+      }
+    },
+    "selection": "lowest fold-8 log-loss of the single trial model (ties: lower trial index)"
+  },
+  "ensembles": {
+    "A": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "role": "sole confirmatory"
+    },
+    "B": {
+      "seeds": [
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "role": "training-variance replicate"
+    }
+  },
+  "temperature": {
+    "fit_on": "fold 8",
+    "objective": "NLL of the ensemble probability mean_m softmax(z_m / T)",
+    "search": {
+      "method": "scipy.optimize.minimize_scalar bounded on log T",
+      "log_t_bounds": [
+        -3.0,
+        3.0
+      ]
+    }
+  },
+  "score": {
+    "primary": "max class probability of the tempered ensemble probability"
+  },
+  "rules": {
+    "grid": {
+      "start": 0.99,
+      "stop": 0.4,
+      "step": 0.01,
+      "n": 60
+    },
+    "accept": "score >= threshold",
+    "rule_a": {
+      "quantile": 0.1,
+      "numpy_method": "linear",
+      "fit_on": "all fold-9 records"
+    },
+    "rule_b_c_subsample": {
+      "seed": 4000,
+      "procedure": "rng = numpy.random.default_rng(4000); patients sorted by numeric patient_id ascending; within a patient, records sorted by numeric record_id ascending; for every patient in that order (including patients with one record) one index is drawn with rng.integers(n_records_of_patient) and that record kept"
+    },
+    "rule_c": {
+      "one_sided_upper_confidence": 0.9,
+      "bound": "Clopper-Pearson"
+    },
+    "min_accept": 100,
+    "alpha_ladder": [
+      {
+        "alpha": 0.05,
+        "Y_points": 2.0
+      },
+      {
+        "alpha": 0.02,
+        "Y_points": 0.8
+      }
+    ],
+    "ladder_keyed_to": "rule_c",
+    "sensitivity_alphas": [
+      0.02,
+      0.1
+    ]
+  },
+  "bootstrap": {
+    "B": 2000,
+    "seed_sequence": 2000,
+    "max_excluded_share": 0.025,
+    "widening": "sqrt(2) about the median until the Chapman repeat-recording CHECK is closed"
+  },
+  "seeds_other": {
+    "S2_repeats": 3000,
+    "patient_subsample": 4000
+  },
+  "pinned_inputs_sha256": {
+    "configs/label_map_v0.1.json": "0edcb6ffcb5589eb75fcd7348502237bdab492125d14ff8148d4d76bff830cdc",
+    "manifests/ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75",
+    "manifests/chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+    "manifests/chapman_duplicates.csv": "8eb235beb432ff7dcd0265b4172d58302da0608b35987d9e6a3a18679c914242"
+  },
+  "label_map_note": "label_map_v0.1.json still carries the pre-freeze status text 'DRAFT, not frozen'; its mapping is the one fixed by prereg section 5 and is pinned by the hash above (deviations log, 23 Nov)."
+}

@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "status": "Pinned before any fold-9 score was seen. Training variants for the section-10 sensitivities of pre-registration v1.0. Each variant gets the same budget as the primary: its own 20-configuration search (sampler seed 1000, trial seed 1000) and an ensemble with seeds 0-4. Everything not listed here is as in configs/pipeline_v1.0.json.",
+  "variants": {
+    "classweighted": {
+      "loss_class_weights": "w_k = N / (K * n_k) with n_k the number of fold 1-7 training records of class k, K = 5 (mean weight 1 over records)",
+      "train_records": "all fold 1-7 closed-set records"
+    },
+    "validated": {
+      "loss_class_weights": "none",
+      "train_records": "fold 1-7 closed-set records with validated_by_human == True in ptbxl_database.csv of the PTB-XL 1.0.3 zip"
+    }
+  },
+  "chapman_other": "Chapman records outside the primary analysis array (multi-class, no class of the five, and both copies of identical-signal pairs), built as split 'chapman_other' with y = -1 and their label_class and Dx codes, for S1, the label-set-correct sensitivity and the duplicate-handling sensitivities. Loading needs Locks 1 and 2.",
+  "S2_operator": "rule (b) refitted on n labelled external records with alpha fixed from the frozen fit, same grid and stopping rule; the 100-record attainability floor is not applied in S2 (it would reject almost every n = 100 draw); exploratory"
+}

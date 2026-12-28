@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/confirm.py",
+    "analyse",
+    "--ensemble-run",
+    "runs/P5-20261124-003",
+    "--rules-run",
+    "runs/P5-20261124-004",
+    "--fold10",
+    "runs/P5-20261124-014/ptbxl_test_scores.csv",
+    "--chapman",
+    "runs/P5-20261124-018/chapman_scores.csv"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-24T22:03:15+00:00",
+  "git_commit": "d1afdc08365ea527c74a12dcbd36236b818f2b7a",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-003/ensemble_summary.json": "217de3e1614b3fd637862e36160edd953f263dcb89eb637cfad86f4f1760829f",
+    "runs/P5-20261124-003/predictions/fold9_scores.csv": "0a77c0dfe567f2ba9c35f3fe6b4319b2a89cd190841a716094944173da8e62ee",
+    "runs/P5-20261124-004/rules_fold9.json": "a30ae9810f9cdbec6f52b2ee669930d6c852a64b61d24303585bad9ac6f4ea19",
+    "runs/P5-20261124-014/ptbxl_test_scores.csv": "fbe9be34fbf328c969222640878e652c5b061328c9587c72d81de6d6e04f131b",
+    "runs/P5-20261124-018/chapman_scores.csv": "b48e274a999c2b336a88be0422da1b37a10b2deeded55d5f08375080fed89851"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/runs/P5-20261124-026/confirmatory.json": "4435360359a4381f6bd418a6a98899533cf7a69effa334e37917ddc8887cb1a6"
+  },
+  "run_id": "P5-20261124-026",
+  "script": "p5.confirm.analyse",
+  "seed": 2000,
+  "start_time_utc": "2026-11-24T22:02:49+00:00",
+  "status": "ok",
+  "summary": {
+    "H1": "inconclusive: the data do not settle whether the drop exceeds 5 points",
+    "H2": "not estimable",
+    "H2_deviation_D1": "supported: risk exceeded the target by more than 2 points"
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

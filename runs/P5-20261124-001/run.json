@@ -1,0 +1,80 @@
+{
+  "argv": [
+    "/workspace/repo/src/p5/build_arrays.py",
+    "--ptbxl-zip",
+    "/workspace/zips/ptb-xl-1.0.3.zip",
+    "--chapman-zip",
+    "/workspace/zips/ecg-arrhythmia-1.0.0.zip",
+    "--splits",
+    "ptbxl_train",
+    "ptbxl_tune",
+    "ptbxl_rulefit",
+    "ptbxl_test",
+    "chapman"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-24T20:55:22+00:00",
+  "git_commit": "ae5cecb4bf185ac859c74104d4260f76e4b69452",
+  "git_dirty": false,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/workspace/repo/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "/workspace/repo/manifests/chapman_duplicates.csv": "8eb235beb432ff7dcd0265b4172d58302da0608b35987d9e6a3a18679c914242",
+    "/workspace/repo/manifests/chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+    "/workspace/repo/manifests/ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75"
+  },
+  "outputs_sha256": {
+    "/workspace/repo/data/arrays/chapman.npz": "77a891b349cf3ae7608967dd6fb988028ed75360b6584ffd49be3b8eae2ed519",
+    "/workspace/repo/data/arrays/ptbxl_rulefit.npz": "77c11b0f768c1215d0c05e1575ffda2b2c84f8f7872b89fce0e2c765c4e861d4",
+    "/workspace/repo/data/arrays/ptbxl_test.npz": "07c9fc755e6cf592c9a3cdcaaf99cb48d21cabfd31fd8fdb33c03a3eb3175e68",
+    "/workspace/repo/data/arrays/ptbxl_train.npz": "fe4253455335cee63ffcc50bc23811b61244fc5fff7d0a977bec564ef71aa9b2",
+    "/workspace/repo/data/arrays/ptbxl_tune.npz": "8cdaf36b80ef4d91e59487375653e4031973b3080b11d0a0015e127b227bd0bd"
+  },
+  "run_id": "P5-20261124-001",
+  "script": "p5.build_arrays",
+  "seed": null,
+  "start_time_utc": "2026-11-24T20:53:36+00:00",
+  "status": "ok",
+  "summary": {
+    "chapman": {
+      "flat_leads": 6036,
+      "flat_records": 1239,
+      "n_failed": 1,
+      "n_in": 34326,
+      "n_out": 34325
+    },
+    "ptbxl_rulefit": {
+      "flat_leads": 0,
+      "flat_records": 0,
+      "n_failed": 0,
+      "n_in": 2045,
+      "n_out": 2045
+    },
+    "ptbxl_test": {
+      "flat_leads": 0,
+      "flat_records": 0,
+      "n_failed": 0,
+      "n_in": 2047,
+      "n_out": 2047
+    },
+    "ptbxl_train": {
+      "flat_leads": 1,
+      "flat_records": 1,
+      "n_failed": 0,
+      "n_in": 14347,
+      "n_out": 14347
+    },
+    "ptbxl_tune": {
+      "flat_leads": 0,
+      "flat_records": 0,
+      "n_failed": 0,
+      "n_in": 2048,
+      "n_out": 2048
+    }
+  },
+  "versions": {
+    "numpy": "2.1.2",
+    "pandas": "3.1.1",
+    "python": "3.12.3"
+  }
+}

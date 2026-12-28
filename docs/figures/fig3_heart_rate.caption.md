@@ -1,0 +1,1 @@
+Figure 3. Share of records predicted SB by ensemble A against measured heart rate, among records labelled SR or SB in the heart-rate audit sample (quality-filtered; manifests/hr_check_records.csv, run P5-20261121-006) that fall in PTB-XL fold 10 or the Chapman analysis set. Bins with fewer than 5 records are not shown. Sources: runs P5-20261124-014, P5-20261124-018.

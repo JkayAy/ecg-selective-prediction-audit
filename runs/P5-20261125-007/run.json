@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "/tmp/p5clean/src/p5/confirm.py",
+    "analyse",
+    "--ensemble-run",
+    "runs/P5-20261124-005",
+    "--rules-run",
+    "runs/P5-20261124-006",
+    "--fold10",
+    "runs/P5-20261124-015/ptbxl_test_scores.csv",
+    "--chapman",
+    "runs/P5-20261124-020/chapman_scores.csv",
+    "--runs-dir",
+    "/tmp/p5clean_runs/B",
+    "--logs-dir",
+    "/tmp/p5clean_logs/B"
+  ],
+  "config_sha256": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+  "end_time_utc": "2026-11-25T12:15:41+00:00",
+  "git_commit": "d1afdc08365ea527c74a12dcbd36236b818f2b7a",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/tmp/p5clean/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-005/ensemble_summary.json": "1f10f9cb127e4914c86003db82860fcd03c2da3d00aca8cb0f93f4bf43624700",
+    "runs/P5-20261124-005/predictions/fold9_scores.csv": "37b7077a6ee1ce90fff36a87f8bdf53e4a1e415521fab198619caf9869143f2b",
+    "runs/P5-20261124-006/rules_fold9.json": "447a8ba3eb6dc642ebece3229a10f8c925bb962f0cf361ca1a299de1f2dd783e",
+    "runs/P5-20261124-015/ptbxl_test_scores.csv": "b826d9d79b28b5976ff85a5f6ae0f4b7fc1f7a0289a3afcc97d62b9748e3cbf7",
+    "runs/P5-20261124-020/chapman_scores.csv": "ab394d02c27ba46ea8269a6fb343cfa66f6d240a90ac2e8256507458ef7da4ab"
+  },
+  "outputs_sha256": {
+    "/tmp/p5clean_runs/B/P5-20261125-001/confirmatory.json": "9739e5d8ee4d5c5be679c87497594f4e1a24eddae8625133d9512fd633598578"
+  },
+  "run_id": "P5-20261125-007",
+  "script": "p5.confirm.analyse",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T12:15:22+00:00",
+  "status": "ok",
+  "summary": {
+    "H1": "inconclusive: the data do not settle whether the drop exceeds 5 points",
+    "H2": "supported: risk exceeded the target by more than 2 points",
+    "H2_deviation_D1": "supported: risk exceeded the target by more than 2 points"
+  },
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  },
+  "original_run_id": "P5-20261125-001",
+  "label": "REPRODUCIBILITY: clean checkout of tag p5-lock2 (commit d1afdc08), inputs copied from repo runs; git_dirty only from the untracked copied inputs; output identical (all values) to P5-20261124-027"
+}

@@ -1,0 +1,30 @@
+# Data never enters the repo
+data/
+*.mat
+*.hea
+*.dat
+*.atr
+*.wfdb
+*.npy
+*.npz
+*.parquet
+!manifests/*.parquet
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Environments and secrets
+.env
+.venv/
+venv/
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Run outputs larger than metrics (metrics JSON are committed under runs/<id>/metrics.json)
+runs/*/predictions/
+runs/*/checkpoints/

@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/home/claude/ecg-selective-prediction-audit/src/p5/ci_power.py",
+    "--datasets",
+    "250",
+    "--reps",
+    "200",
+    "--only",
+    "H2_edge,H2_at_+4",
+    "--out-dir",
+    "/tmp/p5pw2",
+    "--runs-dir",
+    "/tmp/p5pw2/runs",
+    "--logs-dir",
+    "/tmp/p5pw2/logs"
+  ],
+  "end_time_utc": "2026-11-22T21:21:32+00:00",
+  "git_commit": "c804420fb84a4a8cfbe11238b85c4252154cb59e",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {},
+  "note": "V10-gate rerun (H2_edge and H2_at_+4 only, 250 datasets); executed with a scratch runs directory as -001 in /tmp, renumbered on import; output copied to manifests/ci_power_gate.json",
+  "outputs_sha256": {
+    "/tmp/p5pw2/ci_power.json": "0a8fee9eb65a587dc426890316d69e902fe5b0d56e710cd823249e865bd2ef57"
+  },
+  "run_id": "P5-20261122-005",
+  "script": "p5.ci_power",
+  "seed": 0,
+  "start_time_utc": "2026-11-22T21:17:51+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

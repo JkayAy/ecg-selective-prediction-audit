@@ -1,0 +1,192 @@
+{
+  "trials": [
+    {
+      "trial": 0,
+      "base_width": 32,
+      "lr": 0.0012049335631614672,
+      "weight_decay": 0.0002587172533683888,
+      "best_epoch": 3,
+      "tune_log_loss": 0.4528597134798907,
+      "epochs_run": 12
+    },
+    {
+      "trial": 1,
+      "base_width": 48,
+      "lr": 0.00047903715264740863,
+      "weight_decay": 0.0003857243686463482,
+      "best_epoch": 15,
+      "tune_log_loss": 0.28854068906543234,
+      "epochs_run": 24
+    },
+    {
+      "trial": 2,
+      "base_width": 32,
+      "lr": 0.000573676227213168,
+      "weight_decay": 0.0018240832550652502,
+      "best_epoch": 12,
+      "tune_log_loss": 0.3288935608669844,
+      "epochs_run": 21
+    },
+    {
+      "trial": 3,
+      "base_width": 32,
+      "lr": 0.0010685455289256333,
+      "weight_decay": 0.00390091266357734,
+      "best_epoch": 12,
+      "tune_log_loss": 0.2868527246633852,
+      "epochs_run": 21
+    },
+    {
+      "trial": 4,
+      "base_width": 64,
+      "lr": 0.000531488556226559,
+      "weight_decay": 3.7116946101245966e-05,
+      "best_epoch": 12,
+      "tune_log_loss": 0.2529532775126269,
+      "epochs_run": 21
+    },
+    {
+      "trial": 5,
+      "base_width": 64,
+      "lr": 0.0028914576557233997,
+      "weight_decay": 0.0010232729595212263,
+      "best_epoch": 12,
+      "tune_log_loss": 0.38071049410571633,
+      "epochs_run": 21
+    },
+    {
+      "trial": 6,
+      "base_width": 32,
+      "lr": 0.00047977154762630307,
+      "weight_decay": 0.0007502293603910362,
+      "best_epoch": 20,
+      "tune_log_loss": 0.28684557881721495,
+      "epochs_run": 29
+    },
+    {
+      "trial": 7,
+      "base_width": 32,
+      "lr": 0.0013481107461344713,
+      "weight_decay": 0.004970757611998401,
+      "best_epoch": 12,
+      "tune_log_loss": 0.24711883498015072,
+      "epochs_run": 21
+    },
+    {
+      "trial": 8,
+      "base_width": 48,
+      "lr": 0.00042761568245357873,
+      "weight_decay": 0.001251030293262683,
+      "best_epoch": 24,
+      "tune_log_loss": 0.2714511847694962,
+      "epochs_run": 33
+    },
+    {
+      "trial": 9,
+      "base_width": 64,
+      "lr": 0.0008401613554707123,
+      "weight_decay": 1.128598912133218e-05,
+      "best_epoch": 12,
+      "tune_log_loss": 0.24337023889315437,
+      "epochs_run": 21
+    },
+    {
+      "trial": 10,
+      "base_width": 64,
+      "lr": 0.0007217019282485662,
+      "weight_decay": 9.185096774676845e-05,
+      "best_epoch": 12,
+      "tune_log_loss": 0.2307686575939651,
+      "epochs_run": 21
+    },
+    {
+      "trial": 11,
+      "base_width": 32,
+      "lr": 0.002628245459031137,
+      "weight_decay": 0.0012823332920496033,
+      "best_epoch": 1,
+      "tune_log_loss": 0.43226966224975616,
+      "epochs_run": 10
+    },
+    {
+      "trial": 12,
+      "base_width": 32,
+      "lr": 0.0006611961683916351,
+      "weight_decay": 0.0027288760376377257,
+      "best_epoch": 13,
+      "tune_log_loss": 0.262117145143846,
+      "epochs_run": 22
+    },
+    {
+      "trial": 13,
+      "base_width": 32,
+      "lr": 0.00042229433476733617,
+      "weight_decay": 1.5065275377257444e-05,
+      "best_epoch": 17,
+      "tune_log_loss": 0.2668049481479333,
+      "epochs_run": 26
+    },
+    {
+      "trial": 14,
+      "base_width": 32,
+      "lr": 0.0007893647123770182,
+      "weight_decay": 0.0026549303011198055,
+      "best_epoch": 12,
+      "tune_log_loss": 0.23082098023046035,
+      "epochs_run": 21
+    },
+    {
+      "trial": 15,
+      "base_width": 32,
+      "lr": 0.0003066400244463295,
+      "weight_decay": 0.00023027742516314593,
+      "best_epoch": 21,
+      "tune_log_loss": 0.27354331329181103,
+      "epochs_run": 30
+    },
+    {
+      "trial": 16,
+      "base_width": 48,
+      "lr": 0.0003020020483021405,
+      "weight_decay": 7.821187686485177e-05,
+      "best_epoch": 19,
+      "tune_log_loss": 0.30142520760930974,
+      "epochs_run": 28
+    },
+    {
+      "trial": 17,
+      "base_width": 48,
+      "lr": 0.0003395630013198642,
+      "weight_decay": 0.0005046685736700216,
+      "best_epoch": 18,
+      "tune_log_loss": 0.28024789558793173,
+      "epochs_run": 27
+    },
+    {
+      "trial": 18,
+      "base_width": 64,
+      "lr": 0.0015899921182513793,
+      "weight_decay": 0.0037079534211012176,
+      "best_epoch": 18,
+      "tune_log_loss": 0.33630325674006556,
+      "epochs_run": 27
+    },
+    {
+      "trial": 19,
+      "base_width": 64,
+      "lr": 0.001050598809810153,
+      "weight_decay": 0.00013770574815930841,
+      "best_epoch": 12,
+      "tune_log_loss": 0.3736961840749209,
+      "epochs_run": 21
+    }
+  ],
+  "selected": {
+    "trial": 10,
+    "lr": 0.0007217019282485662,
+    "weight_decay": 9.185096774676845e-05,
+    "base_width": 64
+  },
+  "selection_rule": "lowest fold-8 log-loss of the single trial model (ties: lower trial index)",
+  "variant": "classweighted"
+}

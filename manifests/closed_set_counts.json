@@ -1,0 +1,159 @@
+{
+ "chapman_dedup": {
+  "fraction_not_single_class": 0.2368,
+  "n_multi": 927,
+  "n_none": 9725,
+  "n_records": 44978,
+  "n_single_class": 34326,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0514,
+   "SA": 0.0474,
+   "SB": 0.461,
+   "SR": 0.2296,
+   "ST": 0.2107
+  },
+  "single_class_counts": {
+   "AFIB": 1764,
+   "SA": 1626,
+   "SB": 15823,
+   "SR": 7880,
+   "ST": 7233
+  }
+ },
+ "chapman_dedup_none_breakdown": {
+  "none_flutter_coded": 8012,
+  "none_other": 1713
+ },
+ "chapman_no_dedup": {
+  "fraction_not_single_class": 0.2379,
+  "n_multi": 927,
+  "n_none": 9813,
+  "n_records": 45152,
+  "n_single_class": 34412,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0517,
+   "SA": 0.0473,
+   "SB": 0.4605,
+   "SR": 0.23,
+   "ST": 0.2105
+  },
+  "single_class_counts": {
+   "AFIB": 1780,
+   "SA": 1626,
+   "SB": 15847,
+   "SR": 7914,
+   "ST": 7245
+  }
+ },
+ "inputs_sha256": {
+  "chapman_duplicates.csv": "8eb235beb432ff7dcd0265b4172d58302da0608b35987d9e6a3a18679c914242",
+  "chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+  "ptbxl_manifest.csv": "48747cdf79e81d176ace315ee3937f590c647920ee2153172f073b32e91c0f75"
+ },
+ "note": "multi-class pair counts: see chapman_summary.json (pairs double-count records with 3 classes)",
+ "ptbxl_all": {
+  "fraction_not_single_class": 0.0602,
+  "n_multi": 5,
+  "n_none": 1307,
+  "n_records": 21799,
+  "n_single_class": 20487,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0739,
+   "SA": 0.0374,
+   "SB": 0.0309,
+   "SR": 0.8174,
+   "ST": 0.0403
+  },
+  "single_class_counts": {
+   "AFIB": 1514,
+   "SA": 767,
+   "SB": 634,
+   "SR": 16746,
+   "ST": 826
+  }
+ },
+ "ptbxl_rulefit": {
+  "fraction_not_single_class": 0.0632,
+  "n_multi": 0,
+  "n_none": 138,
+  "n_records": 2183,
+  "n_single_class": 2045,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0738,
+   "SA": 0.0377,
+   "SB": 0.0313,
+   "SR": 0.8166,
+   "ST": 0.0406
+  },
+  "single_class_counts": {
+   "AFIB": 151,
+   "SA": 77,
+   "SB": 64,
+   "SR": 1670,
+   "ST": 83
+  }
+ },
+ "ptbxl_test": {
+  "fraction_not_single_class": 0.0687,
+  "n_multi": 1,
+  "n_none": 150,
+  "n_records": 2198,
+  "n_single_class": 2047,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0743,
+   "SA": 0.0371,
+   "SB": 0.0313,
+   "SR": 0.8173,
+   "ST": 0.0401
+  },
+  "single_class_counts": {
+   "AFIB": 152,
+   "SA": 76,
+   "SB": 64,
+   "SR": 1673,
+   "ST": 82
+  }
+ },
+ "ptbxl_train": {
+  "fraction_not_single_class": 0.0589,
+  "n_multi": 4,
+  "n_none": 894,
+  "n_records": 15245,
+  "n_single_class": 14347,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0738,
+   "SA": 0.0374,
+   "SB": 0.0308,
+   "SR": 0.8177,
+   "ST": 0.0403
+  },
+  "single_class_counts": {
+   "AFIB": 1059,
+   "SA": 537,
+   "SB": 442,
+   "SR": 11731,
+   "ST": 578
+  }
+ },
+ "ptbxl_tune": {
+  "fraction_not_single_class": 0.0575,
+  "n_multi": 0,
+  "n_none": 125,
+  "n_records": 2173,
+  "n_single_class": 2048,
+  "prevalence_among_single_class": {
+   "AFIB": 0.0742,
+   "SA": 0.0376,
+   "SB": 0.0312,
+   "SR": 0.8164,
+   "ST": 0.0405
+  },
+  "single_class_counts": {
+   "AFIB": 152,
+   "SA": 77,
+   "SB": 64,
+   "SR": 1672,
+   "ST": 83
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/src/p5/audit_chapman.py",
+    "--chapman-zip",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d//ecg-arrhythmia-1.0.0.zip",
+    "--out-dir",
+    "manifests",
+    "--runs-dir",
+    "runs",
+    "--logs-dir",
+    "logs"
+  ],
+  "end_time_utc": "2026-11-21T09:49:35+00:00",
+  "git_commit": null,
+  "git_dirty": null,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/How Test-Set Choice, Patient Overlap and External Testing Change the Reported Performance of Deep Learning Chest Radiograph Classifiers\u201d/ecg-arrhythmia-1.0.0.zip": "2e4c5f2e89153c1acd2e418d4dec9a6b59881167ac07156061ccafadf5fce1d3",
+    "/sessions/rcw-01h4mqm82w3ltvmc4zgqcvvu/mnt/PUBLICATIONS/Paper5_ECG_selective_prediction/configs/label_map_v0.1.json": "0edcb6ffcb5589eb75fcd7348502237bdab492125d14ff8148d4d76bff830cdc"
+  },
+  "outputs_sha256": {
+    "manifests/chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+    "manifests/chapman_summary.json": "c5e97f4932c6e7b9ff8f6b737015423a6234715e82dfb7f2b1e47b887c24e278"
+  },
+  "run_id": "P5-20261121-004",
+  "script": "p5.audit_chapman",
+  "seed": 0,
+  "start_time_utc": "2026-11-21T09:49:07+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "python": "3.10.12"
+  }
+}

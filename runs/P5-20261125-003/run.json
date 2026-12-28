@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "scripts/s3_intervals.py",
+    "--ensemble-run",
+    "runs/P5-20261124-003",
+    "--fold10",
+    "runs/P5-20261124-014/ptbxl_test_scores.csv",
+    "--chapman",
+    "runs/P5-20261124-018/chapman_scores.csv"
+  ],
+  "end_time_utc": "2026-11-25T12:01:15+00:00",
+  "git_commit": "fe7b5867629cf5431894bee7d9902936869b9490",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/configs/pipeline_v1.0.json": "92d8285053fa6005d4821401dbb02b944b38b11db14d536be9f0a39d9db8173c",
+    "runs/P5-20261124-003/predictions/logits.npz": "f5ed6e481c50b94ed75f623d8468ac415f9747300418b3a1783bc84c65d34e5b",
+    "runs/P5-20261124-014/ptbxl_test_scores.csv": "fbe9be34fbf328c969222640878e652c5b061328c9587c72d81de6d6e04f131b",
+    "runs/P5-20261124-018/chapman_scores.csv": "b48e274a999c2b336a88be0422da1b37a10b2deeded55d5f08375080fed89851"
+  },
+  "label": "EXPLORATORY, written after unblinding; registered bootstrap applied to S3 tasks",
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261125-003/s3_intervals.json": "3a1e580dfda39fd3134ae23401688fb9545aa646e3a162643aaf5d6324462292"
+  },
+  "run_id": "P5-20261125-003",
+  "script": "scripts.s3_intervals",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T12:00:46+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/home/claude/ecg-selective-prediction-audit/src/p5/ci_simulation.py",
+    "--reps",
+    "300"
+  ],
+  "end_time_utc": "2026-11-22T20:53:35+00:00",
+  "git_commit": "947ab78b8e769a1b3e6efd31c242f763c3a580c5",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {},
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/manifests/ci_simulation.json": "5fef1ae151d4a6bddca9bc11b668d1cf078a04f88f8b7b1d385f9f867ff8d311"
+  },
+  "run_id": "P5-20261122-002",
+  "script": "p5.ci_simulation",
+  "seed": 0,
+  "start_time_utc": "2026-11-22T20:53:34+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}

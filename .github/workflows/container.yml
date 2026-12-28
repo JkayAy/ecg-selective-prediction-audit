@@ -1,0 +1,35 @@
+# Builds the Paper 5 analysis container, runs the unit tests and a reproduction check, then pushes it
+# to GitHub Container Registry. Manual trigger only: Actions tab -> "p5 container" -> Run workflow.
+name: p5 container
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag (e.g. p5-submission-v1)"
+        required: true
+        default: "p5-submission-v1"
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -f container/Dockerfile -t p5:${{ inputs.tag }} .
+      - name: Unit tests
+        run: docker run --rm p5:${{ inputs.tag }}
+      - name: Reproduce confirmatory analysis (ensemble A) from released score files
+        run: |
+          docker run --rm -v "$PWD/runs:/opt/p5/runs:ro" -v "$PWD/repro:/out" --user root p5:${{ inputs.tag }} \
+            python3 -m p5.confirm analyse --ensemble-run runs/P5-20261124-003 --rules-run runs/P5-20261124-004 \
+              --fold10 runs/P5-20261124-014/ptbxl_test_scores.csv --chapman runs/P5-20261124-018/chapman_scores.csv \
+              --runs-dir /out/runs --logs-dir /out/logs
+          python3 scripts/compare_json.py repro/runs/*/confirmatory.json runs/P5-20261124-026/confirmatory.json
+      - name: Push to GHCR
+        run: |
+          IMG=ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]'):${{ inputs.tag }}
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag p5:${{ inputs.tag }} "$IMG" && docker push "$IMG"
+          docker inspect --format='{{index .RepoDigests 0}}' "$IMG"

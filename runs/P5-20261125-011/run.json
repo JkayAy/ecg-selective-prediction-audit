@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "scripts/h3_perclass_sex.py"
+  ],
+  "end_time_utc": "2026-11-25T12:41:03+00:00",
+  "git_commit": "28202852e953d534f24237ef152a80b115f0daaa",
+  "git_dirty": true,
+  "inputs_hashed": true,
+  "inputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/manifests/chapman_manifest.csv": "eda98802c1b69dd1bd462da5c14ca4d80eb2213c5636326087b8692de1c464ba",
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261124-018/chapman_scores.csv": "b48e274a999c2b336a88be0422da1b37a10b2deeded55d5f08375080fed89851"
+  },
+  "label": "POST HOC: per-class selective risk by sex, rule (c), Chapman",
+  "outputs_sha256": {
+    "/home/claude/ecg-selective-prediction-audit/runs/P5-20261125-011/h3_perclass_sex.json": "31baa9f3655c084000b31077a7be902828eb8f5555d2e5ec5731e3f159c11552"
+  },
+  "run_id": "P5-20261125-011",
+  "script": "scripts.h3_perclass_sex",
+  "seed": 2000,
+  "start_time_utc": "2026-11-25T12:40:16+00:00",
+  "status": "ok",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "python": "3.13.18"
+  }
+}
