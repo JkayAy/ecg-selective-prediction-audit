@@ -1,4 +1,4 @@
-24 December 2026
+28 December 2026
 
 The Editor-in-Chief
 *Physiological Measurement*
